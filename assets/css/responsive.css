@@ -1,0 +1,202 @@
+@media (max-width: 1280px) {
+    /*            _____________
+   ______________/ TOP DU SITE \______________  */
+
+    .top h1 {
+        font-size: 8.5vw;
+    }
+
+    .top h5 {
+        top: -3vh;
+        font-size: 4vw;
+    }
+
+    #secteur {
+        top: -1.5vh;
+        font-size: 2.8vw;
+    }
+
+    /*            _____________
+   ______________/ MES PROJETS \______________  */
+
+    main h1 {
+        font-family: druk;
+        font-size: 3.4vw;
+        letter-spacing: -2px;
+        padding: 5px;
+    }
+
+    main h5 {
+        font-size: 2.3vw;
+    }
+
+
+
+
+    /*            __________
+   ______________/ CONTACTS \______________  */
+
+    .contact h1 {
+        font-size: 3.5vw;
+    }
+
+    #infos h5 {
+        font-size: 2.4vw;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    * {
+        letter-spacing: 0 !important;
+    }
+
+    /*            _____________
+   ______________/ MES PROJETS \______________  */
+
+    .underdiv {
+        flex-direction: column;
+    }
+
+    main img {
+        height: 50vh;
+        width: 100vw;
+        overflow: hidden;
+    }
+
+    main img:hover {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+
+    .underdiv div {
+        height: 50vh;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    /*            _____________
+   ______________/ TOP DU SITE \______________  */
+
+
+    .mouse {
+        top: 65%;
+        animation: fadeIn 1s forwards 2.5s;
+    }
+
+    .T1 {
+        display: none;
+    }
+
+    .navcontent span {
+        font-size: 3rem;
+    }
+
+    .navcontent h1 {
+        width: 40%;
+    }
+
+    .top {
+        top: 45%
+    }
+
+    .top h1 {
+        text-align: center;
+    }
+
+    .top h5 {
+        text-align: center;
+        top: -2vh;
+        letter-spacing: -1px;
+        font-size: 6vw;
+    }
+
+    .top h1 {
+        font-size: 8vw;
+        letter-spacing: 0px;
+    }
+
+    .top h5 {
+        top: -1.2vh;
+    }
+
+    #secteur {
+        top: 1vh;
+        font-size: 5vw;
+        font-family: light;
+        color: black;
+        -webkit-text-stroke: 0px black;
+    }
+
+    /*            _____________
+   ______________/ MES PROJETS \______________  */
+
+    main h1 {
+        font-size: 5vw;
+        margin-top: 30px;
+        letter-spacing: 0;
+    }
+
+    main h5 {
+        letter-spacing: 0;
+        font-size: 3.8vw;
+        margin-top: 40px;
+        margin: 20px;
+    }
+
+    .underdiv div {
+        height: fit-content !important;
+        display: flex;
+        justify-content: center;
+    }
+
+    main {
+        flex-direction: column;
+        position: auto;
+        overflow: hidden;
+    }
+
+    .sticky-container {
+        height: fit-content !important;
+    }
+
+    main img {
+        border-top: solid 1px black;
+        height: 50vh;
+    }
+
+    .underdiv div {
+        padding-bottom: 3vh;
+    }
+
+    /*            __________
+   ______________/ CONTACTS \______________  */
+
+    #cv img {
+        height: 40vh;
+    }
+
+    .contact {
+        flex-direction: column;
+        height: 90vh;
+    }
+
+    .contact h1 {
+        font-size: 6vw;
+    }
+
+    #infos {
+        margin-top: 20px;
+    }
+
+    #infos img {
+        width: 10vw;
+    }
+
+    #infos h5 {
+        font-size: 3vw;
+    }
+}

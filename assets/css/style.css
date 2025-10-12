@@ -1,0 +1,56 @@
+
+@font-face {
+    font-family: bold;
+    src: url(Poppins-Bold.ttf);
+}
+
+
+@font-face {
+    font-family: regular;
+    src: url(Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: light;
+    src: url(Poppins-Light.ttf);
+}
+
+@font-face {
+    font-family: boldd;
+    src: url(Montserrat-Bold.ttf);
+}
+
+@font-face {
+    font-family: regularr;
+    src: url(Montserrat-Regular.ttf);
+}
+
+@font-face {
+    font-family: lightt;
+    src: url(Montserrat-Light.ttf);
+}
+
+* {
+    font-family: regular;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+
+body {
+    overflow-x: hidden;
+}
+
+/*                _________
+   ______________/ NAV BAR \______________  */
+
+
+
+
