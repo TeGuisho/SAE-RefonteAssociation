@@ -1,33 +1,33 @@
 
 @font-face {
     font-family: bold;
-    src: url(Poppins-Bold.ttf);
+    src: url(fonts/Poppins-Bold.ttf);
 }
 
 
 @font-face {
     font-family: regular;
-    src: url(Poppins-Regular.ttf);
+    src: url(fonts/Poppins-Regular.ttf);
 }
 
 @font-face {
     font-family: light;
-    src: url(Poppins-Light.ttf);
+    src: url(fonts/Poppins-Light.ttf);
 }
 
 @font-face {
     font-family: boldd;
-    src: url(Montserrat-Bold.ttf);
+    src: url(fonts/Montserrat-Bold.ttf);
 }
 
 @font-face {
     font-family: regularr;
-    src: url(Montserrat-Regular.ttf);
+    src: url(fonts/Montserrat-Regular.ttf);
 }
 
 @font-face {
     font-family: lightt;
-    src: url(Montserrat-Light.ttf);
+    src: url(fonts/Montserrat-Light.ttf);
 }
 
 * {
