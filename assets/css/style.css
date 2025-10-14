@@ -1,56 +1,284 @@
+/* ========== Variables & Reset ========== */
 
-@font-face {
-    font-family: bold;
-    src: url(fonts/Poppins-Bold.ttf);
+:root{
+  --c-bg:#ffffff;
+  --c-text:#111;
+  --c-muted:#666;
+  --c-brand:#343636;
+  --c-brand-strong:#007d9b;
+  --c-brand-soft: rgba(0,158,197,.30);
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0,0,0,.08);
 }
 
-
-@font-face {
-    font-family: regular;
-    src: url(fonts/Poppins-Regular.ttf);
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: "Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  color:var(--c-text);
+  background:var(--c-bg);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
 
-@font-face {
-    font-family: light;
-    src: url(fonts/Poppins-Light.ttf);
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* ========== Layout helpers ========== */
+.container{
+      max-width: 95vw;
+  margin-inline:auto;
 }
 
-@font-face {
-    font-family: boldd;
-    src: url(fonts/Montserrat-Bold.ttf);
+/* ========== Topbar & Nav ========== */
+
+
+
+/* ==========Scooby-doo ouh ouh menu ========= */
+
+.scoobyDooMenu {
+    width: 100%;
+    background-color: #ffffffd0;
+    backdrop-filter: blur(5px);
+    z-index: 999;
+    height: 42vh;
+    display: flex;
+    position: absolute;
+    top: 20vh;
+    left: 0;
 }
 
-@font-face {
-    font-family: regularr;
-    src: url(fonts/Montserrat-Regular.ttf);
+.sousMenu {
+    margin-left: 20vw;
+    margin-top: 10vh;
 }
 
-@font-face {
-    font-family: lightt;
-    src: url(fonts/Montserrat-Light.ttf);
+.seg-partie {
+    width: 85%;
+    background-color: var(--c-text);
+    height: 2px;
+    border-radius: 2px;
+    margin: 1.6rem 0 .8rem 15%;
 }
 
-* {
-    font-family: regular;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+.topbar{
+  background:#fff;
+  border-bottom:1px solid #eee;
+  height: 20vh;
+  display: flex;
+}
+.topbar__inner{
+  display:flex;
+  align-items:center;
+  justify-content: space-around;
+  gap:1rem;
+  padding:1rem 0;
+}
+.brand__logo{height:130px;width:auto}
+
+.search{
+  margin-left:auto;
+  position:relative;
+  width:min(580px, 55vw);
+}
+.search__input{
+  width:100%;
+  height:48px;
+  border-radius:48px;
+  padding:0 3.25rem 0 1.25rem;
+  border:1px solid #D9D9D9;
+  background:#D9D9D9;
+  outline:none;
+  font-size:16px;
+}
+.search__input:focus{border-color:var(--c-brand)}
+
+.search__btn{
+  position:absolute;
+  right:.5rem; top:50%;
+  translate:0 -50%;
+  height:38px; width:38px;
+  border:0; border-radius:999px;
+  background: none;
+  display:grid; place-items:center;
+  cursor:pointer;
+}   
+
+.nav-toggle{
+  display:none;
+  margin-left:.5rem;
+  padding:.6rem .9rem;
+  border:1px solid #ddd;
+  border-radius:8px;
+  background:#fff;
+  cursor:pointer;
+}
+.nav{
+  background:#fff;
+}
+.nav__list{
+  position: relative;
+  left: .25rem;
+  display:flex; flex-wrap:wrap; gap:1rem 2rem;
+  padding: .8rem 0;
+  list-style:none; margin:0;
+}
+.nav__link{
+  font-size:16px;
+  line-height:1;
+  padding:.5rem .25rem;
+  border-radius:6px;
+}
+.nav__link:hover{background:#f7f7f7}
+
+/* ========== Hero ========== */
+.hero{
+  position:relative;
+  min-height:52vh;
+  display:grid;
+  align-items:center;
+  color:#fff;
+}
+.hero__bg{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.35)),
+    var(--hero-bg) center/cover no-repeat;
+  z-index:-1;
+}
+.hero__content{padding:4rem 0}
+.hero__panel{
+  width:min(1084px, 100%);
+  background: var(--c-brand-soft);
+  padding:1.5rem 2rem;
+  border-radius:12px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(2px);
+}
+.hero__title{
+  font-family:"Montserrat", sans-serif;
+  text-transform:uppercase;
+  font-weight:900;
+  font-size:clamp(28px, 4vw, 48px);
+  margin:0 0 .5rem 0;
+  color:#fff;
+}
+.hero__text{
+  font-family:"Poppins", sans-serif;
+  font-size:18px;
+  line-height:1.6;
+  margin:0;
+  color:#fff;
 }
 
-
-body::-webkit-scrollbar {
-    display: none;
+/* ========== Cards ========== */
+.cards{padding:4rem 0}
+.cards__grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2rem;
+}
+.card{
+  position:relative;
+  min-height:520px;
+  border-radius:16px;
+  overflow:hidden;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:2rem;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.0) 25%, rgba(0,0,0,.55) 75%),
+    var(--card-bg) center/cover no-repeat;
+  box-shadow: var(--shadow);
+}
+.card__title{
+  font-family:"Montserrat",sans-serif;
+  font-weight:900;
+  text-transform:uppercase;
+  font-size:clamp(20px, 2.2vw, 36px);
+  margin:0 0 .5rem 0;
+}
+.card__text{
+  font-size:18px;
+  line-height:1.5;
+  margin:0;
 }
 
-
-body {
-    overflow-x: hidden;
+/* ========== Partners (stripe + logos) ========== */
+.partners{
+  background: rgba(96,145,157,.30);
+  padding:3rem 0 2rem;
+  position:relative;
+}
+.partners__stripe{
+  position:absolute;
+  left:calc(50% - 520px);
+  top:1.5rem;
+  width:521px; height:46px;
+  background: rgba(0,158,197,.40);
+  z-index:0;
+}
+.section-title{
+  position:relative;
+  z-index:1;
+  font-family:"Montserrat", sans-serif;
+  text-transform:uppercase;
+  font-weight:900;
+  letter-spacing:.02em;
+  font-size:clamp(28px, 4vw, 64px);
+  margin:0 0 1.25rem 0;
+  text-align:center;
+}
+.media-logos{
+  display:flex; flex-wrap:wrap;
+  align-items:center; justify-content:center;
+  gap:2.25rem 3.5rem;
+  list-style:none; margin:2rem 0 0; padding:0;
+}
+.media-logos img{
+  max-height:90px; width:auto; filter:grayscale(0%); opacity:.95;
 }
 
-/*                _________
-   ______________/ NAV BAR \______________  */
+/* ========== Links grid ========== */
+.links{padding:3.5rem 0}
+.links__heading{position:relative; margin-bottom:2rem}
+.heading__stripe{
+  position:absolute; right:0; top:.5rem;
+  width:521px; height:46px;
+  background: rgba(0,158,197,.40);
+}
+.links__grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2rem;
+}
+.link-card{
+  position:relative;
+  border-radius:16px;
+  min-height:260px;
+  overflow:hidden;
+  display:flex; align-items:flex-start; justify-content:flex-start;
+  padding:1.25rem;
+  color:#fff;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.15) 10%, rgba(0,0,0,.55) 80%),
+    var(--img) center/cover no-repeat;
+  box-shadow: var(--shadow);
+}
+.link-card__label{
+  font-family:"Montserrat",sans-serif;
+  font-weight:800; text-transform:uppercase;
+  font-size:24px;
+}
 
-
-
-
+/* ========== Footer ========== */
+.footer{
+  background:#009EC5;
+  color:#fff;
+  padding:1.25rem 0;
+  margin-top:3rem;
+}
+.footer__inner{display:flex; justify-content:center;}
