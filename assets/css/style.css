@@ -11,6 +11,48 @@
   --shadow: 0 10px 30px rgba(0,0,0,.08);
 }
 
+@font-face {
+  font-family: "Montserrat";
+  src: url(/assets/css/fonts/Montserrat-Regular.ttf) format("ttf");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url(/assets/css/fonts/Montserrat-Light.ttf) format("ttf");
+  font-style: light;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url(/assets/css/fonts/Montserrat-Bold.ttf) format("ttf");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url(/assets/css/fonts/Poppins-Regular.ttf) format("ttf");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url(/assets/css/fonts/Poppins-Light.ttf) format("ttf");
+  font-style: light;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url(/assets/css/fonts/Poppins-Bold.ttf) format("ttf");
+  font-style: normal;
+  font-weight: 700;
+}
+
 *{box-sizing:border-box}
 html,body{height:100%;}
 body{
@@ -307,9 +349,9 @@ a{
 }
 
 .newsletter-container {
-  background-color: #f7f7f7;
+  background-color: #fff;
   width: 60vw;
-  height: 70vh;
+  height: 70%;
   border-radius: 1vw;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -327,6 +369,66 @@ a{
   scale: 300%;
 }
 
+.newsletter-forms {
+  grid-column: 2 / 4;
+  padding: 60px 30px;
+}
+
+.newsletter-forms > h1 {
+  font-family: "Montserrat";
+  font-size: 3rem;
+}
+
+.newsletter-forms > p {
+  margin-top: 5%;
+  margin-bottom: 10%;
+  padding-right: 30px;
+  font-family: "Poppins";
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.forms-users-name {
+  display: flex;
+  padding-right: 30px ;
+  justify-content: space-between;
+}
+
+.forms-users-name > input {
+  padding: 5px 16% 5px 20px;
+}
+
+.user-mail-submit {
+  margin-top: 2%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-right: 30px;
+}
+
+.user-mail-submit > input {
+  padding: 5px 58% 5px 20px;
+}
+
+.user-mail-submit > button {
+  padding: 5px 15px 5px;
+}
+
+.forms-input {
+  border: none;
+  background: #D9D9D9;
+  border-radius: 7px;
+  transition: .4s;
+}
+
+.forms-button:hover {
+  transition: .2s;
+  background: #009EC5;
+}
+
+.forms-button:hover > img {
+  filter: invert(100%)
+}
 
 /* ========== Footer ========== */
 .footer{
