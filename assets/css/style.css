@@ -293,6 +293,41 @@ a{
   font-size:24px;
 }
 
+/* ========== Newsletter ========== */
+
+.newsletter-section {
+  background-color: #009EC5;
+  width: 100vw;
+  height: 95vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.newsletter-container {
+  background-color: #f7f7f7;
+  width: 60vw;
+  height: 70vh;
+  border-radius: 1vw;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+}
+
+.newsletter-picture {
+  grid-column: 1;
+  grid-row: 1;
+  overflow: hidden;
+}
+
+.newsletter-picture > img {
+  margin: 50% 20% 70% 10%;
+  scale: 300%;
+}
+
+
 /* ========== Footer ========== */
 .footer{
   background:#009EC5;
