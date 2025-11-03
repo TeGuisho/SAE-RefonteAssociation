@@ -504,7 +504,7 @@ a {
 .newsletter-section {
   background-color: #009EC5;
   width: 100vw;
-  height: 95vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
