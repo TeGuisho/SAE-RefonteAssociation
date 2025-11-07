@@ -293,6 +293,46 @@ a{
   font-size:24px;
 }
 
+/* ======== Partenaires ========= */
+
+
+.card-group > a {
+    padding: 0;
+}
+
+.card-partenaires {
+    min-height: 160px;
+    margin: 20px;
+    display:flex;
+    flex-direction:column;
+    padding-bottom: 0;
+}
+.card-partenaires .card-img-top{
+    height:120px; /* hauteur fixe pour uniformiser */
+    object-fit:contain; /* conserve les proportions */
+    background: #fff; /* fond blanc pour logos clairs */
+    padding: 0.75rem;
+}
+.card-partenaires .card-body{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+    text-align:center;
+}
+
+/* Petite responsivité: réduire la hauteur sur petits écrans */
+@media (max-width:576px){
+    .card-partenaires .card-img-top{height:80px}
+    .cards-container{
+        justify-content: center;
+    }
+    .cards-container .card-partenaires{
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
 /* ========== Footer ========== */
 .footer{
   background:#009EC5;
