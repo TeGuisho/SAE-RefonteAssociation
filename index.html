@@ -1,281 +1,393 @@
 <!DOCTYPE html>
 <html lang="fr" itemscope itemtype="http://schema.org/Person">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>FAGE | Fédération des Associations Générales Etudiantes</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="description" content="" />
-    <meta name="keywords" content="" />
+  <title>FAGE | Fédération des Associations Générales Etudiantes</title>
 
-        <link href="/assets/css/style.css" rel="stylesheet" />
+
+    <link href="/assets/css/style.css" rel="stylesheet" />
     <link href="/assets/css/responsive.css" rel="stylesheet" />
 
-    <!-- Bootstrap -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
-    />
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"
-    ></script>
+  <link href="/assets/css/style.css" rel="stylesheet" />
+  <link href="/assets/css/responsive.css" rel="stylesheet" />
 
-    <!-- Open Graph (réseaux sociaux) -->
-    <meta
-      property="og:title"
-      content="FAGE | Fédération des Associations Générales Etudiantes"
-    />
-    <meta property="og:description" content="" />
-    <meta property="og:image" content="ttps://fage.org/logo.png" />
-    <meta property="og:url" content="https://fage.org/" />
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
 
-    <link rel="icon" type="image/x-icon" href="/fage.png" />
+  <!-- Open Graph (réseaux sociaux) -->
+  <meta property="og:title" content="FAGE | Fédération des Associations Générales Etudiantes" />
+  <meta property="og:description" content="" />
+  <meta property="og:image" content="ttps://fage.org/logo.png" />
+  <meta property="og:url" content="https://fage.org/" />
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
-  </head>
+  <link rel="icon" type="image/x-icon" href="/fage.png" />
 
-  <body>
-    <!-- ===== Header / Topbar ===== -->
-    <header class="topbar">
-      <div class="container topbar__inner">
-        <div>
-          <a class="brand" href="/" aria-label="Accueil La Fage">
-            <img
-              src="/assets/img/fage.png"
-              alt="La Fage — logo"
-              class="brand__logo"
-            />
-          </a>
-        </div>
-        <div>
-          <form class="search" role="search" aria-label="Recherche">
-            <input
-              type="search"
-              class="search__input"
-              placeholder="Rechercher"
-            />
-            <button
-              class="search__btn"
-              type="submit"
-              aria-label="Lancer la recherche"
-            >
-              <img
-                src="/assets/img/recherche.png"
-                alt=""
-                width="20"
-                height="20"
-              />
-            </button>
-          </form>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600&display=swap"
+    rel="stylesheet" />
+</head>
 
-          <button
-            class="nav-toggle"
-            aria-expanded="false"
-            aria-controls="main-nav"
-          >
-            Menu
-          </button>
-
-          <div class="seg-partie"></div>
-
-          <nav id="main-nav" class="nav">
-            <div>
-              <ul class="nav__list">
-                <li><a href="#" class="nav__link">La Fage</a></li>
-                <li><a href="#" class="nav__link">Mes droits</a></li>
-                <li><a href="#" class="nav__link">Evenements</a></li>
-                <li><a href="#" class="nav__link">Formations</a></li>
-                <li><a href="#" class="nav__link">Actualités et Presses</a></li>
-                <li>
-                  <a href="#" class="nav__link">Services aux associations</a>
-                </li>
-              </ul>
-            </div>
-          </nav>
-        </div>
+<body>
+  <!-- ===== Header / Topbar ===== -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div>
+        <a class="brand" href="/" aria-label="Accueil La Fage">
+          <img src="/assets/img/fage.png" alt="La Fage — logo" class="brand__logo" />
+        </a>
       </div>
-    </header>
+      <div>
+        <form class="search" role="search" aria-label="Recherche">
+          <input type="search" class="search__input" placeholder="Rechercher" />
+          <button class="search__btn" type="submit" aria-label="Lancer la recherche">
+            <img src="/assets/img/recherche.png" alt="" width="20" height="20" />
+          </button>
+        </form>
 
-    <div class="scoobyDooMenu">
-      <div class="sousMenu" id="laFage">
-        <div>
-          <h4>La FAGE</h4>
-          <a href="#">Qui sommes-nous ?</a>
-          <a href="#">La gouernance</a>
-          <a href="#">L'équipe nationale</a>
-          <a href="#">Nos membres</a>
-          <a href="#">L'AAAF</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+          Menu
+        </button>
+
+        <div class="seg-partie"></div>
+
+        <nav id="main-nav" class="nav">
+          <div>
+            <ul class="nav__list">
+              <a onmouseover="derouler('laFage')" onmouseleave="enrouler('laFage')" class="nav__link">La Fage</a>
+              <a onmouseover="derouler('mesDroits')" onmouseleave="enrouler('mesDroits')" class="nav__link">Mes
+                droits</a>
+              <a onmouseover="derouler('evenements')" onmouseleave="enrouler('evenements')"
+                class="nav__link">Evenements</a>
+              <a onmouseover="derouler('formations')" onmouseleave="enrouler('formations')"
+                class="nav__link">Formations</a>
+              <a onmouseover="derouler('actualites')" onmouseleave="enrouler('actualites')" class="nav__link">Actualités
+                et Presses</a>
+              <a onmouseover="derouler('services')" onmouseleave="enrouler('services')" class="nav__link">Services aux
+                associations</a>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="scoobyDooMenu" value="" onmouseover="derouler(this.value)" onmouseleave="enrouler(this.value)">
+    <div class="sousMenu" id="laFage">
+      <div>
+        <h4>La FAGE</h4>
+        <a href="#">Qui sommes-nous ?</a>
+        <a href="#">La gouernance</a>
+        <a href="#">L'équipe nationale</a>
+        <a href="#">Nos membres</a>
+        <a href="#">L'AAAF</a>
+      </div>
+      <div>
+        <h4>Nos Idées</h4>
+        <a href="#">Élections CNESER</a>
+        <a href="#">Enseignement supérieur</a>
+        <a href="#">Présidentielle 2022</a>
+        <a href="#">Social</a>
+        <a href="#">Jeunesse</a>
+        <a href="#">Transition écologique</a>
+      </div>
+      <div>
+        <h4>Innovation sociale</h4>
+        <a href="#">Prévention par les pairs</a>
+        <a href="#">Évènement responsable</a>
+        <a href="#">Lutte contre les précarités</a>
+        <a href="#">Action citoyenne</a>
+        <a href="#">Vivre en bonne santé</a>
+        <a href="#">Évoluer dans un environnement durable</a>
+      </div>
+    </div>
+    <div class="sousMenu" id="mesDroits">
+      <div>
+        <h4>La FAGE</h4>
+        <a href="#">Qui sommes-nous ?</a>
+        <a href="#">La gouernance</a>
+        <a href="#">L'équipe nationale</a>
+        <a href="#">Nos membres</a>
+        <a href="#">L'AAAF</a>
+      </div>
+      <div>
+        <h4>Nos Idées</h4>
+        <a href="#">Élections CNESER</a>
+        <a href="#">Enseignement supérieur</a>
+        <a href="#">Présidentielle 2022</a>
+        <a href="#">Social</a>
+        <a href="#">Jeunesse</a>
+        <a href="#">Transition écologique</a>
+      </div>
+      <div>
+        <h4>Innovation sociale</h4>
+        <a href="#">Prévention par les pairs</a>
+        <a href="#">Évènement responsable</a>
+        <a href="#">Lutte contre les précarités</a>
+        <a href="#">Action citoyenne</a>
+        <a href="#">Vivre en bonne santé</a>
+        <a href="#">Évoluer dans un environnement durable</a>
+      </div>
+    </div>
+    <div class="sousMenu" id="evenements">
+      <div>
+        <h4>La FAGE</h4>
+        <a href="#">Qui sommes-nous ?</a>
+        <a href="#">La gouernance</a>
+        <a href="#">L'équipe nationale</a>
+        <a href="#">Nos membres</a>
+        <a href="#">L'AAAF</a>
+      </div>
+      <div>
+        <h4>Nos Idées</h4>
+        <a href="#">Élections CNESER</a>
+        <a href="#">Enseignement supérieur</a>
+        <a href="#">Présidentielle 2022</a>
+        <a href="#">Social</a>
+        <a href="#">Jeunesse</a>
+        <a href="#">Transition écologique</a>
+      </div>
+      <div>
+        <h4>Innovation sociale</h4>
+        <a href="#">Prévention par les pairs</a>
+        <a href="#">Évènement responsable</a>
+        <a href="#">Lutte contre les précarités</a>
+        <a href="#">Action citoyenne</a>
+        <a href="#">Vivre en bonne santé</a>
+        <a href="#">Évoluer dans un environnement durable</a>
+      </div>
+    </div>
+    <div class="sousMenu" id="formations">
+      <div>
+        <h4>La FAGE</h4>
+        <a href="#">Qui sommes-nous ?</a>
+        <a href="#">La gouernance</a>
+        <a href="#">L'équipe nationale</a>
+        <a href="#">Nos membres</a>
+        <a href="#">L'AAAF</a>
+      </div>
+      <div>
+        <h4>Nos Idées</h4>
+        <a href="#">Élections CNESER</a>
+        <a href="#">Enseignement supérieur</a>
+        <a href="#">Présidentielle 2022</a>
+        <a href="#">Social</a>
+        <a href="#">Jeunesse</a>
+        <a href="#">Transition écologique</a>
+      </div>
+      <div>
+        <h4>Innovation sociale</h4>
+        <a href="#">Prévention par les pairs</a>
+        <a href="#">Évènement responsable</a>
+        <a href="#">Lutte contre les précarités</a>
+        <a href="#">Action citoyenne</a>
+        <a href="#">Vivre en bonne santé</a>
+        <a href="#">Évoluer dans un environnement durable</a>
+      </div>
+    </div>
+    <div class="sousMenu" id="actualites">
+      <div>
+        <h4>La FAGE</h4>
+        <a href="#">Qui sommes-nous ?</a>
+        <a href="#">La gouernance</a>
+        <a href="#">L'équipe nationale</a>
+        <a href="#">Nos membres</a>
+        <a href="#">L'AAAF</a>
+      </div>
+      <div>
+        <h4>Nos Idées</h4>
+        <a href="#">Élections CNESER</a>
+        <a href="#">Enseignement supérieur</a>
+        <a href="#">Présidentielle 2022</a>
+        <a href="#">Social</a>
+        <a href="#">Jeunesse</a>
+        <a href="#">Transition écologique</a>
+      </div>
+      <div>
+        <h4>Innovation sociale</h4>
+        <a href="#">Prévention par les pairs</a>
+        <a href="#">Évènement responsable</a>
+        <a href="#">Lutte contre les précarités</a>
+        <a href="#">Action citoyenne</a>
+        <a href="#">Vivre en bonne santé</a>
+        <a href="#">Évoluer dans un environnement durable</a>
+      </div>
+    </div>
+    <div class="sousMenu" id="services">
+      <div>
+        <h4>La FAGE</h4>
+        <a href="#">Qui sommes-nous ?</a>
+        <a href="#">La gouernance</a>
+        <a href="#">L'équipe nationale</a>
+        <a href="#">Nos membres</a>
+        <a href="#">L'AAAF</a>
+      </div>
+      <div>
+        <h4>Nos Idées</h4>
+        <a href="#">Élections CNESER</a>
+        <a href="#">Enseignement supérieur</a>
+        <a href="#">Présidentielle 2022</a>
+        <a href="#">Social</a>
+        <a href="#">Jeunesse</a>
+        <a href="#">Transition écologique</a>
+      </div>
+      <div>
+        <h4>Innovation sociale</h4>
+        <a href="#">Prévention par les pairs</a>
+        <a href="#">Évènement responsable</a>
+        <a href="#">Lutte contre les précarités</a>
+        <a href="#">Action citoyenne</a>
+        <a href="#">Vivre en bonne santé</a>
+        <a href="#">Évoluer dans un environnement durable</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-label="Mise en avant">
+    <div class="hero__bg" style="--hero-bg: url('/assets/img/amphi.png')"></div>
+    <div class="container hero__content">
+      <div class="hero__panel">
+        <h1 class="hero__title">Lorem ipsum dolor</h1>
+        <p class="hero__text">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
+          et est sagittis, commodo neque in, commodo felis. Vivamus vestibulum
+          sapien vel orci venenatis egestas. Orci varius natoque penatibus et
+          magnis dis parturient montes, nascetur ridiculus mus. Donec
+          consequat erat tincidunt aliquam blandit. Etiam purus purus, dictum
+          et urna maximus, sodales vehicula nibh. Morbi volutpat est non enim
+          consequat, non commodo neque maximus. Morbi in accumsan leo. Morbi
+          semper, risus interdum egestas sollicitudin
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Cartes ===== -->
+  <section class="cards" aria-label="Mises en avant">
+    <div class="cards__grid">
+      <article class="card" style="--card-bg: url('/assets/img/travailEnGrpHaut.png')">
+        <h3 class="card__title">Lorem ipsum dolor</h3>
+        <p class="card__text">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
+          et est sagittis, commodo neque in, commodo felis. Vivamus vestibulum
+          sapien vel orci venenatis egestas
+        </p>
+      </article>
+
+      <article class="card" style="--card-bg: url('/assets/img/travailEnGrp.png')">
+        <h3 class="card__title">Lorem ipsum dolor</h3>
+        <p class="card__text">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
+          et est sagittis, commodo neque in, commodo felis. Vivamus vestibulum
+          sapien vel orci venenatis egestas
+        </p>
+      </article>
+
+      <article class="card" style="--card-bg: url('/assets/img/manifFage.png')">
+        <h3 class="card__title">Lorem ipsum dolor</h3>
+        <p class="card__text">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
+          et est sagittis, commodo neque in, commodo felis. Vivamus vestibulum
+          sapien vel orci venenatis egestas
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Partenaires ===== -->
+  <section class="partners" aria-label="Nos partenaires">
+    <div class="slider">
+      <div class="slide-track">
+        <div class="slide">
+          <img src="/assets/img/partner/erasmus.png" height="200" width="300" alt="" />
         </div>
-        <div>
-          <h4>Nos Idées</h4>
-          <a href="#">Élections CNESER</a>
-          <a href="#">Enseignement supérieur</a>
-          <a href="#">Présidentielle 2022</a>
-          <a href="#">Social</a>
-          <a href="#">Jeunesse</a>
-          <a href="#">Transition écologique</a>
+        <div class="slide">
+          <img src="/assets/img/partner/france.png" height="200" width="300" alt="" />
         </div>
-        <div>
-          <h4>Innovation sociale</h4>
-          <a href="#">Prévention par les pairs</a>
-          <a href="#">Évènement responsable</a>
-          <a href="#">Lutte contre les précarités</a>
-          <a href="#">Action citoyenne</a>
-          <a href="#">Vivre en bonne santé</a>
-          <a href="#">Évoluer dans un environnement durable</a>
+        <div class="slide">
+          <img src="/assets/img/partner/franceinfo.png" height="200" width="300" alt="" />
+        </div>
+        <div class="slide">
+          <img src="/assets/img/partner/libe.png" height="200" width="300" alt="" />
+        </div>
+        <div class="slide">
+          <img src="/assets/img/partner/repu.png" height="200" width="300" alt="" />
+        </div>
+
+        <div class="slide">
+          <img src="/assets/img/partner/erasmus.png" height="200" width="300" alt="" />
+        </div>
+        <div class="slide">
+          <img src="/assets/img/partner/france.png" height="200" width="300" alt="" />
+        </div>
+        <div class="slide">
+          <img src="/assets/img/partner/franceinfo.png" height="200" width="300" alt="" />
+        </div>
+        <div class="slide">
+          <img src="/assets/img/partner/libe.png" height="200" width="300" alt="" />
+        </div>
+        <div class="slide">
+          <img src="/assets/img/partner/repu.png" height="200" width="300" alt="" />
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- ===== Hero ===== -->
-    <section class="hero" aria-label="Mise en avant">
-      <div
-        class="hero__bg"
-        style="--hero-bg: url('/assets/img/amphi.png')"
-      ></div>
-      <div class="container hero__content">
-        <div class="hero__panel">
-          <h1 class="hero__title">Lorem ipsum dolor</h1>
-          <p class="hero__text">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
-            et est sagittis, commodo neque in, commodo felis. Vivamus vestibulum
-            sapien vel orci venenatis egestas. Orci varius natoque penatibus et
-            magnis dis parturient montes, nascetur ridiculus mus. Donec
-            consequat erat tincidunt aliquam blandit. Etiam purus purus, dictum
-            et urna maximus, sodales vehicula nibh. Morbi volutpat est non enim
-            consequat, non commodo neque maximus. Morbi in accumsan leo. Morbi
-            semper, risus interdum egestas sollicitudin
-          </p>
-        </div>
+  <!-- ===== Liens utiles ===== -->
+  <section class="links" aria-label="Liens utiles">
+      <div class="links__heading container">
+        <div class="heading__stripe"></div>
+        <h2 class="section-title">Liens Utiles</h2>
       </div>
-    </section>
 
-    <!-- ===== Cartes ===== -->
-    <section class="cards" aria-label="Mises en avant">
-      <div class="container cards__grid">
-        <article
-          class="card"
-          style="--card-bg: url('/assets/img/travailEnGrpHaut.png')"
-        >
-          <h3 class="card__title">Lorem ipsum dolor</h3>
-          <p class="card__text">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
-            et est sagittis, commodo neque in, commodo felis. Vivamus vestibulum
-            sapien vel orci venenatis egestas
-          </p>
-        </article>
-
-        <article
-          class="card"
-          style="--card-bg: url('/assets/img/travailEnGrp.png')"
-        >
-          <h3 class="card__title">Lorem ipsum dolor</h3>
-          <p class="card__text">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
-            et est sagittis, commodo neque in, commodo felis. Vivamus vestibulum
-            sapien vel orci venenatis egestas
-          </p>
-        </article>
-
-        <article
-          class="card"
-          style="--card-bg: url('/assets/img/manifFage.png')"
-        >
-          <h3 class="card__title">Lorem ipsum dolor</h3>
-          <p class="card__text">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
-            et est sagittis, commodo neque in, commodo felis. Vivamus vestibulum
-            sapien vel orci venenatis egestas
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== Partenaires ===== -->
-    <section class="partners" aria-label="Nos partenaires">
-      <div class="partners__stripe"></div>
-      <div class="container">
-        <h2 class="section-title">Nos partenaires</h2>
-        <ul class="media-logos" aria-label="Partenaires — logos médias">
-          <li><img src="/assets/img/libe.png" alt="Partenaire 1" /></li>
-          <li><img src="/assets/img/erasmus.png" alt="Partenaire 2" /></li>
-          <li><img src="/assets/img/franceinfo.png" alt="Partenaire 3" /></li>
-          <li><img src="/assets/img/nouvellerep.png" alt="Partenaire 4" /></li>
-          <li><img src="/assets/img/france.png" alt="Partenaire 5" /></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== Liens utiles ===== -->
-    <section class="links" aria-label="Liens utiles">
-      <div class="container">
-        <div class="links__heading">
-          <div class="heading__stripe"></div>
-          <h2 class="section-title">Liens Utiles</h2>
+      <div class="links__grid">
+        <div class="links__group">
+          <article class="links__50" style="--card-bg: url('/assets/img/travailEnGrpHaut.png')">
+            <h3 class="link__title">Lorem ipsum dolor</h3>
+          </article>
+          <article class="links__30" style="--card-bg: url('/assets/img/travailEnGrpHaut.png')">
+            <h3 class="link__title">Lorem ipsum dolor</h3>
+          </article>
         </div>
 
-        <div class="links__grid">
-          <a
-            class="link-card"
-            href="#"
-            style="--img: url('/assets/img/rectangle14.jpg')"
-          >
-            <span class="link-card__label">Lorem ipsum dolor</span>
-          </a>
-          <a
-            class="link-card"
-            href="#"
-            style="--img: url('/assets/img/rectangle15.jpg')"
-          >
-            <span class="link-card__label">Lorem ipsum dolor</span>
-          </a>
-          <a
-            class="link-card"
-            href="#"
-            style="--img: url('/assets/img/rectangle16.jpg')"
-          >
-            <span class="link-card__label">Lorem ipsum dolor</span>
-          </a>
-          <a
-            class="link-card"
-            href="#"
-            style="--img: url('/assets/img/rectangle17.jpg')"
-          >
-            <span class="link-card__label">Lorem ipsum dolor</span>
-          </a>
-          <a
-            class="link-card"
-            href="#"
-            style="--img: url('/assets/img/rectangle18.jpg')"
-          >
-            <span class="link-card__label">Lorem ipsum dolor</span>
-          </a>
-          <a
-            class="link-card"
-            href="#"
-            style="--img: url('/assets/img/rectangle19.jpg')"
-          >
-            <span class="link-card__label">Lorem ipsum dolor</span>
-          </a>
+
+        <div class="links__group">
+          <article class="links__30" style="--card-bg: url('/assets/img/travailEnGrpHaut.png')">
+            <h3 class="link__title">Lorem ipsum dolor</h3>
+          </article>
+          <article class="links__50" style="--card-bg: url('/assets/img/travailEnGrpHaut.png')">
+            <h3 class="link__title">Lorem ipsum dolor</h3>
+          </article>
+        </div>
+
+
+        <div class="links__group">
+          <article class="links__50" style="--card-bg: url('/assets/img/travailEnGrpHaut.png')">
+            <h3 class="link__title">Lorem ipsum dolor</h3>
+          </article>
+          <article class="links__30" style="--card-bg: url('/assets/img/travailEnGrpHaut.png')">
+            <h3 class="link__title">Lorem ipsum dolor</h3>
+          </article>
         </div>
       </div>
-    </section>
+  </section>
 
-    <footer class="footer">
-      <div class="container footer__inner">
-        <p>© La Fage — Tous droits réservés.</p>
-      </div>
-    </footer>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© La Fage — Tous droits réservés.</p>
+    </div>
+  </footer>
 
-    <script src="/assets/js/app.js" defer></script>
-  </body>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/menuDeroulant.js"></script>
+</body>
+
 </html>
