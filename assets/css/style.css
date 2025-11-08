@@ -499,6 +499,100 @@ a {
   transition: transform 0.3s ease-in-out;
 }
 
+/* ========== Forum ========== */
+
+.forum-container {
+  justify-self: center;
+  display: flex;
+  width: 80vw;
+  background-color: blue;
+  justify-content: center;
+  font-size: .75rem;
+}
+
+.forum-summary {
+  width: 20%;
+  max-height: 200px;
+  background: red;
+  top: 0px;
+  position: sticky;
+  display: flex;
+  flex-flow: column wrap;
+}
+
+.forum-summary > h1 {
+  font-size: 2rem;
+}
+
+.forum-content {
+  width: 80%;
+  min-height: 2000px;
+  background: yellow;
+  padding: 5rem;
+  font-family: "Poppins";
+  font-weight: 400;
+}
+
+.forum-content > h1 {
+  font-size: 3rem;
+  font-family: boldd;
+  text-transform: uppercase;
+}
+
+/* Construction de section */
+
+
+
+.forum-section {
+  margin-bottom: 50px;
+  display: flex;
+  flex-flow: column nowrap;
+}
+
+.forum-section > * {
+  margin: 10px 0 20px;
+} 
+
+.forum-section > img {
+  max-width: 90%;
+  align-self: center;
+}
+
+.forum-section > h1 {
+  font-family: boldd ;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+.forum-section > ul, ol {
+  margin: 20px 0 20px;
+}
+
+.forum-double {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fcontent {
+  width: 58%;
+}
+
+.fcontent > * { 
+  margin: 20px 0 20px;
+}
+
+.forum-crop {
+  width: 40%;
+  overflow: hidden;
+}
+
+.forum-crop {
+  
+}
+
+
 /* ========== Newsletter ========== */
 
 .newsletter-section {
