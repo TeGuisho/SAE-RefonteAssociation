@@ -415,6 +415,120 @@ a {
   width: 300px;
 }
 
+/* ======== Partenaires  ========= */
+
+.hero-banner { position: relative; display:block; }
+.hero-banner img { display:block; width:100%; height:auto; object-fit:cover; }
+
+.hero-banner__overlay{
+    position: absolute;
+    inset: 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.hero-banner__content{
+    pointer-events: auto;
+    position: relative;
+    background: transparent;
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    text-align:center;
+    max-width: 90%;
+}
+
+.hero-banner__content::before{
+    content: "";
+    position: absolute;
+    top: 1.5rem; left: 0.6rem; right: 0.6rem; bottom: 1.5rem;
+    background: rgba(0, 158, 197, 0.4);
+    border-radius: inherit;
+    transform: translate(7rem, 5rem);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Fonts */
+.hero-banner__title{ margin:0; font-family: 'Montserrat', sans-serif; font-weight:900; text-transform:uppercase; color:#fff; font-size:clamp(48px, 7vw, 200px); letter-spacing:0.02em; }
+.card-group > a { padding: 0; }
+
+.card-partenaires {
+  min-height:160px;
+  margin:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:.25rem;
+  border:none !important;
+  background-clip:padding-box;
+  text-decoration:none;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.16);
+  transition: box-shadow .28s ease, transform .18s ease;
+  border-radius:12px;
+}
+
+.card-partenaires .card-img-top{
+  max-height:120px;
+  height:auto;
+  width:auto;
+  display:block;
+  margin:0 auto;
+  object-fit:contain;
+  background:#fff;
+  padding:0.75rem;
+}
+
+.card-partenaires:hover,
+.card-partenaires:focus {
+    box-shadow: 0 30px 90px rgba(0,0,0,0.22);
+    transform: translateY(-6px);
+    outline: none;
+}
+
+.card-caption{
+    width:100%;
+    text-align:center;
+    margin-top:0.35rem;
+    pointer-events: none;
+}
+
+.card-partenaires__label{
+    display:inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color: var(--c-text);
+    background: transparent;
+    padding: 0.15rem 0.35rem;
+    border-radius: 6px;
+}
+
+
+@media (max-width:600px){
+    .hero-banner__content{ padding:0.5rem .75rem; }
+    .hero-banner__title{
+        font-size:clamp(20px, 7.5vw, 40px);
+        padding:0 .25rem;
+    }
+    .hero-banner__subtitle{ font-size:12px; }
+    .hero-banner__content::before{
+        transform:translate(0.8rem,0.6rem);
+        top:0.6rem; left:0.4rem; right:0.4rem; bottom:0.6rem;
+        border-radius:8px;
+    }
+
+    .card-partenaires .card-img-top{height:80px}
+    .cards-container{
+        justify-content: center;
+    }
+    .cards-container .card-partenaires{
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
 /* ========== Links grid ========== */
 .links {
   padding: 3.5rem 0;
