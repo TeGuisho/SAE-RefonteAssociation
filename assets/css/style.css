@@ -44,7 +44,6 @@
 @font-face {
   font-family: "Montserrat";
   src: url(/assets/css/fonts/Montserrat-Light.ttf) format("ttf");
-  font-style: light;
   font-weight: 400;
 }
 
@@ -65,7 +64,6 @@
 @font-face {
   font-family: "Poppins";
   src: url(/assets/css/fonts/Poppins-Light.ttf) format("ttf");
-  font-style: light;
   font-weight: 400;
 }
 
@@ -456,6 +454,7 @@ a {
 .card-group > a { padding: 0; }
 
 .card-partenaires {
+  width: auto;
   min-height:160px;
   margin:20px;
   display:flex;
@@ -508,27 +507,43 @@ a {
 }
 
 
-@media (max-width:600px){
-    .hero-banner__content{ padding:0.5rem .75rem; }
-    .hero-banner__title{
-        font-size:clamp(20px, 7.5vw, 40px);
-        padding:0 .25rem;
-    }
-    .hero-banner__subtitle{ font-size:12px; }
-    .hero-banner__content::before{
-        transform:translate(0.8rem,0.6rem);
-        top:0.6rem; left:0.4rem; right:0.4rem; bottom:0.6rem;
-        border-radius:8px;
+@media (max-width:600px) {
+    .hero-banner__content {
+        padding: 0.5rem .75rem;
     }
 
-    .card-partenaires .card-img-top{height:80px}
-    .cards-container{
+    .hero-banner__title {
+        font-size: clamp(20px, 7.5vw, 40px);
+        padding: 0 .25rem;
+    }
+
+    .hero-banner__subtitle {
+        font-size: 12px;
+    }
+
+    .hero-banner__content::before {
+        transform: translate(0.8rem, 0.6rem);
+        top: 0.6rem;
+        left: 0.4rem;
+        right: 0.4rem;
+        bottom: 0.6rem;
+        border-radius: 8px;
+    }
+
+    .card-partenaires .card-img-top {
+        height: 80px
+    }
+
+    .cards-container {
         justify-content: center;
     }
-    .cards-container .card-partenaires{
+
+    .cards-container .card-partenaires {
         flex: 1 1 100%;
         max-width: 100%;
     }
+}
+
 /* ========== Links grid ========== */
 .links {
   padding: 3.5rem 0;
