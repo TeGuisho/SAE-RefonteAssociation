@@ -47,26 +47,34 @@
             </div>
 
             <div class="newsletter-forms">
-              <h1>Inscrivez-vous à notre Newsletter</h1>
-              <p>      
-                Ensemble, rendons la vie des jeunes plus belle ! 
-                Découvre nos projets, nos réussites et nos prochaines actions dans notre newsletter mensuelle.
-              </p>
-              <form action="#newsletter" method="post">
 
-                <div class="forms-users-name">
-                  <input type="text" class="newsletter-user-name forms-input" placeholder="Nom">
-                  <input type="text" class="newsletter-user-firstname forms-input" placeholder="Prénom">
-                </div>
+              <div class="news-info">
+
+                <h1>Inscrivez-vous à notre Newsletter</h1>
+                <p>      
+                  Ensemble, rendons la vie des jeunes plus belle ! 
+                  Découvre nos projets, nos réussites et nos prochaines actions dans notre newsletter mensuelle.
+                </p>
+              </div>
+
+              <form class="forms-container" action="#newsletter" method="post">
                 
-                <div class="user-mail-submit">
-                  <input type="email" class="newsletter-user-email forms-input" placeholder="Votre Adresse Email">
-                  <button type="submit" class="forms-input forms-button">
-                    <img src="/assets/img/icons/envelope.svg" alt="Submit">
+                <div class="name-surname">
+                  <input class="form-input user-info" type="text" name="Nom" placeholder="Nom">
+                  <input class="form-input user-info" type="text" name="prenom" placeholder="Prénom">
+                </div>
+                  
+                <div class="email-submit">
+                  <input class="form-input email-info" type="email" name="email" placeholder="Email" required>
+                  
+                  <button class="submit-news" type="submit">
+                    <img src="/assets/img/icons/envelope.svg" alt="envelope">
                   </button>
                 </div>
-                 
+              
+
               </form>
+              
             </div>
         </div>
     </section>
