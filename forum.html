@@ -38,6 +38,9 @@
 
 </head>
 <body>
+
+  <!-- Header  -->
+
    <!--Composition modulaire-->
    <div class="forum-container">
         <div class="forum-summary">
@@ -46,16 +49,19 @@
             <ol>
                 <a href="#sujet1"><li>Bloc Paragraphe</li></a>
                 <a href="#sujet2"><li>Liste</li></a>
-                <a href="#3"><li>Sujet3</li></a>
-                <a href="#4"><li>Sujet4</li></a>
-                <a href="#5"><li>Sujet5</li></a>
+                <a href="#sujet3"><li>Image complète</li></a>
+                <a href="#sujet4"><li>Enchainement para</li></a>
+                <a href="#sujet5"><li>Image Text</li></a>
+                <a href="#sujet6"><li>Text Image</li></a>
             </ol>
         </div>
         <div class="forum-content">
-            <h1 class="forum-title">Titre article</h1>
+            <h1 class="forum-title forum-header" id="top">Titre article</h1>
 
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore rerum autem voluptas vero nobis amet error ex totam possimus, temporibus vitae expedita. Quia hic, qui mollitia perspiciatis nesciunt distinctio perferendis.
+            <p class="forum-header" style="margin-top: 40px;">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore rerum autem voluptas vero nobis amet error ex totam possimus, temporibus vitae expedita. Quia hic, qui mollitia perspiciatis nesciunt distinctio perferendis.
             Quibusdam suscipit, fuga eligendi delectus dolorem odio autem in maiores nesciunt placeat? Molestiae inventore maiores id ullam deleniti, est eum cupiditate, hic velit atque quaerat aliquid minima quo neque! Magnam.</p>
+
+            <hr class="forum-header" style="margin: 40px 5rem 80px;">
 
             <section class="forum-section">
               <h1 id="sujet1">Lorem ipsum dolor sit amet consectetur, adipisicing elit.</h1>
@@ -84,7 +90,7 @@
             <section class="forum-section">
               <h1 id="sujet3">Lorem ipsum dolor sit </h1>
 
-              <img src="/assets/img/travailEnGrp.png" alt="">
+              <img src="/assets/img/travailEnGrp.png" alt="Image d'illustration" title="Une image d'illustration d'étudiant en travail de groupe">
               
               <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident quasi sint illum dignissimos. Vel pariatur ullam autem atque minus! Eum accusamus sunt blanditiis vel optio, placeat quisquam laudantium ipsam sit.</p>
             </section>
@@ -97,11 +103,11 @@
               <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta voluptate perferendis, nisi amet est a illo molestiae laboriosam totam quisquam eveniet, magni labore similique fuga reprehenderit enim incidunt ea corrupti!</p>
             </section>
 
-            <section class="forum-section">
-              <h1>Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda animi.</h1>
+            <section class="forum-section f-highlight">
+              <h1 id=sujet4>Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda animi.</h1>
               <div class="forum-double">
                 <div class="forum-crop">
-                  <img src="/assets/img/Newsletter.png" alt="une image d'illustration au bord d'un texte ">
+                  <img src="/assets/img/Newsletter.png" alt="une image d'illustration au bord d'un texte " title="Illustration d'un personnage qui tient une enveloppe">
                 </div>
                 <div class="fcontent">
                   <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla minima, recusandae deleniti dolorum non in libero ea corporis nam eius doloremque, porro veniam laborum? Voluptatem dignissimos temporibus itaque ut eum.</p>
@@ -117,8 +123,46 @@
               Consectetur facere inventore commodi deserunt vero distinctio autem hic. Assumenda perspiciatis voluptatem corporis nihil obcaecati minus iusto eos corrupti ullam est illum, fugiat quibusdam culpa magni. Inventore tempore eius error!</p>
 
             </section>
+
+            <section class="forum-section">
+              <h1 id="sujet5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda animi.</h1>
+              <div class="forum-double freverse">
+                <div class="forum-crop">
+                  <img src="/assets/img/Newsletter.png" alt="une image d'illustration au bord d'un texte " title="Illustration d'un personnage qui tient une enveloppe">
+                </div>
+                <div class="fcontent">
+                  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla minima, recusandae deleniti dolorum non in libero ea corporis nam eius doloremque, porro veniam laborum? Voluptatem dignissimos temporibus itaque ut eum.</p>
+                  <ul>
+                    <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint illum est commodi eveniet laudantium adipisci, delectus velit quibusdam, dolor aperiam veniam ratione! Dolores recusandae error consequatur quaerat? Asperiores, fugiat eaque.</li>
+                    <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint illum est commodi eveniet laudantium adipisci, delectus velit quibusdam, dolor aperiam veniam ratione! Dolores recusandae error consequatur quaerat? Asperiores, fugiat eaque.</li>
+                  </ul>
+                </div>
+              </div>
+
+            </section>
+
+            <section class="forum-section ">
+              <h1 id="sujet6">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Saepe reprehenderit </h1>
+
+              <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Consectetur, ratione culpa iure molestiae dolor eligendi doloribus, beatae at ducimus repudiandae, sint alias nihil atque temporibus dolorum non dicta tempora labore!</p>
+              <ul>
+                <li>Liste1</li>
+                <li>Liste2</li>
+                <li>Liste3</li>
+                <li>Liste4</li>
+              </ul>
+            </section>
+
          
         </div>
+
+        
+        
+      <div class="gotop">
+        <a href="#top"><img src="/assets/img/icons/icons8-chevron-24.png" alt="Flèche pour remonter en haut de la page"></a>
+      </div>
    </div>
+
+
 </body>
 </html>
