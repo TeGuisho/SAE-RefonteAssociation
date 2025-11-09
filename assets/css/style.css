@@ -187,6 +187,7 @@ a {
   align-items: flex-end;
   justify-content: space-around;
   gap: 1rem;
+  max-width: none !important;
 }
 
 .brand {
