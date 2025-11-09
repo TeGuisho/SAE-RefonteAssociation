@@ -665,14 +665,43 @@ a {
   padding: 0 5rem 0;
 }
 
-.forum-summary {
+.forum-summary-container {
   width: 20%;
-  max-height: 200px;
+  min-height: 20px;
+  max-height: 80vh;
   top: 100px;
   position: sticky;
   display: flex;
   flex-flow: column wrap;
 }
+
+.vertical-bar-forum {
+  width: 1px;
+  background-color: #111;
+  height: 100%;
+}
+
+.anchor-list-forum > a {
+  display: flex;
+  flex-flow: column nowrap;
+  width: 100%;
+  height: auto;
+  transition: .4s;
+}
+
+.anchor-list-forum > a li {
+  transition: .4s;
+  margin-top: 10px;
+  width: 100%;
+  height: 20px;
+}
+
+
+.anchor-list-forum > a:hover {
+  transition: .3 s;
+  transform: translateX(20%);
+}
+
 
 .forum-summary > h1 {
   font-size: 2rem;
