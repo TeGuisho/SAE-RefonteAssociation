@@ -1830,12 +1830,9 @@ footer a:hover {
 }
 
 /* ======== Accordeon =======*/
-.tmp {
-  display: flex;
-  flex-flow: column nowrap;
-  justify-content: center;
-  align-items: center;
 
+.useful-link-container {
+  margin-top: 25px;
 }
 
 .useful-link {
@@ -1855,7 +1852,6 @@ footer a:hover {
   overflow: hidden;
   transition: .4s ease-out;
 }
-
 
 .link-cards:focus{
   width: 90vh;
@@ -1880,7 +1876,7 @@ footer a:hover {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-position: 0%;
+  background-position: center;
   background-size: cover;
 }
 
