@@ -1829,3 +1829,58 @@ footer a:hover {
   margin-bottom: 20px !important;
 }
 
+/* ======== Accordeon =======*/
+.tmp {
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.useful-link {
+  width: 100vw;
+  height: 600px;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.link-cards {
+  width: 5vw;
+  height: 500px;
+  background-color: red;
+  margin: 0 3px 0;
+  overflow: hidden;
+  transition: .4s ease-out;
+}
+
+
+.link-cards:focus{
+  width: 90vh;
+  transition: .4s ease-in-out;
+}
+
+.link-cards:focus > h1 {
+  color: #fff;
+  
+  transition: .3s;
+  filter: drop-shadow(3px 3px 3px #000000) ;
+}
+
+.link-cards:not(:focus) > h1 {
+  opacity: 0%;
+  transition: .4s;
+  color: #fff;
+}
+
+.link-cards {
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-position: 0%;
+  background-size: cover;
+}
+
