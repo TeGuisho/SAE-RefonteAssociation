@@ -1055,3 +1055,66 @@ ol {
   background: rgba(0, 158, 197, 0.4);
   z-index: -1;
 }
+
+
+/* ==========  Recherche ========== */
+
+.mainRe {
+  display: flex;
+  width: 97vw;
+  margin: 10vh 0;
+  padding-bottom: 50px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.recherchere {
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+}
+
+.recherchere .search {
+  margin-left: 0 !important;
+  width: 65vw;
+}
+
+
+.recherchere div {
+  display: flex;
+  margin: 2rem 0;
+  gap: 5rem;
+}
+
+.sDate {
+  padding: 0 1.25rem 0 1.25rem !important;
+}
+
+.recherchere button {
+  height: none !important;
+  top: 29% !important;
+}
+
+.reArticle {
+  margin-top: 50px;
+  width: 65vw;
+  display: flex;
+}
+
+.reArticle img {
+  width: 17vw;
+  height: 15vw;
+  object-fit:cover;
+  filter: blur(0.5px);
+}
+
+.reArticle div {
+  width: 45vw;
+  font-size: smaller;
+  padding-left: 3rem;
+  text-align: justify;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
