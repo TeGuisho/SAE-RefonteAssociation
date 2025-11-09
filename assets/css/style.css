@@ -1322,3 +1322,173 @@ footer a {
 footer a:hover {
   color: #fff !important;
 }
+
+/* ========== DONs ========== */
+
+
+.don {
+  margin: 50px 0;
+  padding: 0 !important;
+  max-width: 100vw !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.don_introduction {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.don_title {
+  position: relative;
+  text-transform: uppercase;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.02em;
+  font-size: clamp(28px, 4vw, 64px);
+  margin: 1.25rem 0 3rem 0;
+  text-align: left;
+}
+
+.don_title__wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.don_title__stripe {
+  position: absolute;
+  left: 14.6rem;
+  top: 2.3rem;
+  width: 76%;
+  height: 46px;
+  background: rgba(0, 158, 197, 0.4);
+  z-index: -1;
+}
+
+.don h3 {
+  font-family: bold;
+  font-size: 2rem !important;
+  margin-left: 5vw;
+}
+
+.don_quisommesnous {
+  padding: 2rem 0;
+  margin-bottom: 5rem;
+}
+
+.don_quisommesnous div {
+  margin: 0 10vw;
+  display: flex;
+  align-items: flex-end;
+  text-align: justify;
+  flex-direction: row;
+}
+
+.don_quisommesnous img {
+  width: 30vw;
+  height: auto;
+  box-shadow: var(--shadow);
+}
+
+.don_quisommesnous p {
+  font-family: regular;
+  line-height: 1.6;
+  margin-right: 5vw;
+}
+
+.don_bleu {
+  padding: 2rem 0;
+  background-color: #009ec5;
+  color: #fff;
+}
+
+.don_bleu p {
+  margin: 4vw 10vw 2vw 10vw;
+}
+
+.don_bleu div {
+  margin: 0 10vw;
+  display: flex;
+  align-items: center;
+  text-align: justify;
+  flex-direction: row-reverse;
+}
+
+.don_bleu img {
+  width: 30vw;
+  height: auto;
+  box-shadow: var(--shadow);
+}
+
+.don_bleu div p {
+  font-family: regular;
+  line-height: 1.6;
+  margin: 0 0 0 5vw;
+}
+
+#don-btn {
+  font-family: bold;
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #fff;
+  color: #222;
+  border: 2px solid #222;
+  padding: 20px 24px;
+  cursor: pointer;
+  font-size: 16px;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    opacity 0.6s ease;
+  z-index: 1000;
+}
+
+#don-btn:hover {
+  background-color: #009EC5;
+  color: #fff;
+}
+
+#don-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#fin {
+  margin-top: 4vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#fin p {
+  margin-right: 0;
+  text-align: center;
+  margin-bottom: 25px !important;
+}
+
+#fin button {
+  font-family: bold;
+  background-color: #fff;
+  color: #222;
+  border: 2px solid #222;
+  padding: 40px 70px;
+  cursor: pointer;
+  font-size: x-large;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    opacity 0.6s ease;
+}
+
+#fin button:hover {
+  background-color: #009EC5;
+  color: #fff;
+}
+
+.fin {
+  margin-bottom: 20px !important;
+}
