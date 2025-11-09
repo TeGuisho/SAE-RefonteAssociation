@@ -665,18 +665,17 @@ a {
 
 .newsletter-container {
   background-color: #fff;
-  width: 60vw;
+  width: 80vw;
   height: 50vh;
   border-radius: 1vw;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
   overflow: hidden;
   max-width: 80vh;
 }
 
+
+
 .newsletter-picture {
-  grid-column: 1;
-  grid-row: 1;
   overflow: hidden;
 }
 
@@ -751,6 +750,34 @@ a {
   padding: 0 15px 0;
   margin-left: 5px; 
 }
+
+@media  screen and (max-width:900px) {
+  .newsletter-container {
+    display: flex;
+  }
+
+  .newsletter-picture {
+    width: 0px;
+  }
+}
+
+@media  screen and (max-width:600px) {
+  .news-info > h1 {
+    font-size: 1.5rem ;
+  }
+
+  .name-surname {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .user-info {
+    width: 100%;
+    margin-top: 5px;
+  }
+}
+
 
 
 /* ========== Footer ========== */
