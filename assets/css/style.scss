@@ -1,34 +1,52 @@
 /* ========== Variables & Reset ========== */
 
+/* Déclarations locales des polices (Poppins & Montserrat) */
 @font-face {
-    font-family: bold;
-    src: url(fonts/Poppins-Bold.ttf);
-}
-
-
-@font-face {
-    font-family: regular;
-    src: url(fonts/Poppins-Regular.ttf);
-}
-
-@font-face {
-    font-family: light;
-    src: url(fonts/Poppins-Light.ttf);
+  font-family: "Poppins";
+  src: url("/assets/css/fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: boldd;
-    src: url(fonts/Montserrat-Bold.ttf);
+  font-family: "Poppins";
+  src: url("/assets/css/fonts/Poppins-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: regularr;
-    src: url(fonts/Montserrat-Regular.ttf);
+  font-family: "Poppins";
+  src: url("/assets/css/fonts/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: lighty;
-    src: url(fonts/Montserrat-Light.ttf);
+  font-family: "Montserrat";
+  src: url("/assets/css/fonts/Montserrat-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/assets/css/fonts/Montserrat-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/assets/css/fonts/Montserrat-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 :root{
@@ -46,7 +64,8 @@
 html,body{height:100%;}
 body{
   margin:0;
-  font-family: reular;
+  /* Ordre de fallback : Poppins local, Montserrat local, puis le webfont Plus Jakarta Sans si présent via Google Fonts */
+  font-family: 'Poppins', 'Montserrat', 'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color:var(--c-text);
   background:var(--c-bg);
   -webkit-font-smoothing:antialiased;
@@ -56,7 +75,6 @@ body{
 img{max-width:100%;display:block}
 
 a{
-    color:inherit !important;
     text-decoration:none !important;
     color: var(--c-text) !important;
 }
@@ -252,6 +270,7 @@ a{
   flex-wrap:wrap;
   justify-content: space-evenly;
 }
+
 .card{
   position:relative;
   width: 30vw;
@@ -284,6 +303,7 @@ a{
   font-size:clamp(20px, 2.2vw, 36px);
   margin:0 0 .5rem 0;
 }
+
 .card__text{
   font-size:18px;
   font-weight: 300;
