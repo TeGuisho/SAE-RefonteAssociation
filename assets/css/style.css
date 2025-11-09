@@ -132,7 +132,7 @@ a {
   height: 42vh;
   display: none;
   position: absolute;
-  top: 20vh;
+  top: 25vh;
   left: 0;
 }
 
@@ -169,7 +169,7 @@ a {
 .topbar {
   background: #fff;
   border-bottom: 1px solid #eee;
-  height: 20vh;
+  height: 25vh;
   width: 98vw;
   display: flex;
 }
@@ -280,7 +280,7 @@ a {
 /* ========== Hero ========== */
 .hero {
   position: relative;
-  height: 80vh;
+  height: 75vh;
   align-items: end;
   justify-content: space-between;
   display: grid;
