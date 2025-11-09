@@ -1760,6 +1760,39 @@ footer a:hover {
   pointer-events: none;
 }
 
+@media screen and (max-width:1100px){
+  .don_quisommesnous > div{
+    display: flex;
+    flex-flow: column nowrap;
+  }
+
+  .don_quisommesnous >div>img {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width:950px) {
+  
+  .don_bleu > div {
+    display: flex;
+    flex-flow: column-reverse nowrap;
+  }
+  .don_bleu > div> p {
+    margin: 20px 0 10px;
+    
+  }
+
+  .don_bleu >div>img {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width:650px) {
+  .don_title__stripe {
+    display: none;
+  }
+}
+
 #fin {
   margin-top: 4vw;
   display: flex;
@@ -1795,3 +1828,4 @@ footer a:hover {
 .fin {
   margin-bottom: 20px !important;
 }
+
