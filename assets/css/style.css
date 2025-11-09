@@ -1069,21 +1069,21 @@ ol {
   align-items: center;
 }
 
-.recherchere {
+.recherche__re {
   width: 100vw;
   display: flex;
   justify-content: center;
 }
 
-.recherchere .search {
+.recherche__re .search {
   margin-left: 0 !important;
   width: 65vw;
 }
 
 
-.recherchere div {
+.recherche__re div {
   display: flex;
-  margin: 2rem 0;
+  margin: 1.5rem 0;
   gap: 5rem;
 }
 
@@ -1091,7 +1091,7 @@ ol {
   padding: 0 1.25rem 0 1.25rem !important;
 }
 
-.recherchere button {
+.recherche__re button {
   height: none !important;
   top: 29% !important;
 }
@@ -1103,7 +1103,7 @@ ol {
 }
 
 .reArticle img {
-  width: 17vw;
+  width: 17vw;  
   height: 15vw;
   object-fit:cover;
   filter: blur(0.5px);
