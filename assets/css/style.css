@@ -111,7 +111,6 @@ img {
 }
 
 a {
-  color: inherit !important;
   text-decoration: none !important;
   color: var(--c-text) !important;
 }
@@ -270,7 +269,6 @@ a {
 .nav__link_click {
   font-size: 16px;
   line-height: 1;
-  padding: 0.5rem 0.25rem;
   border-radius: 6px;
   padding: 1.5rem 0.5rem;
   transition: text-shadow 0.5s;
@@ -770,16 +768,6 @@ a {
   background: rgba(0, 158, 197, 0.4);
 }
 
-/*.links_stripe {
-  position: absolute;
-  left: 3.3em;
-  top: 2.7em;
-  width: 31em;
-  height: 2.8em;
-  background: rgba(0, 158, 197, 0.4);
-  z-index: -1;
-}*/
-
 .section-title {
   position: relative;
   z-index: 1;
@@ -914,7 +902,7 @@ a {
 
 
 .anchor-list-forum>a:hover {
-  transition: .3 s;
+  transition: 0.3s;
   transform: translateX(20%);
 }
 
@@ -972,7 +960,7 @@ a {
   margin-bottom: 50px;
   display: flex;
   flex-flow: column nowrap;
-  padding: 0px 5rem 0px;
+  padding: 0 5rem 0;
 }
 
 .forum-section>* {
@@ -985,7 +973,7 @@ a {
 }
 
 .forum-section>h1 {
-  font-family: boldd;
+  font-family: bold;
   font-size: 1.4rem;
   text-transform: uppercase;
   color: #000000;
@@ -1110,7 +1098,7 @@ ol {
   }
 
   .forum-content {
-    padding-right: 0px;
+    padding-right: 0;
   }
 }
 
@@ -1320,9 +1308,8 @@ ol {
 
 .faq-item {
   background: #d0dee2;
-  border-radius: 20px;
-  border-bottom-left-radius: 0px;
-  margin-bottom: 3rem;
+    border-radius: 20px 20px 20px 0;
+    margin-bottom: 3rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: box-shadow 0.3s ease;
   overflow: hidden;
@@ -1336,9 +1323,7 @@ ol {
   padding: 1.8rem 3rem;
   cursor: pointer;
   transition: background 0.3s ease;
-  border-radius: 20px;
-  border-bottom-left-radius: 0px;
-  border-bottom-right-radius: 0px;
+    border-radius: 20px 20px 0 0;
 }
 
 .faq-question:hover {
@@ -1627,7 +1612,6 @@ footer {
   display: flex;
   font-size: small;
   justify-content: center;
-  margin: 5vw;
   background: url("https://static.fage.oonops.eu/64ecd1ec/img/bg_footer-info-core.jpg") bottom center no-repeat, url("https://static.fage.oonops.eu/64ecd1ec/img/bg_texture-1.png") top left repeat #009ec5;
   padding: 30px 0;
   margin: 0;
@@ -1911,7 +1895,13 @@ footer a:hover {
   margin: 0 3px 0;
   overflow: hidden;
   transition: .4s ease-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-position: center;
+    background-size: cover;
 }
+
 
 .link-cards:hover {
   width: 60vw;
@@ -1924,7 +1914,6 @@ footer a:hover {
   text-transform: uppercase;
   font-family: "Montserrat", sans-serif;
   font-weight: 900;
-  text-transform: uppercase;
   font-size: clamp(20px, 2.2vw, 36px);
   margin: 0 0 0.5rem 0;
   transition: .3s;
@@ -1935,13 +1924,4 @@ footer a:hover {
   opacity: 0%;
   transition: .4s;
   color: #fff;
-}
-
-.link-cards {
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-position: center;
-  background-size: cover;
 }
