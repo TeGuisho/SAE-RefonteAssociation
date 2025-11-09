@@ -760,6 +760,16 @@ a {
   background: rgba(0, 158, 197, 0.4);
 }
 
+/*.links_stripe {
+  position: absolute;
+  left: 3.3em;
+  top: 2.7em;
+  width: 31em;
+  height: 2.8em;
+  background: rgba(0, 158, 197, 0.4);
+  z-index: -1;
+}*/
+
 .section-title {
   position: relative;
   z-index: 1;
@@ -1271,7 +1281,7 @@ a {
   text-align: left;
 }
 
-.faq_title__wrapper {
+.title__wrapper {
   position: relative;
   display: inline-block;
 }
@@ -1663,10 +1673,10 @@ footer a:hover {
 
 .don_title__stripe {
   position: absolute;
-  left: 14.6rem;
-  top: 2.3rem;
-  width: 76%;
-  height: 46px;
+  left: 3.7em;
+  top: 0.6em;
+  width: 10.05em;
+  height: 0.71em;
   background: rgba(0, 158, 197, 0.4);
   z-index: -1;
 }
@@ -1784,12 +1794,6 @@ footer a:hover {
 
   .don_bleu >div>img {
     width: 100%;
-  }
-}
-
-@media screen and (max-width:650px) {
-  .don_title__stripe {
-    display: none;
   }
 }
 
