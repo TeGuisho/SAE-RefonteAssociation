@@ -442,6 +442,150 @@ a {
   width: 300px;
 }
 
+/* ========== INDEX.HTML RESPONSIVE ========== */
+
+@media (max-width: 1000px) {
+  .brandLogoTop {
+    display: none !important;
+  }
+
+  .topbar__header {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  .nav {
+    justify-content: center;
+  }
+
+  .nav a {
+    padding: 1rem 0.5rem;
+    font-size: smaller;
+  }
+
+  .search {
+    margin: 0;
+    width: min(75vw);
+  }
+
+  .brand {
+    display: block !important;
+    height: auto;
+  }
+
+  .seg-partie {
+    width: 100%;
+    margin-bottom: 20px !important;
+    margin: 0;
+  }
+
+  .topbar {
+    width: 98vw;
+    height: 50vh !important;
+    height: auto;
+    justify-content: center;
+  }
+
+  .topbar__inner {
+    max-width: none !important;
+    flex-direction: column;
+    width: 95vw !important;
+    align-items: center;
+    margin: 0 !important;
+  }
+
+  .nav__list {
+    padding: 0;
+  }
+
+  .scoobyDooMenu {
+    top: 49vh;
+    height: auto;
+    padding: 10px;
+  }
+
+  .sousMenu {
+    flex-direction: column;
+  }
+
+  .sousMenu div {
+    margin: 20px 0;
+  }
+
+  .hero__panel {
+    padding: 1rem 1.5rem;
+  }
+
+  .hero__content {
+    padding: 1rem 1rem !important;
+  }
+
+  .hero__text {
+    font-size: smaller;
+  }
+
+  .hero {
+    height: 60vh;
+  }
+
+  .cards__grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 80vw;
+    height: 60vh !important;
+    margin-top: 2rem;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: center;
+    font-size: x-small;
+  }
+
+  #footer-coords {
+    display: flex !important;
+  }
+
+  footer a {
+    margin: 2px 0 !important;
+  }
+
+  .FootTitle {
+    font-size: small;
+  }
+
+  #footer-sitemap {
+    width: 90vw !important;
+  }
+
+  .level-1 {
+    width: 28vw !important;
+    margin: 1rem 0 !important;
+  }
+
+  .clearfix {
+    justify-content: space-between;
+  }
+
+  .FootTitle {
+    font-weight: bold;
+    font-size: small;
+  }
+
+  .member {
+    display: none !important;
+  }
+
+  .planSite {
+    display: none !important;
+  }
+}
+
 /* ======== Partenaires  ========= */
 
 .hero-banner {

@@ -39,18 +39,24 @@
   <!-- ===== Header / Topbar ===== -->
   <header class="topbar">
     <div class="container topbar__inner">
-      <div>
+      <div class="brandLogoTop">
         <a class="brand" href="/" aria-label="Accueil La Fage">
           <img src="/assets/img/fage.png" alt="La Fage — logo" class="brand__logo" />
         </a>
       </div>
       <div>
-        <form class="search" role="search" aria-label="Recherche">
-          <input type="search" class="search__input" placeholder="Rechercher" />
-          <button class="search__btn" type="submit" aria-label="Lancer la recherche">
-            <img src="/assets/img/recherche.png" alt="" width="20" height="20" />
-          </button>
-        </form>
+        <div class="topbar__header">
+          <a class="brand" href="/" style="display: none;" aria-label="Accueil La Fage">
+            <img src="/assets/img/fage.png" alt="La Fage — logo" class="brand__logo" />
+          </a>
+          <form class="search" role="search" aria-label="Recherche">
+            <input type="search" class="search__input" placeholder="Rechercher" />
+            <button class="search__btn" type="submit" aria-label="Lancer la recherche">
+              <img src="/assets/img/recherche.png" alt="" width="20" height="20" />
+            </button>
+          </form>
+
+        </div>
 
         <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
           Menu
@@ -347,38 +353,17 @@
           </ul>
         </li>
         <li class="level-1">
-          <h5 class="FootTitle"><span class="like-link">Innovation sociale</span></h5>
+          <h5 class="FootTitle"><span class="like-link">Sociale</span></h5>
           <ul>
             <li><a href="/innovation-sociale/campagnes-prevention.htm">Prévention par les pairs</a></li>
             <li><a href="/innovation-sociale/charte-evenements-responsables/">Evènements Responsables</a></li>
             <li><a href="/innovation-sociale/solidarite-etudiante/">S'engager dans la lutte contre les précarités</a>
             </li>
             <li><a href="/innovation-sociale/campagnes-citoyennete/">Action citoyenne : s'insérer socialement </a></li>
-            <li><a href="/innovation-sociale/vivre-en-bonne-sante/">Vivre en bonne santé </a></li>
-            <li><a href="/innovation-sociale/accessibilite-enseignement-superieur/">Evoluer dans un environnement
-                durable, inclusif et citoyen </a></li>
-          </ul>
-        </li>
-        <li class="level-1">
-          <h5 class="FootTitle"><span class="like-link">Mes droits</span></h5>
-          <ul>
-            <li><a href="/mes-droits/defense-des-droits.htm">La défense des droits</a></li>
-            <li><a href="/mes-droits/FAQ-defense-des-droits/">Foire aux questions</a></li>
-            <li><a href="/mes-droits/contact-defense-des-droits.htm">Contacts</a></li>
           </ul>
         </li>
       </ul>
       <ul class="clearfix">
-        <li class="level-1">
-          <h5 class="FootTitle"><span class="like-link">Évènements</span></h5>
-          <ul>
-            <li><a href="/evenements/congres-national-FAGE.htm">Congrès national</a></li>
-            <li><a href="/evenements/assoliades.htm">Université d'été "Les Assoliades"</a></li>
-            <li><a href="/evenements/SNEE.htm">Séminaire national des élu·e·s étudiant·e·s</a></li>
-            <li><a href="/evenements/jnis.htm">Journées Nationales de l'Innovation Sociale</a></li>
-            <li><a href="/evenements/EGFAGE/">États généraux</a></li>
-          </ul>
-        </li>
         <li class="level-1">
           <h5 class="FootTitle"><span class="like-link">Formations</span></h5>
           <ul>
@@ -386,11 +371,7 @@
             <li><a href="/formations/formation-civique-et-citoyenne-FAGE.htm">Formation Civique et Citoyenne avec la
                 FAGE</a></li>
             <li><a href="/formations/catalogue-formation/">Catalogue de formation</a></li>
-            <li><a href="/formations/weekend-formation.htm">Organiser un week-end de formation</a></li>
-            <li><a href="/formations/gde.htm">Guide de l'élu·e</a></li>
-            <li><a href="/formations/grabe/">GRABE</a></li>
-            <li><a href="/formations/formation-civique-et-citoyenne-FAGE.htm">Formation Civique et Citoyenne avec la
-                FAGE</a></li>
+
           </ul>
         </li>
         <li class="level-1">
@@ -398,11 +379,11 @@
           <ul>
             <li><a href="/news/actualites-fage-federations/">Actualités de la FAGE et de ses Fédérations</a></li>
             <li><a href="/news/blog-president-fage/la-une">Le Blog de la présidence</a></li>
-            <li><a href="/news/videos/">Espace Multimédia</a></li>
+            <li><a href="/news/videos/">Multimédia</a></li>
           </ul>
         </li>
         <li class="level-1">
-          <h5 class="FootTitle"><span class="like-link">Espace Presse</span></h5>
+          <h5 class="FootTitle"><span class="like-link">Presse</span></h5>
           <ul>
             <li><a href="/relation-presse/contact-presse.htm">Contact</a></li>
             <li><a href="/relation-presse/communique-dossier-presse.htm">CDP et DP</a></li>
@@ -415,7 +396,6 @@
       <div class="coords">
         <h5><img src="https://static.fage.oonops.eu/64ecd1ec/img/lg_fage-footer.png" alt="FAGE, les assos étudiantes">
         </h5>
-        <p><b>Fédération des Associations Générales Etudiantes</b></p>
         <address>
           <p>79 rue Périer<br>92120 Montrouge</p>
         </address>
@@ -437,7 +417,7 @@
               height="60" alt="" class="default"></a>
         </div>
       </div>
-      <ul>
+      <ul class="planSite">
         <li>
           <a href="/plan-du-site.htm">Plan du site</a>
         </li>
