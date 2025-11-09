@@ -1556,6 +1556,34 @@ a {
   justify-content: center;
 }
 
+@media screen and (max-width:800px) {
+  .mainRe {
+    width: 100vw;
+  }
+
+  .reArticle {
+    width: 80vw;
+    justify-content: space-around;
+    
+  }
+
+  .reArticle > div {
+    width: 50vw;
+    padding: 0;
+  }
+}
+
+@media screen and (max-width:650px) {
+  
+  .reArticle > img {
+    display: none;
+  }
+
+  .reArticle > div {
+    width: 100%;
+  }
+}
+
 /* ========== Footer ========== */
 
 footer {
