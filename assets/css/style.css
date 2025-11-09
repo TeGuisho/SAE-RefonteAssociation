@@ -1202,7 +1202,6 @@ ol {
 
 .besoin-de-discuter-button {
   /* bouton aligné à droite */
-  float: right;
   margin-top: 0.5rem;
   background-color: #ffffff;
   color: var(--c-brand-strong);
