@@ -289,7 +289,7 @@ a {
   cursor: pointer !important;
   background: none;
   color: #009ec5 !important;
-  border-bottom: 0.3rem solid #009ec500!important;
+  border-bottom: 0.3rem solid #009ec500 !important;
   border-radius: 0;
   text-shadow: 0 0 0.65px currentColor, 0 0 0.65px currentColor;
 }
@@ -898,7 +898,7 @@ a {
   width: 1px;
   background-color: #111;
   height: 80%;
-  margin-left: 50px ;
+  margin-left: 50px;
 }
 
 .anchor-list-forum>a {
@@ -930,13 +930,13 @@ a {
 .forum-content {
   width: 80%;
   min-height: 2000px;
-  padding-right: 200px ;
+  padding-right: 200px;
 
   font-family: "Poppins";
   font-weight: 400;
 }
 
-.forum-content ul  {
+.forum-content ul {
   list-style: circle;
 }
 
@@ -995,7 +995,8 @@ a {
   color: #000000;
 }
 
-.forum-section >ul, ol  {
+.forum-section>ul,
+ol {
   margin: 20px 0 20px;
   list-style: circle;
 }
@@ -1050,7 +1051,7 @@ a {
     flex-flow: column wrap;
   }
 
-  .forum-crop { 
+  .forum-crop {
     width: 100%;
   }
 
@@ -1060,7 +1061,7 @@ a {
 }
 
 
-@media  screen and (max-width:1100px) {
+@media screen and (max-width:1100px) {
   .forum-container {
     width: 95vw;
   }
@@ -1070,7 +1071,7 @@ a {
   .forum-summary-container {
     display: none;
   }
-  
+
 
   .gotop {
     display: none;
@@ -1080,27 +1081,29 @@ a {
   .forum-container {
     width: 100vw;
   }
+
   .forum-content {
     width: 100%;
-    
+
   }
 }
 
-@media  screen and (max-width:550px) {
+@media screen and (max-width:550px) {
 
   .forum-section {
     width: 100%;
     padding: 20px;
   }
-  .forum-section > h1 {
+
+  .forum-section>h1 {
     font-size: .8rem;
   }
 
-  .forum-section > p {
+  .forum-section>p {
     font-size: .6rem;
   }
 
-  .forum-section > img {
+  .forum-section>img {
     width: 100%;
   }
 
@@ -1148,7 +1151,7 @@ a {
 }
 
 .newsletter-forms {
-  
+
   padding: 30px 30px;
   display: flex;
   flex-flow: column nowrap;
@@ -1223,12 +1226,12 @@ a {
   }
 
   .newsletter-picture>img {
-  margin: 18vh 2.5vh 0;
-  scale: 340%
-}
+    margin: 18vh 2.5vh 0;
+    scale: 340%
+  }
 }
 
-@media  screen and (max-width:900px) {
+@media screen and (max-width:900px) {
   .newsletter-container {
     display: flex;
     width: 100%;
@@ -1238,7 +1241,7 @@ a {
     max-width: 100%;
     align-items: center;
     justify-content: center;
-  
+
   }
 
   .newsletter-picture {
@@ -1246,9 +1249,9 @@ a {
   }
 }
 
-@media  screen and (max-width:600px) {
-  .news-info > h1 {
-    font-size: 1.5rem ;
+@media screen and (max-width:600px) {
+  .news-info>h1 {
+    font-size: 1.5rem;
   }
 
   .name-surname {
@@ -1428,9 +1431,9 @@ a {
   margin: auto;
 }
 
-.besoin-de-discuter-content > h3 {
+.besoin-de-discuter-content>h3 {
   padding-top: 5rem;
-    font-family: 'Montserrat', serif;
+  font-family: 'Montserrat', serif;
   font-style: normal;
   font-weight: 900;
   font-size: 48px;
@@ -1439,15 +1442,15 @@ a {
   color: #000000;
 }
 
-.besoin-de-discuter-content > p {
+.besoin-de-discuter-content>p {
   padding: 3rem;
   margin-bottom: 0;
-    font-family: 'Montserrat', serif;
+  font-family: 'Montserrat', serif;
   font-size: 20px;
 }
 
-.besoin-de-discuter-content > h6 {
-    font-family: 'Montserrat', serif;
+.besoin-de-discuter-content>h6 {
+  font-family: 'Montserrat', serif;
   font-style: normal;
   font-weight: 600;
   font-size: 36px;
@@ -1462,12 +1465,11 @@ a {
   margin-top: 1rem;
   margin-left: 0;
   max-width: 65%;
-    font-family: 'Montserrat', serif;
+  font-family: 'Montserrat', serif;
   font-size: 26px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
   padding: 1rem;
-    border-radius: 10px
-
+  border-radius: 10px
 }
 
 .besoin-de-discuter-contact-methods p {
@@ -1493,8 +1495,8 @@ a {
   display: inline-block;
   width: 20rem;
   height: 5rem;
-    font-family: 'Montserrat', serif;
-    font-size: 24px ;
+  font-family: 'Montserrat', serif;
+  font-size: 24px;
 }
 
 .besoin-de-discuter-button:hover {
@@ -1505,6 +1507,7 @@ a {
 
 /* Responsive : empiler en colonne sur petits écrans */
 @media (max-width: 600px) {
+
   .besoin-de-discuter-contact-methods,
   .besoin-de-discuter-button {
     float: none;
@@ -1588,22 +1591,22 @@ a {
   .reArticle {
     width: 80vw;
     justify-content: space-around;
-    
+
   }
 
-  .reArticle > div {
+  .reArticle>div {
     width: 50vw;
     padding: 0;
   }
 }
 
 @media screen and (max-width:650px) {
-  
-  .reArticle > img {
+
+  .reArticle>img {
     display: none;
   }
 
-  .reArticle > div {
+  .reArticle>div {
     width: 100%;
   }
 }
@@ -1668,7 +1671,7 @@ li {
 }
 
 footer a {
-    transition:
+  transition:
     background-color 0.3s ease,
     color 0.5s ease,
     opacity 0.6s ease;
@@ -1812,29 +1815,30 @@ footer a:hover {
   pointer-events: none;
 }
 
-@media screen and (max-width:1100px){
-  .don_quisommesnous > div{
+@media screen and (max-width:1100px) {
+  .don_quisommesnous>div {
     display: flex;
     flex-flow: column nowrap;
   }
 
-  .don_quisommesnous >div>img {
+  .don_quisommesnous>div>img {
     width: 100%;
   }
 }
 
 @media screen and (max-width:950px) {
-  
-  .don_bleu > div {
+
+  .don_bleu>div {
     display: flex;
     flex-flow: column-reverse nowrap;
   }
-  .don_bleu > div> p {
+
+  .don_bleu>div>p {
     margin: 20px 0 10px;
-    
+
   }
 
-  .don_bleu >div>img {
+  .don_bleu>div>img {
     width: 100%;
   }
 }
@@ -1899,19 +1903,25 @@ footer a:hover {
   transition: .4s ease-out;
 }
 
-.link-cards:hover{
+.link-cards:hover {
   width: 60vw;
+  cursor: pointer;
   transition: .4s ease-in-out;
 }
 
-.link-cards:hover > h1 {
+.link-cards:hover>h1 {
   color: #fff;
-  
+  text-transform: uppercase;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(20px, 2.2vw, 36px);
+  margin: 0 0 0.5rem 0;
   transition: .3s;
-  filter: drop-shadow(3px 3px 3px #000000) ;
+  filter: drop-shadow(3px 3px 3px #000000);
 }
 
-.link-cards:not(:hover) > h1 {
+.link-cards:not(:hover)>h1 {
   opacity: 0%;
   transition: .4s;
   color: #fff;
@@ -1925,4 +1935,3 @@ footer a:hover {
   background-position: center;
   background-size: cover;
 }
-
