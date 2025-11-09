@@ -489,6 +489,16 @@ a {
     justify-content: center;
   }
 
+  .topbar__form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .topbar__form form {
+    margin-bottom: 20px;
+  }
+
   .topbar__inner {
     max-width: none !important;
     flex-direction: column;
@@ -579,6 +589,10 @@ a {
   }
 
   .member {
+    display: none !important;
+  }
+
+  .memberT {
     display: none !important;
   }
 
