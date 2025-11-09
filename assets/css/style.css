@@ -962,15 +962,12 @@ a {
 
 .newsletter-container {
   background-color: #fff;
-  width: 80vw;
-  height: 50vh;
   border-radius: 1vw;
   display: flex;
   overflow: hidden;
-  max-width: 80vh;
+  height: 70vh;
+  width: 100vh;
 }
-
-
 
 .newsletter-picture {
   overflow: hidden;
@@ -978,21 +975,23 @@ a {
 
 .newsletter-picture>img {
   margin: 18vh 2.5vh 0;
-  scale: 330%
+  scale: 300%
 }
 
 .newsletter-forms {
-  grid-column: 2 / 4;
+  
   padding: 30px 30px;
   display: flex;
   flex-flow: column nowrap;
-  justify-content: space-around;
+  justify-content: center;
+
 
 }
 
 .news-info>h1 {
   font-family: "Montserrat";
   font-size: 2rem;
+
 }
 
 .news-info>p {
@@ -1049,13 +1048,32 @@ a {
   margin-left: 5px;
 }
 
+@media screen and (max-width:1250px) {
+  .newsletter-container {
+    max-width: 70vw;
+  }
+
+  .newsletter-picture>img {
+  margin: 18vh 2.5vh 0;
+  scale: 340%
+}
+}
+
 @media  screen and (max-width:900px) {
   .newsletter-container {
     display: flex;
+    width: 100%;
+  }
+
+  .newsletter-forms {
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+  
   }
 
   .newsletter-picture {
-    width: 0px;
+    width: 0;
   }
 }
 
@@ -1074,6 +1092,7 @@ a {
     width: 100%;
     margin-top: 5px;
   }
+
 }
 
 
