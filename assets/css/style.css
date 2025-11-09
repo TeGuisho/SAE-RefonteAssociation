@@ -1123,8 +1123,8 @@ ol {
 /* ========== Newsletter ========== */
 
 .newsletter-section {
-  background-color: #009ec5;
-  width: 100vw;
+  background-color: #007d9b;
+  max-width: 100vw;
   height: 100vh;
   display: flex;
   flex-direction: column;
