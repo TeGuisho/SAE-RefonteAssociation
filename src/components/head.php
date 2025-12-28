@@ -33,4 +33,8 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600&display=swap"
       rel="stylesheet"
     />
+
+    
+  <script src="/assets/js/app.js" type="module"></script>
+  <script src="/assets/js/menuDeroulant.js" type="module"></script>
 </head>

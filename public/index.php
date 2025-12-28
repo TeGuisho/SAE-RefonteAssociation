@@ -9,4 +9,6 @@ require_once __DIR__.'/../src/Router.php';
 $router = new Router();
 
 $router->get('/','HomeController@index' );
+$router->get('/newsletter.php', 'NewsController@index');
+
 $router->run();
