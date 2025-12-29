@@ -1,8 +1,3 @@
-<?php
-  require_once __DIR__."/../components/head.php";
-  require_once __DIR__."/../components/menu.php";
-?>
-
  <section class="newsletter-section">
         
         <div class="newsletter-container">
@@ -38,14 +33,8 @@
                     <img src="/assets/img/icons/envelope.svg" alt="envelope">
                   </button>
                 </div>
-              
-
               </form>
               
             </div>
         </div>
     </section>
-
-<?php
-  require_once __DIR__."/../components/footer.php";
-

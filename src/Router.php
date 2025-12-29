@@ -1,13 +1,15 @@
 <?php
+namespace Sae\Fage;
+use RuntimeException;
 
 class Router {
     private array $routes = [];
 
-    public function get(string $path, string $controller) {
+    public function get(string $path, string $controller) : void {
         $this->routes['GET'][$path] = $controller;
     }
 
-    public function run() {
+    public function run() : void  {
         $method = $_SERVER['REQUEST_METHOD'];
         $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
@@ -17,22 +19,13 @@ class Router {
             return;
         }
 
-        [$controller, $action] = explode('@', $this->routes[$method][$uri]);
+        $controller = $this->routes[$method][$uri];
+        $instanceController = new $controller();
 
-        $controllerFile = __DIR__ . "/controllers/$controller.php";
-
-        if (!file_exists($controllerFile)) {
-            throw new Exception("Controller not found : $controller");
+        if (!method_exists($instanceController, "index")) {
+            throw new RuntimeException("Action not found : index");
         }
 
-        require_once $controllerFile;
-
-        $instance = new $controller();
-
-        if (!method_exists($instance, $action)) {
-            throw new Exception("Action not found : $action");
-        }
-
-        $instance->$action();
+        $instanceController->index();
     }
 }

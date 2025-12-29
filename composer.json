@@ -1,0 +1,15 @@
+{
+    "name": "sae/fage",
+    "autoload": {
+        "psr-4": {
+            "Sae\\Fage\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "TeGuisho",
+            "email": "thguichot@gmail.com"
+        }
+    ],
+    "require": {}
+}

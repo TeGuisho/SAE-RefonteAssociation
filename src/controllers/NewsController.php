@@ -1,6 +1,5 @@
 <?php
-
-require_once __DIR__."/Controller.php";
+namespace Sae\Fage\controllers;
 
 class NewsController extends Controller {
 

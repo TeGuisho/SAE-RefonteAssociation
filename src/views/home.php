@@ -1,8 +1,4 @@
-<?php
-  require_once __DIR__."/../components/head.php";
-  require_once __DIR__."/../components/menu.php";
-?>
-
+<body>
  <section class="hero" aria-label="Mise en avant">
     <div class="hero__bg" style="--hero-bg: url('/assets/img/amphi.png')"></div>
     <div class="container hero__content">
@@ -117,9 +113,4 @@
             <h1>TITRE ARTICLE 7</h1>
         </div>
     </section>
-  <?php
-    require_once __DIR__."/../components/footer.php";
-  ?>
-</body>
-
-</html>
+ </body>

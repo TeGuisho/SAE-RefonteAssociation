@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__."/Controller.php";
+namespace Sae\Fage\controllers;
 
 class HomeController extends Controller {
 
@@ -9,7 +9,7 @@ class HomeController extends Controller {
     }
 
     public function index() {
-        
+
         $this->view('home');
     }
 }
