@@ -31,7 +31,7 @@
               <a onmouseover="derouler('actualites')" onmouseleave="enrouler('actualites')" class="nav__link">Actualités
                 et Presses</a>
               <a class="nav__link_click" href="don.html">Soutenez-nous</a>
-              <a class="nav__link_click" href="newsletter.php">Newsletter</a>
+              <a class="nav__link_click" href="newsletter">Newsletter</a>
             </ul>
           </div>
         </nav>
