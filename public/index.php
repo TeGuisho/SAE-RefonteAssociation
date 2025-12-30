@@ -15,6 +15,7 @@ try {
     $router->get('/newsletter', StaticController::class, 'newsletter');
     $router->get('/news', StaticController::class, 'news');
     $router->get('/search', StaticController::class, 'search');
+    $router->get('/help', StaticController::class, 'help');
 //    $router->get('/pages/example', StaticController::class, "" ); // pages/{page_id}
 } catch (Exception $e) {
     echo "Page Not Found";
