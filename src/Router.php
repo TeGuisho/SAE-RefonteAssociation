@@ -5,8 +5,10 @@ use RuntimeException;
 class Router {
     private array $routes = [];
 
-    public function get(string $path, string $controller) : void {
-        $this->routes['GET'][$path] = $controller;
+    public function get(string $path, string $controller, string $view) : void {
+        $this->routes['GET'][$path] = [
+          'controller' => $controller, 'view' => $view
+        ];
     }
 
     public function run() : void  {
@@ -19,13 +21,22 @@ class Router {
             return;
         }
 
-        $controller = $this->routes[$method][$uri];
+        $routes = $this->routes[$method][$uri];
+
+        $controller = $routes['controller'];
+        $action = $routes['view'];
+
         $instanceController = new $controller();
 
-        if (!method_exists($instanceController, "index")) {
-            throw new RuntimeException("Action not found : index");
+        if (!method_exists($instanceController, $action)) {
+            //TODO
+            // Mise en place d'une page d'erreur 404;
+
+            http_response_code(404);
+
+            throw new RuntimeException("Action not found : $action");
         }
 
-        $instanceController->index();
+        $instanceController->$action();
     }
 }

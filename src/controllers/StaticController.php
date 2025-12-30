@@ -7,7 +7,20 @@ class StaticController extends Controller {
     public function __construct() {
         parent::__construct();
     }
-    public function index() {
-        $this->view('index');
+    public function index(string $view) : void {
+        $this->view($view);
     }
+
+    public function home() : void {
+        $this->view("home");
+    }
+
+    public function newsletter() : void {
+        $this->view('newsletter');
+    }
+
+    public function search() : void {
+        $this->view("articles");
+    }
+
 }
