@@ -17,9 +17,11 @@ try {
     $router->get('/search', StaticController::class, 'search');
     $router->get('/help', StaticController::class, 'help');
     $router->get('/partners', StaticController::class, 'partners');
+    $router->get('/faq', StaticController::class, 'faq');
 
     // Nécessité d'avoir un controlleur qui a un accès à la base de données.
     // DON
+    // ArticleSSS
 
 //    $router->get('/pages/example', StaticController::class, "" ); // pages/{page_id}
 } catch (Exception $e) {
