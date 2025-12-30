@@ -27,4 +27,8 @@ class StaticController extends Controller {
         $this->view("help");
     }
 
+    public function partners() : void {
+        $this->view("partners");
+    }
+
 }
