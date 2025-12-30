@@ -11,5 +11,7 @@
             "email": "thguichot@gmail.com"
         }
     ],
-    "require": {}
+    "require": {
+      "ext-pdo": "*"
+    }
 }
