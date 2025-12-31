@@ -11,6 +11,9 @@ use Sae\Fage\controllers\StaticController;
 // Dynamic
 use Sae\Fage\controllers\NewsController;
 
+// Exception
+use \Sae\Fage\models\exception\UserAlreadyExist;
+
 $router = new Router();
 
 try {
@@ -27,6 +30,8 @@ try {
     // DON
     // ArticleSSS
 
+} catch (UserAlreadyExist $e ) {
+    // Page d'erreur pour le duplicat d'un utilisateur
 } catch (Exception $e) {
     echo "Page Not Found";
 }

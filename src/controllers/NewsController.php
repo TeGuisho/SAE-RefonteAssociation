@@ -4,6 +4,7 @@ namespace Sae\Fage\controllers;
 
 use Sae\Fage\models\data\NewsletterSubscriber;
 use Sae\Fage\models\database\DataQuery\NewsletterQuery;
+use Sae\Fage\models\exception\UserAlreadyExist;
 
 class NewsController extends Controller {
 
@@ -24,8 +25,12 @@ class NewsController extends Controller {
 
         $query = new NewsletterQuery();
         $sub = new NewsletterSubscriber($email, $firstname, $lastname);
-
-        $query->subscribe($sub);
+        try {
+            $query->subscribe($sub);
+        } catch (\PDOException $e) {
+            // TODO FAIRE UNE PAGE D'ERREUR OU REDIRECTION
+            throw new UserAlreadyExist("Impossible d'enregistrer le nouvel abonné : ".$e->getMessage());
+        }
 
         header('Location: /');
         exit;
