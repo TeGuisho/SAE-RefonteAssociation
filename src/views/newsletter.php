@@ -19,11 +19,11 @@
                
               </div>
 
-              <form class="forms-container" action="#newsletter" method="post">
+              <form class="forms-container" action="newsletter/subscribe" method="post">
                 
                 <div class="name-surname">
-                  <input class="form-input user-info" type="text" name="Nom" placeholder="Nom">
-                  <input class="form-input user-info" type="text" name="prenom" placeholder="Prénom">
+                  <input class="form-input user-info" type="text" name="lastname" placeholder="Nom">
+                  <input class="form-input user-info" type="text" name="firstname" placeholder="Prénom">
                 </div>
                   
                 <div class="email-submit">

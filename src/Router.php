@@ -11,6 +11,10 @@ class Router {
         ];
     }
 
+    public function post(string $path, string $controller, string $action): void {
+        $this->routes['POST'][$path] = ['controller' => $controller, 'view' => $action];
+    }
+
     public function run() : void  {
         $method = $_SERVER['REQUEST_METHOD'];
         $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);

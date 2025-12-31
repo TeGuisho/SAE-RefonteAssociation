@@ -1,11 +1,17 @@
 <?php
 
 namespace Sae\Fage\controllers;
+use Sae\Fage\models\database\Database;
 
 class StaticController extends Controller {
 
+    private Database $db;
     public function __construct() {
         parent::__construct();
+
+        $this->db = new Database();
+        $this->db->getConnection();
+
     }
     public function index(string $view) : void {
         $this->view($view);
