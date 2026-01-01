@@ -31,7 +31,7 @@
 
                   <input class="form-input email-info" type="email" name="email" placeholder="Email" required>
 
-                  <button class="submit-news" type="submit">
+                  <button class="form-input form-submit submit-news" type="submit">
                     <img src="/assets/img/icons/envelope.svg" alt="envelope">
                   </button>
                 </div>
