@@ -1,4 +1,4 @@
- <section class="newsletter-section">
+<section class="newsletter-section">
         
         <div class="newsletter-container">
 
@@ -19,20 +19,25 @@
                
               </div>
 
-              <form class="forms-container" action="newsletter/subscribe" method="post">
+              <form class="forms-container" action="/newsletter/subscribe" method="post">
                 
                 <div class="name-surname">
-                  <input class="form-input user-info" type="text" name="lastname" placeholder="Nom">
-                  <input class="form-input user-info" type="text" name="firstname" placeholder="Prénom">
+                  <input class="form-input user-info" type="text" name="lastname" placeholder="Nom" value="<?php if (!empty($lastname)): echo $lastname; endif; ?>">
+                  <input class="form-input user-info" type="text" name="firstname" placeholder="Prénom" value="<?php if (!empty($firstname)): echo $firstname; endif; ?>">
                 </div>
+
                   
                 <div class="email-submit">
+
                   <input class="form-input email-info" type="email" name="email" placeholder="Email" required>
-                  
+
                   <button class="submit-news" type="submit">
                     <img src="/assets/img/icons/envelope.svg" alt="envelope">
                   </button>
                 </div>
+                  <?php if (!empty($error)): ?>
+                      <p class="error"><?= $error ?></p>
+                  <?php endif; ?>
               </form>
               
             </div>

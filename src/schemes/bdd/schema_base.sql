@@ -27,7 +27,7 @@ CREATE TABLE BENEVOLE (
     ID_BENEVOLE INT NOT NULL PRIMARY KEY ,
     NOM VARCHAR(20),
     PRENOM VARCHAR(20),
-    EMAIL VARCHAR(255),
+    EMAIL VARCHAR(255) UNIQUE,
     DATE_NAISSANCE DATE,
     ACTIF BOOL,
     PASSWORD VARCHAR(255),
@@ -266,6 +266,19 @@ CREATE TABLE PAGES (
     -- //
     ONGLET INT NOT NULL,
     FOREIGN KEY (ONGLET) REFERENCES ONGLET(ID_ONGLET)
+);
+
+-- =====================================================================================================================
+
+--      NEWSLETTER
+
+-- =====================================================================================================================
+
+CREATE TABLE NEWSLETTER_SUB (
+                                SUB_EMAIL VARCHAR(255) NOT NULL  PRIMARY KEY,
+                                SUB_LASTNAME VARCHAR(100),
+                                SUB_FIRSTNAME VARCHAR(100),
+                                CREATED_AT DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 COMMIT;

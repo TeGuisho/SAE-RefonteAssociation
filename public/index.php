@@ -25,8 +25,9 @@ try {
     $router->get('/faq', StaticController::class, 'faq');
 
     // Nécessité d'avoir un contrôleur qui a un accès à la base de données.
-    $router->get('/newsletter', NewsController::class, 'form');
+    $router->get('/newsletter', NewsController::class, 'form'); // Abonnement à la newsletter
     $router->post('/newsletter/subscribe', NewsController::class, 'subscribe');
+
     // DON
     // ArticleSSS
 

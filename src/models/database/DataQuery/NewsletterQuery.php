@@ -17,4 +17,11 @@ class NewsletterQuery {
         $stmt->execute([":email" => $subscriber->email, ":firstname" => $subscriber->firstName, ":lastname" => $subscriber->lastName]);
         $stmt->closeCursor();
     }
+
+    public function emailExists(string $email) : bool {
+        $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM NEWSLETTER_SUB  WHERE SUB_EMAIL = :email");
+        $stmt->execute([":email" => $email]);
+
+        return $stmt->fetchColumn() > 0;
+    }
 }

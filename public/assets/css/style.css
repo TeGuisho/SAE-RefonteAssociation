@@ -1925,3 +1925,8 @@ footer a:hover {
   transition: .4s;
   color: #fff;
 }
+
+.error {
+  color: red;
+  font-style: italic;
+}
