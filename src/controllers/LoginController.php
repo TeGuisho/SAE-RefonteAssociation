@@ -1,7 +1,6 @@
 <?php
 
-use Sae\Fage\controllers\Controller;
-use Sae\Fage\models\data\NewsletterSubscriber;
+namespace Sae\Fage\controllers;
 
 class LoginController extends Controller {
 
@@ -9,7 +8,7 @@ class LoginController extends Controller {
         parent::__construct();
     }
     public function login() : void {
-
+        $this->viewNoComponent("login");
     }
 
 

@@ -7,7 +7,7 @@ abstract class Controller {
 
     }
 
-    protected function view (string $view, array $data = []) {
+    protected function view (string $view, array $data = []) : void {
         extract($data);
 
         require_once __DIR__ . "/../components/head.php";
@@ -16,5 +16,12 @@ abstract class Controller {
         require __DIR__."/../views/".$view.".php";
 
         require_once __DIR__ . "/../components/footer.php";
+    }
+
+    protected function viewNoComponent(string $view, array $data = []) : void {
+        extract($data);
+        require_once __DIR__ . "/../components/head.php";
+
+        require __DIR__."/../views/".$view.".php";
     }
 }

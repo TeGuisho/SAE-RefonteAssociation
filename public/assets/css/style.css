@@ -115,6 +115,10 @@ a {
   color: var(--c-text) !important;
 }
 
+div {
+  user-select: none;
+}
+
 /* ========== Layout helpers ========== */
 .container {
   max-width: 95vw;
@@ -1921,7 +1925,7 @@ footer a:hover {
 }
 
 .link-cards:not(:hover)>h1 {
-  opacity: 0%;
+  opacity: 0;
   transition: .4s;
   color: #fff;
 }
@@ -1929,4 +1933,16 @@ footer a:hover {
 .error {
   color: red;
   font-style: italic;
+}
+
+.login-section {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(20deg,
+    #009ec5 20%,
+    #007d9b 90%
+  );
+  display:flex;
+  align-items: center;
+  justify-content: space-evenly;
 }

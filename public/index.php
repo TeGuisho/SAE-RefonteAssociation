@@ -5,6 +5,8 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 require __DIR__.'/../vendor/autoload.php';
+
+use Sae\Fage\controllers\LoginController;
 use Sae\Fage\Router;
 // Static
 use Sae\Fage\controllers\StaticController;
@@ -28,6 +30,7 @@ try {
     $router->get('/newsletter', NewsController::class, 'form'); // Abonnement à la newsletter
     $router->post('/newsletter/subscribe', NewsController::class, 'subscribe');
 
+    $router->get('/login', LoginController::class, 'login');
     // DON
     // ArticleSSS
 

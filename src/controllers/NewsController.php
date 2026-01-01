@@ -2,6 +2,7 @@
 
 namespace Sae\Fage\controllers;
 
+use http\Header;
 use Sae\Fage\models\data\NewsletterSubscriber;
 use Sae\Fage\models\database\DataQuery\NewsletterQuery;
 
@@ -21,6 +22,7 @@ class NewsController extends Controller {
                 'firstname' => $firstname,
                 'lastname' => $lastname
             ]);
+
             return;
         }
 
