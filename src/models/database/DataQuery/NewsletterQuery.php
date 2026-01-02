@@ -2,14 +2,10 @@
 namespace Sae\Fage\models\database\DataQuery;
 
 use Sae\Fage\models\data\NewsletterSubscriber;
-use Sae\Fage\models\database\Database;
 
-class NewsletterQuery {
-    private \PDO $pdo;
-
+class NewsletterQuery extends QueryObject {
     public function __construct() {
-        $db = new Database();
-        $this->pdo = $db->getConnection();
+        parent::__construct();
     }
 
     public function subscribe(NewsletterSubscriber $subscriber) : void {

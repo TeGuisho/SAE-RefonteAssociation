@@ -14,13 +14,12 @@ use Sae\Fage\controllers\StaticController;
 use Sae\Fage\controllers\NewsController;
 
 // Exception
-use \Sae\Fage\models\exception\UserAlreadyExist;
+use Sae\Fage\models\exception\UserAlreadyExist;
 
 $router = new Router();
 
 try {
     $router->get('/', StaticController::class, 'home');
-    $router->get('/news', StaticController::class, 'news');
     $router->get('/search', StaticController::class, 'search');
     $router->get('/help', StaticController::class, 'help');
     $router->get('/partners', StaticController::class, 'partners');
@@ -31,6 +30,8 @@ try {
     $router->post('/newsletter/subscribe', NewsController::class, 'subscribe');
 
     $router->get('/login', LoginController::class, 'login');
+
+    $router->get('/inscription', LoginController::class, 'register');
     // DON
     // ArticleSSS
 

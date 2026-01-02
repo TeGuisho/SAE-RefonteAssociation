@@ -10,20 +10,21 @@
 
     <div class="sign-in">
         <div class="sign-in-content">
-            <div>
+            <div class="sign-in-desc">
                 <h1>Espace FAGE</h1>
                 <p>
-                    Connectez-vous à votre espace personnel.
+<!--                    Connectez-vous à votre espace personnel.-->
                 </p>
             </div>
 
-            <form class="log-form" action="" method="post">
+            <form class="log-form" action="/login/callback" method="post">
                 <label for="email">Email</label>
                 <input class="form-input" id="email" type="email" placeholder="Insérer votre email" required>
 
                 <label for="pwd">Mot de passe</label>
                 <input class="form-input" id="pwd" type="password" placeholder="Insérer votre mot de passe" required>
 
+                <!--TODO Ajout d'un message d'erreur en cas d'échec de connexion-->
                 <button class="form-input form-submit" type="submit">
                     Se connecter
                 </button>

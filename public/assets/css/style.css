@@ -1168,11 +1168,13 @@ ol {
 }
 
 .form-input {
-  border: 1px solid #d9d9d9;
+  border: 2px solid #d9d9d9;
   border-radius: 8px;
   height: 45px;
   padding-left: 20px;
+  padding-right: 20px;
   margin-bottom: 15px;
+
 }
 
 .name-surname {
@@ -1941,14 +1943,24 @@ footer a:hover {
 .login-section {
   width: 100%;
   height: 100vh;
-  background: linear-gradient(20deg,
-    #009ec5 20%,
-    #007d9b 90%
-  );
   display:flex;
   align-items: center;
   justify-content: space-evenly;
 }
+
+.login-section::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-image: url("../img/travailEnGrp.png");
+  background-size: cover;
+  filter: brightness(.5);
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
 .log-welcome {
   width: 50%;
   height: 800px;
@@ -1958,8 +1970,6 @@ footer a:hover {
   color: white;
 
 }
-
-
 
 .log-back-home {
   display: flex;
@@ -1979,18 +1989,15 @@ footer a:hover {
 .log-back-home:hover {
   transform: translateX(20px);
   transition: .2s;
+  box-shadow:  white 10px 0 ;
+  backdrop-filter: blur(5px);
 }
 
-.log-back-home:hover > img {
-  filter: invert(0%);
-}
-.log-back-home:hover > span {
-  color: black;
-}
 
 .log-quote {
   font-size: 3.8rem;
   text-transform: uppercase;
+  font-family: "Montserrat", sans-serif;
 }
 
 .log-icon {
@@ -2007,6 +2014,7 @@ footer a:hover {
 
 .sign-in {
   width: 40%;
+  max-width: 600px ;
   height: 800px;
   background-color: #f7f7f7;
   border-radius: 10px;
@@ -2028,7 +2036,42 @@ footer a:hover {
   display:flex;
   flex-direction: column;
   width: 100%;
-  height: 300px;
+}
+
+.sign-in-desc > h1 {
+  font-size: 4rem;
+  font-family: "Montserrat", sans-serif;
+}
+
+.sign-up-section {
+  width: 100%;
+  height: 100vh;
+  display:flex;
+  align-items: center;
   justify-content: space-evenly;
 }
 
+.sign-up-section::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-image: url("../img/travailEnGrpHaut.png");
+  background-size: cover;
+  filter: brightness(.5);
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.divide-form {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.label-input {
+  display: flex;
+  flex-direction: column;
+  width: 48%;
+}

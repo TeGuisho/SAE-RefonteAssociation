@@ -2,7 +2,6 @@
 
 namespace Sae\Fage\controllers;
 
-use http\Header;
 use Sae\Fage\models\data\NewsletterSubscriber;
 use Sae\Fage\models\database\DataQuery\NewsletterQuery;
 
@@ -40,7 +39,8 @@ class NewsController extends Controller {
 
         $query->subscribe($sub);
 
-        echo "Email Enregistré";
+        header("Location: /newsletter");
+        $this->view('newsletter', ["success" => "Votre mail a bi"]);
         exit;
 
 
