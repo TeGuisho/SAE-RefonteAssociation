@@ -29,7 +29,7 @@ class LoginQuery extends QueryObject{
     }
 
     public function addUser(User $user) : ?User {
-        $stmt = $this->pdo->prepare("CALL CREATE_NEW_USER(:email, :lastname, :firstname, :birthdate, :mdp, :phone, :gender");
+        $stmt = $this->pdo->prepare("CALL CREATE_NEW_USER(:email, :lastname, :firstname, :birthdate, :mdp, :phone, :gender)");
         $stmt->execute([
             ":email" =>$user->email,
             ":lastname" => $user->lastName,

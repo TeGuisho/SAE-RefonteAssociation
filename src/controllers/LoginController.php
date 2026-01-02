@@ -23,9 +23,15 @@ class LoginController extends Controller {
     }
 
     public function register() : void {
+        $data = [
+            "errors" => $_SESSION["errors"] ?? [],
+            "gender" => $this->query->getGenders(),
+            "success" => $_SESSION["success"] ?? '',
+        ];
 
+        unset($_SESSION["errors"], $_SESSION["success"], $_SESSION["old"]);
 
-        $this->viewNoComponent("inscription", ["gender" => $this->query->getGenders()]);
+        $this->viewNoComponent("inscription", $data);
     }
 
     public function createUser() : void {
@@ -78,16 +84,20 @@ class LoginController extends Controller {
 
         if (!empty($error_array) && count($error_array) > 0) {
             header("Location: /inscription");
-            $this->viewNoComponent('inscription', array_merge(["gender" => $this->query->getGenders()],$error_array));
-            return;
+            $_SESSION["old"] = $_POST;
+            $_SESSION["errors"] = $error_array;
+            header("Location: /inscription");
+            exit;
         }
 
         $hash = password_hash($password, PASSWORD_DEFAULT);
-
         $user = new User($email, $lastname, $firstname, $birthday, $hash, $cleanPhone, $gender);
-        var_dump($user);
 
-        $this->viewNoComponent("inscription");
+        $this->query->addUser($user);
+
+        header("Location: /inscription");
+        exit;
+
     }
 
 
