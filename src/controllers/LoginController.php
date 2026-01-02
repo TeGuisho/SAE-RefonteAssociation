@@ -2,13 +2,16 @@
 
 namespace Sae\Fage\controllers;
 
+use Sae\Fage\models\data\User;
 use Sae\Fage\models\database\DataQuery\LoginQuery;
 
 class LoginController extends Controller {
 
+    private LoginQuery $query;
+
     public function __construct() {
         parent::__construct();
-
+        $this->query = new LoginQuery();
 
     }
     public function login() : void {
@@ -21,11 +24,70 @@ class LoginController extends Controller {
 
     public function register() : void {
 
-        $query = new LoginQuery();
+
+        $this->viewNoComponent("inscription", ["gender" => $this->query->getGenders()]);
+    }
+
+    public function createUser() : void {
 
 
+        $phone = trim($_POST["phone"]);
+        $email = filter_var(trim($_POST["email"]), FILTER_SANITIZE_EMAIL);
+        $lastname = $_POST["lastname"];
+        $firstname = $_POST["firstname"];
+        $birthday = $_POST["birthday"];
+        $gender = $_POST["gender"];
+        $password = trim($_POST["password"]);
+        $confirmPass = trim($_POST["confirm-password"]);
 
-        $this->viewNoComponent("inscription", ["gender" => $query->getGenders()]);
+        $error_array = [];
+
+        // Clean phone number
+        $cleanPhone = preg_replace("/[^0-9]/", "", $phone);
+        if (strlen($cleanPhone) !== 10) {
+            $error_array["phone_error"] ="Le numéro de téléphone est incorrect";
+        }
+
+        // Filter Email
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $error_array["email_error"] = "Cette email est invalide.";
+        }
+
+        // Filter Date
+        if (strtotime($birthday) > time()) {
+            $this->viewNoComponent('newsletter', ['error_birth' => "Cette date est invalide",
+                "gender" => $this->query->getGenders(),
+                'firstname' => $firstname,
+                'lastname' => $lastname
+            ]);
+
+            $error_array["birthday_error"] = "Cette date est invalide.";
+        }
+
+        // Filter Password
+        if (strlen($password) < 10) {
+            $error = "Le mot de passe est trop court";
+
+        } elseif ($password !== $confirmPass) {
+            $error = "Les mots de passe ne correspondent pas";
+        }
+
+        if (isset($error)) {
+            $error_array["password_error"] = $error;
+        }
+
+        if (!empty($error_array) && count($error_array) > 0) {
+            header("Location: /inscription");
+            $this->viewNoComponent('inscription', array_merge(["gender" => $this->query->getGenders()],$error_array));
+            return;
+        }
+
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+
+        $user = new User($email, $lastname, $firstname, $birthday, $hash, $cleanPhone, $gender);
+        var_dump($user);
+
+        $this->viewNoComponent("inscription");
     }
 
 

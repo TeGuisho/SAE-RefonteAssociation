@@ -4,6 +4,14 @@
     Pas de Package donc bien s'organiser
 */
 
+/*
+    ====================================================================================================================
+
+        Newsletter
+
+    ====================================================================================================================
+*/
+
 CREATE OR REPLACE PROCEDURE CREATE_NEWSLETTER_SUB(IN pEmail VARCHAR(255), IN pFirstname VARCHAR(100), IN pSurname VARCHAR(100) )
 
 BEGIN
@@ -19,3 +27,31 @@ END;
 
 COMMIT;
 
+/*
+    ====================================================================================================================
+
+        Basic
+
+    ====================================================================================================================
+*/
+CREATE OR REPLACE PROCEDURE CREATE_NEW_USER(
+    pEmail VARCHAR(255),
+    pNom VARCHAR(20),
+    pPrenom VARCHAR(20),
+    pDateNaiss DATE,
+    pMdp VARCHAR(255),
+    pTel VARCHAR(10),
+    pGenre INT
+)
+BEGIN
+INSERT INTO BENEVOLE (EMAIL, NOM, PRENOM, DATE_NAISSANCE, PASSWORD, TEL, GENRE)
+VALUES (
+           pEmail,
+           pNom,
+           pPrenom,
+           pDateNaiss,
+           pMdp,
+           pTel,
+           pGenre
+       );
+END;

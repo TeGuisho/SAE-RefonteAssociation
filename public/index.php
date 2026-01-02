@@ -17,6 +17,7 @@ use Sae\Fage\controllers\NewsController;
 use Sae\Fage\models\exception\UserAlreadyExist;
 
 $router = new Router();
+session_start();
 
 try {
     $router->get('/', StaticController::class, 'home');
@@ -32,6 +33,7 @@ try {
     $router->get('/login', LoginController::class, 'login');
 
     $router->get('/inscription', LoginController::class, 'register');
+    $router->post('/inscription/callback', LoginController::class, 'createUser');
     // DON
     // ArticleSSS
 

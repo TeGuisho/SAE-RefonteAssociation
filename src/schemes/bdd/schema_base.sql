@@ -24,17 +24,17 @@ CREATE TABLE REGIME_ALIMENTAIRE (
 );
 
 CREATE TABLE GENRE (
-                       ID_GENRE INT NOT NULL PRIMARY KEY,
+                       ID_GENRE INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
                        LABEL VARCHAR(16) NOT NULL
 );
 
 CREATE TABLE BENEVOLE (
-                          ID_BENEVOLE INT NOT NULL PRIMARY KEY,
+                          ID_BENEVOLE INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
                           EMAIL VARCHAR(255) NOT NULL,
                           NOM VARCHAR(20),
                           PRENOM VARCHAR(20),
                           DATE_NAISSANCE DATE,
-                          ACTIF BOOL,
+                          ACTIF BOOL DEFAULT TRUE,
                           PASSWORD VARCHAR(255),
                           TEL VARCHAR(10),
     -- // FOREIGN

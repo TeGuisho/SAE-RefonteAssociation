@@ -35,9 +35,12 @@
                     <img src="/assets/img/icons/envelope.svg" alt="envelope">
                   </button>
                 </div>
-                  <?php if (!empty($error)): ?>
-                      <p class="error"><?= $error ?></p>
+                  <?php if (!empty($errors["email_error"])): ?>
+                      <p class="error"><?= $errors["email_error"] ?></p>
+                  <?php elseif (!empty($success)): ?>
+                      <p class="success"><?= $success?></p>
                   <?php endif; ?>
+
               </form>
               
             </div>
