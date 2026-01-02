@@ -19,10 +19,10 @@
 
             <form class="log-form" action="/login/callback" method="post">
                 <label for="email">Email</label>
-                <input class="form-input" id="email" type="email" placeholder="Insérer votre email" required>
+                <input class="form-input" id="email" type="email" placeholder="Insérer votre email" name="email" required>
 
                 <label for="pwd">Mot de passe</label>
-                <input class="form-input" id="pwd" type="password" placeholder="Insérer votre mot de passe" required>
+                <input class="form-input" id="pwd" type="password" placeholder="Insérer votre mot de passe" name="password" required>
 
                 <!--TODO Ajout d'un message d'erreur en cas d'échec de connexion-->
                 <button class="form-input form-submit" type="submit">

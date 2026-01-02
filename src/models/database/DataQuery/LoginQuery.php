@@ -10,7 +10,9 @@ class LoginQuery extends QueryObject{
         parent::__construct();
     }
 
-    public function getUser($email) : User | null{
+    public function getUser(string $email): ?User {
+        $email = trim($email);
+
         $stmt = $this->pdo->prepare("
             SELECT EMAIL, NOM, PRENOM, DATE_NAISSANCE, TEL, PASSWORD, ID_GENRE FROM BENEVOLE WHERE EMAIL = :email");
         $stmt->execute([":email" => $email]);

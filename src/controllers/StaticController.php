@@ -41,4 +41,8 @@ class StaticController extends Controller {
         $this->view("faq");
     }
 
+    public function dashboard() : void {
+        $this->viewNoComponent("dashboard");
+    }
+
 }

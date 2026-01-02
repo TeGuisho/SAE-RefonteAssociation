@@ -2,6 +2,7 @@
 
 namespace Sae\Fage\controllers;
 
+use RuntimeException;
 use Sae\Fage\models\data\User;
 use Sae\Fage\models\database\DataQuery\LoginQuery;
 
@@ -15,11 +16,45 @@ class LoginController extends Controller {
 
     }
     public function login() : void {
-        $this->viewNoComponent("login");
+        $data = [
+            "errors" => $_SESSION["errors"] ?? [],
+            "gender" => $this->query->getGenders(),
+            "success" => $_SESSION["success"] ?? '',
+        ];
+
+        $this->viewNoComponent("login", $data);
     }
 
-    public function connect() {
+    public function connect(): void {
+        unset($_SESSION['errors'], $_SESSION['success'], $_SESSION['old']);
 
+        $email = trim($_POST['email'] ?? '');
+        $password = trim($_POST['password'] ?? '');
+
+        $errors = [];
+
+        // Récupération de l'utilisateur
+        $user = $this->query->getUser($email);
+
+        if ($user === null) {
+            $errors['login_error'] = "Email ou mot de passe incorrect.";
+        } elseif (!password_verify($password, $user->pwd)) {
+            // Vérification du mot de passe
+            $errors['login_error'] = "Email ou mot de passe incorrect.";
+        }
+
+        // Si erreurs, redirection vers login
+        if (!empty($errors)) {
+            $_SESSION['errors'] = $errors;
+            $_SESSION['old'] = ['email' => $email];
+            header("Location: /login");
+            exit;
+        }
+
+        // Connexion réussie
+        $_SESSION['user'] = $user;
+        header("Location: /dashboard");
+        exit;
     }
 
     public function register() : void {
@@ -34,70 +69,61 @@ class LoginController extends Controller {
         $this->viewNoComponent("inscription", $data);
     }
 
-    public function createUser() : void {
+    public function createUser(): void {
+        $email = filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
+        $firstname = trim($_POST['firstname'] ?? '');
+        $lastname = trim($_POST['lastname'] ?? '');
+        $birthday = $_POST['birthday'] ?? '';
+        $gender = $_POST['gender'] ?? '';
+        $phone = preg_replace("/[^0-9]/", "", $_POST['phone'] ?? '');
+        $password = trim($_POST['password'] ?? '');
+        $confirmPass = trim($_POST['confirm-password'] ?? '');
 
+        $errors = [];
 
-        $phone = trim($_POST["phone"]);
-        $email = filter_var(trim($_POST["email"]), FILTER_SANITIZE_EMAIL);
-        $lastname = $_POST["lastname"];
-        $firstname = $_POST["firstname"];
-        $birthday = $_POST["birthday"];
-        $gender = $_POST["gender"];
-        $password = trim($_POST["password"]);
-        $confirmPass = trim($_POST["confirm-password"]);
-
-        $error_array = [];
-
-        // Clean phone number
-        $cleanPhone = preg_replace("/[^0-9]/", "", $phone);
-        if (strlen($cleanPhone) !== 10) {
-            $error_array["phone_error"] ="Le numéro de téléphone est incorrect";
+        // Vérifications
+        if ($this->query->getUser($email) !== null) {
+            $errors['user_error'] = "Cet utilisateur existe déjà.";
         }
 
-        // Filter Email
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $error_array["email_error"] = "Cette email est invalide.";
+            $errors['email_error'] = "Email invalide.";
         }
 
-        // Filter Date
+        if (strlen($phone) !== 10) {
+            $errors['phone_error'] = "Numéro de téléphone incorrect.";
+        }
+
         if (strtotime($birthday) > time()) {
-            $this->viewNoComponent('newsletter', ['error_birth' => "Cette date est invalide",
-                "gender" => $this->query->getGenders(),
-                'firstname' => $firstname,
-                'lastname' => $lastname
-            ]);
-
-            $error_array["birthday_error"] = "Cette date est invalide.";
+            $errors['birthday_error'] = "Date de naissance invalide.";
         }
 
-        // Filter Password
         if (strlen($password) < 10) {
-            $error = "Le mot de passe est trop court";
-
+            $errors['password_error'] = "Mot de passe trop court (10 caractères minimum).";
         } elseif ($password !== $confirmPass) {
-            $error = "Les mots de passe ne correspondent pas";
+            $errors['password_error'] = "Les mots de passe ne correspondent pas.";
         }
 
-        if (isset($error)) {
-            $error_array["password_error"] = $error;
-        }
-
-        if (!empty($error_array) && count($error_array) > 0) {
-            header("Location: /inscription");
-            $_SESSION["old"] = $_POST;
-            $_SESSION["errors"] = $error_array;
+        if (!empty($errors)) {
+            $_SESSION['errors'] = $errors;
+            $_SESSION['old'] = $_POST;
             header("Location: /inscription");
             exit;
         }
 
+        // Hash sécurisé du mot de passe
         $hash = password_hash($password, PASSWORD_DEFAULT);
-        $user = new User($email, $lastname, $firstname, $birthday, $hash, $cleanPhone, $gender);
 
+        // Création de l'objet User
+        $user = new User($email, $lastname, $firstname, $birthday, $hash, $phone, $gender);
+
+        // Insertion en base
         $this->query->addUser($user);
 
+        // Succès OU Redirection vers le dashboard directement
+        $_SESSION['success'] = "Votre compte a été créé avec succès.";
         header("Location: /inscription");
         exit;
-
     }
 
 

@@ -25,12 +25,17 @@ try {
     $router->get('/help', StaticController::class, 'help');
     $router->get('/partners', StaticController::class, 'partners');
     $router->get('/faq', StaticController::class, 'faq');
+    $router->get('/test' , StaticController::class, 'test');
+
+    //TEMP
+    $router->get('/dashboard', StaticController::class, 'dashboard');
 
     // Nécessité d'avoir un contrôleur qui a un accès à la base de données.
     $router->get('/newsletter', NewsController::class, 'form'); // Abonnement à la newsletter
     $router->post('/newsletter/subscribe', NewsController::class, 'subscribe');
 
     $router->get('/login', LoginController::class, 'login');
+    $router->post('/login/callback', LoginController::class, 'connect');
 
     $router->get('/inscription', LoginController::class, 'register');
     $router->post('/inscription/callback', LoginController::class, 'createUser');
@@ -40,7 +45,7 @@ try {
 } catch (UserAlreadyExist $e ) {
     // Page d'erreur pour le duplicat d'un utilisateur
 } catch (Exception $e) {
-    echo "Page Not Found";
+    echo "Page Not Found".$e->getMessage();
 }
 
 $router->run();
