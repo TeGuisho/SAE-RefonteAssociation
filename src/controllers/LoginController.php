@@ -2,7 +2,6 @@
 
 namespace Sae\Fage\controllers;
 
-use RuntimeException;
 use Sae\Fage\models\data\User;
 use Sae\Fage\models\database\DataQuery\LoginQuery;
 
@@ -20,6 +19,7 @@ class LoginController extends Controller {
             "errors" => $_SESSION["errors"] ?? [],
             "gender" => $this->query->getGenders(),
             "success" => $_SESSION["success"] ?? '',
+            "user"=> $_SESSION["user"] ?? '',
         ];
 
         $this->viewNoComponent("login", $data);
@@ -45,6 +45,7 @@ class LoginController extends Controller {
 
         // Si erreurs, redirection vers login
         if (!empty($errors)) {
+            $_SESSION['user'] = $user;
             $_SESSION['errors'] = $errors;
             $_SESSION['old'] = ['email' => $email];
             header("Location: /login");

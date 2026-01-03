@@ -21,7 +21,7 @@ class LoginQuery extends QueryObject{
 
         if (!$row) {return null;}
 
-        return new User($row["EMAIL"], $row["NOM"], $row["PRENOM"], $row["DATE_NAISSANCE"], $row["TEL"], $row["PASSWORD"], $row["ID_GENRE"]);
+        return new User($row["EMAIL"], $row["NOM"], $row["PRENOM"], $row["DATE_NAISSANCE"], $row["PASSWORD"], $row["TEL"], $row["ID_GENRE"]);
     }
 
     public function getGenders() : array {
