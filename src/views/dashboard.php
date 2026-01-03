@@ -21,19 +21,36 @@
             </div>
 
             <div class="hello-user">
-                <h1>Bienvenue @root,</h1>
+                <div class="dash-user">
+                    <h1>Bienvenue, {User}</h1>
+                </div>
+
+                <div class="important-information-container">
+                    <div class="important-card dash-card">
+                        Les missions en cours
+                    </div>
+
+                    <div class="important-card dash-card">
+                        Les évènements en cours
+                    </div>
+
+                    <div class="important-card dash-card">
+                        Les dernières annonces
+                    </div>
+                </div>
+                
             </div>
 
             <section class="divided-dash">
-                <div class="dash-card">
+                <div class="dash-card two-card">
                     <h1>Profil</h1>
                     <div class="dash-card-content">
                         
                     </div>
                 </div>
                 
-                <div class="dash-card">
-                    <h1>Vos Missions</h1>
+                <div class="dash-card two-card">
+                    <h1>Vos Missions en détails</h1>
                         <div class="dash-card-content">
         
                         </div>

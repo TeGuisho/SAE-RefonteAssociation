@@ -2149,17 +2149,18 @@ footer a:hover {
 
 .hello-user {
   width: 95%;
-  height: 200px;
-  background: #009ec5;
+  height: 600px;
   margin: 20px 0 10px;
   border-radius: 5px;
 
   display: flex;
   flex-flow: column;
-  justify-content: center;
-  align-items: center;
-  color: white;
+}
 
+.dash-user {
+  margin: 40px 20px 30px;
+  height: 60px;
+  font-family: "Montserrat", sans-serif;
 }
 
 .dashboard-content {
@@ -2180,6 +2181,10 @@ footer a:hover {
 }
 
 .dash-card {
+  border-radius: 5px;
+}
+
+.two-card {
   width: 49%;
 }
 
@@ -2193,3 +2198,18 @@ footer a:hover {
   background-color: red;
   border-radius: 5px;
 }
+
+.important-information-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-flow: row ;
+}
+
+.important-card {
+  width: 31%;
+  height: 400px;
+  background-color: #009ec5;
+}
+
+

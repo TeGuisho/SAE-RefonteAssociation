@@ -25,7 +25,6 @@ try {
     $router->get('/help', StaticController::class, 'help');
     $router->get('/partners', StaticController::class, 'partners');
     $router->get('/faq', StaticController::class, 'faq');
-    $router->get('/test' , StaticController::class, 'test');
 
     //TEMP
     $router->get('/dashboard', StaticController::class, 'dashboard');
@@ -39,6 +38,8 @@ try {
 
     $router->get('/inscription', LoginController::class, 'register');
     $router->post('/inscription/callback', LoginController::class, 'createUser');
+
+    $router->get('/pages/{slug}/{id}', StaticController::class, 'page');
     // DON
     // ArticleSSS
 
