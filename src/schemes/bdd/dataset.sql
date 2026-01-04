@@ -36,7 +36,9 @@ INSERT INTO ROLE_METIER (NOM_ROLE, DESCRIPTION) VALUES
                             ('Responsable Événements', 'Suivi des partenariats, conventions, subventions et donateurs.'),
                             ('Responsable Financements', 'Suivi des partenariats, conventions, subventions et donateurs.'),
                             ('Chargé de Statistiques', 'Organisation et logistique des événements et suivi des médias.'),
-                            ('Bénévole Référent', 'Organisation et logistique des événements et suivi des médias.');
+                            ('Bénévole Référent', 'Organisation et logistique des événements et suivi des médias.'),
+                            ('Administrateur', 'Administration du système'),
+                            ('Root', 'Le super utilisateur avec tous les droits');
 
 INSERT INTO ROLE_OPERATION (LABEL) VALUES
                             ('Responsable référent'),
@@ -48,3 +50,5 @@ INSERT INTO ROLE_OPERATION (LABEL) VALUES
                             ('Photographe / Vidéo'),
                             ('Manutentionnaire'),
                             ('Animateur');
+
+INSERT INTO BENEVOLE_ROLE VALUES (1, 8);

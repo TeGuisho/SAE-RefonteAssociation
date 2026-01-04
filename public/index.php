@@ -47,6 +47,7 @@ try {
     // Page d'erreur pour le duplicat d'un utilisateur
 } catch (Exception $e) {
     echo "Page Not Found".$e->getMessage();
+    var_dump($_SESSION["user"] ?? null);
 }
 
 $router->run();

@@ -45,7 +45,6 @@ class LoginController extends Controller {
 
         // Si erreurs, redirection vers login
         if (!empty($errors)) {
-            $_SESSION['user'] = $user;
             $_SESSION['errors'] = $errors;
             $_SESSION['old'] = ['email' => $email];
             header("Location: /login");
@@ -114,6 +113,8 @@ class LoginController extends Controller {
 
         // Hash sécurisé du mot de passe
         $hash = password_hash($password, PASSWORD_DEFAULT);
+
+        // Récupération des rôles de l'utilisateur
 
         // Création de l'objet User
         $user = new User($email, $lastname, $firstname, $birthday, $hash, $phone, $gender);
