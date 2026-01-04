@@ -7,7 +7,7 @@ INSERT INTO PAYS (NOM_PAYS) VALUES
                                 ('Italie'),
                                 ('Japon'),
                                 ('Chine'),
-                                ('Vietnam')
+                                ('Vietnam');
 
 INSERT INTO VILLE (NOM_VILLE, CODE, ID_PAYS) VALUES
                                                  ('Paris', 75000, 1),
@@ -15,7 +15,7 @@ INSERT INTO VILLE (NOM_VILLE, CODE, ID_PAYS) VALUES
                                                  ('Maison-Lafitte', 78600, 1),
                                                  ('Lyon', 69123, 1),
                                                  ('Bordeaux', 33063, 1),
-                                                 ('Rennes', 35238, 1)
+                                                 ('Rennes', 35238, 1);
 
 INSERT INTO GENRE (LABEL) VALUES
                               ('Homme'),

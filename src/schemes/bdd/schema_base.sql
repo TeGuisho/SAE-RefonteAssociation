@@ -121,7 +121,7 @@ CREATE TABLE CATEGORIE (
 CREATE TABLE MISSION(
                         ID_MISSION INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
                         TITRE VARCHAR(32) NOT NULL,
-                        DATE_CREA_MISSION DATE,
+                        DATE_CREA_MISSION DATE DEFAULT CURRENT_TIMESTAMP,
                         NBR_BENEVOLE INT,
     -- // FOREIGN
                         ID_STATUT INT NOT NULL,
@@ -354,4 +354,4 @@ CREATE TABLE TRACE (
                        TABLE_NAME VARCHAR(64),
                        DESCRIPTION VARCHAR(255),
                        DATE_TRIGGER DATETIME DEFAULT CURRENT_TIMESTAMP
-)
+);
