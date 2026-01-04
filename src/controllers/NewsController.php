@@ -2,12 +2,14 @@
 
 namespace Sae\Fage\controllers;
 
+use Sae\Fage\models\Auth;
 use Sae\Fage\models\data\NewsletterSubscriber;
 use Sae\Fage\models\database\DataQuery\NewsletterQuery;
 
 class NewsController extends Controller {
 
     public function form() : void {
+
         $data = [
             'errors' => $_SESSION['errors'] ?? [],
             'firstname' => $_SESSION["old"]["firstname"] ?? '',

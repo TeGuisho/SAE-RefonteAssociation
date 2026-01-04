@@ -21,10 +21,6 @@ class StaticController extends Controller {
         $this->view("home");
     }
 
-    public function newsletter() : void {
-        $this->view('newsletter');
-    }
-
     public function search() : void {
         $this->view("articles");
     }

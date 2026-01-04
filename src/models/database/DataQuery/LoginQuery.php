@@ -14,14 +14,34 @@ class LoginQuery extends QueryObject{
         $email = trim($email);
 
         $stmt = $this->pdo->prepare("
-            SELECT EMAIL, NOM, PRENOM, DATE_NAISSANCE, TEL, PASSWORD, ID_GENRE FROM BENEVOLE WHERE EMAIL = :email");
+            SELECT ID_BENEVOLE, EMAIL, NOM, PRENOM, DATE_NAISSANCE, TEL, PASSWORD, ID_GENRE FROM BENEVOLE WHERE EMAIL = :email");
         $stmt->execute([":email" => $email]);
 
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if (!$row) {return null;}
 
-        return new User($row["EMAIL"], $row["NOM"], $row["PRENOM"], $row["DATE_NAISSANCE"], $row["PASSWORD"], $row["TEL"], $row["ID_GENRE"]);
+        $roles = $this->getRoles($row["ID_BENEVOLE"]);
+
+        return new User(
+            $row["EMAIL"],
+            $row["NOM"],
+            $row["PRENOM"],
+            $row["DATE_NAISSANCE"],
+            $row["PASSWORD"],
+            $row["TEL"],
+            $row["ID_GENRE"],
+            $roles
+        );
+    }
+
+    public function getRoles(int $id) : array {
+        $stmt = $this->pdo->prepare(
+            "SELECT RM.NOM_ROLE FROM BENEVOLE_ROLE BR
+                    JOIN ROLE_METIER RM ON RM.ID_ROLE_METIER = BR.ID_ROLE_METIER
+                    WHERE BR.ID_BENEVOLE = :userId;");
+        $stmt->execute([":userId" => $id]);
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
 
     public function getGenders() : array {
