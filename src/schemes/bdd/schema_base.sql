@@ -166,6 +166,7 @@ CREATE TABLE MATERIEL (
 CREATE TABLE MISSION_MATERIEL (
                                   ID_MISSION INT NOT NULL,
                                   ID_MATERIEL INT NOT NULL,
+                                  QUANTITE INT NOT NULL,
 
                                   PRIMARY KEY (ID_MISSION, ID_MATERIEL),
                                   FOREIGN KEY (ID_MISSION) REFERENCES MISSION(ID_MISSION),
