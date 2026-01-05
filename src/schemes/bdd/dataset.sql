@@ -51,4 +51,20 @@ INSERT INTO ROLE_OPERATION (LABEL) VALUES
                             ('Manutentionnaire'),
                             ('Animateur');
 
+
+INSERT INTO BENEVOLE_ROLE VALUES (1, 9);
 INSERT INTO BENEVOLE_ROLE VALUES (1, 8);
+
+INSERT INTO PAGE_CATEGORY(LABEL) VALUES
+                                     ('Association'),
+                                     ('Événements'),
+                                     ('Missions'),
+                                     ('Actualités');
+
+INSERT INTO TAG(LABEL) VALUES
+                           ('scolaire'),
+                           ('soutien'),
+                           ('campagne'),
+                           ('interview');
+
+INSERT INTO PAGES (TITRE, ID_PAGE_CATEGORY) VALUES ('Exemple', 1);

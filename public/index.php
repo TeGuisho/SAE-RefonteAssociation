@@ -39,7 +39,7 @@ try {
     $router->get('/inscription', LoginController::class, 'register');
     $router->post('/inscription/callback', LoginController::class, 'createUser');
 
-    $router->get('/pages/{category}/{pageId}', PageController::class, 'show'); // Il y a plusieurs 2 paramètres à cette méthode
+    $router->get('/pages/{pageId}', PageController::class, 'show'); // Il y a plusieurs 2 paramètres à cette méthode
     // DON
     // ArticleSSS
 
