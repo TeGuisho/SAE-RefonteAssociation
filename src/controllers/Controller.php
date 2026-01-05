@@ -8,7 +8,6 @@ abstract class Controller {
     }
 
     protected function view (string $view, array $data = []) : void {
-        var_dump($_SESSION['user']);
         extract($data);
 
         require_once __DIR__ . "/../components/head.php";
@@ -20,8 +19,6 @@ abstract class Controller {
     }
 
     protected function viewNoComponent(string $view, array $data = []) : void {
-        var_dump($_SESSION['user']);
-
         extract($data);
         require_once __DIR__ . "/../components/head.php";
 
