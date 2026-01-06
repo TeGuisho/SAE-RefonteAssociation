@@ -9,14 +9,11 @@ class PageBuilder
         $html = '';
         foreach ($page['blocks'] as $blocks) {
             $block = BlockFactory::make($blocks['type']);
-
             if ($block === null) {
                 continue;
             }
-
             $html .= $block->render($blocks);
         }
-
         return $html;
     }
 
