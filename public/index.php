@@ -33,6 +33,9 @@ try {
     $router->get('/newsletter', NewsController::class, 'form'); // Abonnement à la newsletter
     $router->post('/newsletter/subscribe', NewsController::class, 'subscribe');
 
+    $router->get('/donation', \Sae\Fage\controllers\DonationController::class, 'form');
+    $router->post('/donation/submit', \Sae\Fage\controllers\DonationController::class, 'submit');
+
     $router->get('/login', LoginController::class, 'login');
     $router->post('/login/callback', LoginController::class, 'connect');
 
