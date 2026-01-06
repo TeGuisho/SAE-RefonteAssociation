@@ -92,7 +92,7 @@ body {
 body {
   margin: 0;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto,
-    Ubuntu, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  Ubuntu, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   color: var(--c-text);
   background: var(--c-bg);
   -webkit-font-smoothing: antialiased;
@@ -313,7 +313,7 @@ div {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
-    var(--hero-bg) center/cover no-repeat;
+  var(--hero-bg) center/cover no-repeat;
   z-index: -1;
 }
 
@@ -372,9 +372,9 @@ div {
   border: none !important;
   border-radius: 0 !important;
   background: linear-gradient(180deg,
-      rgba(0, 0, 0, 0) 25%,
-      rgba(0, 0, 0, 0.55) 75%),
-    var(--card-bg) center/cover no-repeat;
+  rgba(0, 0, 0, 0) 25%,
+  rgba(0, 0, 0, 0.55) 75%),
+  var(--card-bg) center/cover no-repeat;
   box-shadow: var(--shadow);
 }
 
@@ -655,7 +655,7 @@ div {
 }
 
 .card-group {
-    padding: 10px;
+  padding: 10px;
 }
 
 .card-group>a {
@@ -807,9 +807,9 @@ div {
   border: none !important;
   border-radius: 0 !important;
   background: linear-gradient(180deg,
-      rgba(0, 0, 0, 0.55) 25%,
-      rgba(0, 0, 0, 0) 75%),
-    var(--card-bg) center/cover no-repeat;
+  rgba(0, 0, 0, 0.55) 25%,
+  rgba(0, 0, 0, 0) 75%),
+  var(--card-bg) center/cover no-repeat;
   box-shadow: var(--shadow);
 }
 
@@ -827,9 +827,9 @@ div {
   border: none !important;
   border-radius: 0 !important;
   background: linear-gradient(180deg,
-      rgba(0, 0, 0, 0.55) 25%,
-      rgba(0, 0, 0, 0) 75%),
-    var(--card-bg) center/cover no-repeat;
+  rgba(0, 0, 0, 0.55) 25%,
+  rgba(0, 0, 0, 0) 75%),
+  var(--card-bg) center/cover no-repeat;
   box-shadow: var(--shadow);
 }
 
@@ -1324,8 +1324,8 @@ ol {
 
 .faq-item {
   background: #d0dee2;
-    border-radius: 20px 20px 20px 0;
-    margin-bottom: 3rem;
+  border-radius: 20px 20px 20px 0;
+  margin-bottom: 3rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: box-shadow 0.3s ease;
   overflow: hidden;
@@ -1339,7 +1339,7 @@ ol {
   padding: 1.8rem 3rem;
   cursor: pointer;
   transition: background 0.3s ease;
-    border-radius: 20px 20px 0 0;
+  border-radius: 20px 20px 0 0;
 }
 
 .faq-question:hover {
@@ -1425,17 +1425,17 @@ ol {
 
 
 .besoin-de-discuter-section{
-    padding: 2rem;
-    box-sizing: border-box;
-    width: 100%;
-    height: 50em;
+  padding: 2rem;
+  box-sizing: border-box;
+  width: 100%;
+  height: 50em;
 }
 
 .besoin-de-discuter-content {
   max-width: 70vw !important;
   text-align: center;
   margin: auto;
-    position: relative;
+  position: relative;
 }
 
 .besoin-de-discuter-content>h3 {
@@ -1499,7 +1499,7 @@ ol {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
   cursor: pointer;
   display: inline-block;
-    position: relative;
+  position: relative;
   width: 20rem;
   height: 5rem;
   font-family: 'Montserrat', serif;
@@ -1516,7 +1516,7 @@ ol {
 @media (max-width: 700px) {
 
   .besoin-de-discuter-section {
-      height: 120em;
+    height: 120em;
   }
 
   .besoin-de-discuter-contact-methods,
@@ -1682,9 +1682,9 @@ li {
 
 footer a {
   transition:
-    background-color 0.3s ease,
-    color 0.5s ease,
-    opacity 0.6s ease;
+          background-color 0.3s ease,
+          color 0.5s ease,
+          opacity 0.6s ease;
 }
 
 footer a:hover {
@@ -1809,9 +1809,9 @@ footer a:hover {
   cursor: pointer;
   font-size: 16px;
   transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    opacity 0.6s ease;
+          background-color 0.3s ease,
+          color 0.3s ease,
+          opacity 0.6s ease;
   z-index: 1000;
 }
 
@@ -1875,9 +1875,9 @@ footer a:hover {
   cursor: pointer;
   font-size: x-large;
   transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    opacity 0.6s ease;
+          background-color 0.3s ease,
+          color 0.3s ease,
+          opacity 0.6s ease;
 }
 
 #fin button:hover {
@@ -1911,11 +1911,11 @@ footer a:hover {
   margin: 0 3px 0;
   overflow: hidden;
   transition: .4s ease-out;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-position: center;
-    background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-position: center;
+  background-size: cover;
 }
 
 
@@ -2212,4 +2212,70 @@ footer a:hover {
   background-color: #009ec5;
 }
 
+.donation-container{
+  --form-width:720px;
+  --decor-size:195px;
+  --container-pad:20px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:calc(100vh - 120px);
+  padding:40px var(--container-pad);
+  box-sizing:border-box;
+}
 
+.donation-page{
+  width:100%;
+  max-width:var(--form-width);
+  padding:20px;
+  background:#fff;
+  border-radius:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+  z-index:2;
+}
+
+.decor{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:var(--decor-size);
+  height:auto;
+  object-fit:cover;
+  opacity:0.98;
+  z-index:1;
+  pointer-events:none;
+}
+
+.side-left{
+  left: max(8px, calc((100vw - var(--form-width)) / 4 - (var(--decor-size) / 2) - var(--container-pad)));
+}
+.side-right{
+  right: max(8px, calc((100vw - var(--form-width)) / 4 - (var(--decor-size) / 2) - var(--container-pad)));
+}
+
+.donation-page h1{ margin-top:0; font-size:1.6rem; color:#222 }
+.donation-message{ margin-bottom:12px; padding:10px; background:#e6ffed; border:1px solid #d4f5d8; color:#135a19; border-radius:4px }
+.donation-message.error{ background:#ffe6e6; border:1px solid #ffb3b3; color:#7a1b1b }
+.donation-form .form-row{ margin-bottom:12px; display:flex; flex-direction:column }
+.donation-form label{ font-size:0.95rem; margin-bottom:6px; color:#333 }
+.donation-form input[type="text"],
+.donation-form input[type="email"],
+.donation-form input[type="number"],
+.donation-form textarea{
+  padding:10px; border:1px solid #d0d0d0; border-radius:4px; font-size:1rem; width:100%; box-sizing:border-box;
+}
+.form-switch-row{ align-items:center; }
+.switch-label{ display:flex; align-items:center; gap:8px; font-weight:600 }
+.actions{ display:flex; justify-content:flex-end }
+.btn-submit{ background:#0d6efd; color:#fff; border:none; padding:10px 16px; border-radius:4px; cursor:pointer }
+.btn-submit:hover{ background:#0b5ed7 }
+.form-note{ margin-top:10px; font-size:0.9rem; color:#555 }
+
+@media (max-width:980px){
+  .decor{ display:none }
+  .donation-container{ padding:20px }
+  .donation-page{ box-shadow:none }
+}
+
+.input-error{ border-color:#ff6b6b !important; box-shadow: 0 0 0 4px rgba(255,107,107,0.08); }

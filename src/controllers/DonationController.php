@@ -9,6 +9,11 @@ class DonationController extends Controller {
 
     public function form() : void {
 
+        // Ensure a CSRF token exists for the form
+        if (empty($_SESSION['_csrf'])) {
+            $_SESSION['_csrf'] = bin2hex(random_bytes(16));
+        }
+
         $data = [
             'errors' => $_SESSION['errors'] ?? [],
             'email' => $_SESSION['old']['email'] ?? '',
@@ -41,21 +46,24 @@ class DonationController extends Controller {
 
         $email = filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
         $amountRaw = $_POST['amount'] ?? '';
-        $amount = filter_var($amountRaw, FILTER_VALIDATE_INT);
-        $description = trim($_POST['description'] ?? '');
+        // accept float values (e.g. 50.00) and validate numeric
+        $amountFloat = is_numeric($amountRaw) ? (float)$amountRaw : false;
+        $descriptionRaw = trim($_POST['description'] ?? '');
+        // make description optional: normalize to null if empty
+        $description = $descriptionRaw === '' ? null : $descriptionRaw;
         $organisation = trim($_POST['organisationName'] ?? '');
+        $nomActeur = trim($_POST['nomActeur'] ?? '');
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $error_array['email'] = 'Adresse email invalide.';
         }
 
-        if ($amount === false || $amount <= 0) {
-            $error_array['amount'] = 'Le montant doit être un entier positif.';
+        if ($amountFloat === false || $amountFloat <= 0) {
+            $error_array['amount'] = 'Le montant doit être un nombre strictement positif.';
         }
 
-        if (strlen($description) === 0) {
-            $error_array['description'] = 'La description est requise.';
-        } elseif (strlen($description) > 1000) {
+        // description optional: only check max length when provided
+        if ($description !== null && strlen($description) > 1000) {
             $error_array['description'] = 'La description est trop longue (max 1000 caractères).';
         }
 
@@ -63,29 +71,45 @@ class DonationController extends Controller {
             $error_array['organisationName'] = 'Le nom de l\'organisation est trop long (max 255).';
         }
 
+        if (strlen($nomActeur) > 255) {
+            $error_array['nomActeur'] = 'Le nom de l\'acteur est trop long (max 255).';
+        }
+
+        // business rule: at least one of actor or organisation must be provided
+        if ($nomActeur === '' && $organisation === '') {
+            $error_array['actorOrOrg'] = 'Veuillez renseigner le nom du particulier ou le nom de l\'organisme.';
+        }
+
         if (!empty($error_array)) {
             $_SESSION['errors'] = $error_array;
             $_SESSION['old'] = [
                 'email' => $email,
                 'amount' => $amountRaw,
-                'description' => $description,
+                'description' => $descriptionRaw,
                 'organisationName' => $organisation,
+                'nomActeur' => $nomActeur,
             ];
 
             header('Location: /donation');
             exit;
         }
 
-        $donation = new DonationSubscriber($email, (int)$amount, $description, $organisation);
+        // convert amount to integer as expected by the stored procedure
+        $amountInt = (int) round($amountFloat);
+
+        $donation = new DonationSubscriber($email, $amountInt, $description, $organisation);
 
         $query = new DonationQuery();
         try {
             // Normaliser organisation en NULL si vide
             $nomOrganisme = $organisation !== '' ? $organisation : null;
-            $nomActeur = null; // formulaire actuel ne fournit pas le nom du particulier
-            $query->createDonation((int)$amount, null, $description, $nomActeur, $nomOrganisme);
+            $nomAct = $nomActeur !== '' ? $nomActeur : null;
+            $query->createDonation((int)$amountInt, null, $description, $nomAct, $nomOrganisme);
              // Message de succès plus explicite
              $_SESSION['success'] = 'Merci pour votre don — nous l\'avons enregistré avec succès.';
+             // Rediriger vers la page d'accueil après un don réussi
+             header('Location: /');
+             exit;
         } catch (\PDOException $e) {
             // Si la procédure a signalé une erreur métier (SQLSTATE 45000), remonter le message clair
             $msg = 'Impossible de traiter votre don. Veuillez réessayer plus tard.';
@@ -97,8 +121,9 @@ class DonationController extends Controller {
             $_SESSION['old'] = [
                 'email' => $email,
                 'amount' => $amountRaw,
-                'description' => $description,
+                'description' => $descriptionRaw,
                 'organisationName' => $organisation,
+                'nomActeur' => $nomActeur,
             ];
 
             header('Location: /donation');
@@ -108,8 +133,9 @@ class DonationController extends Controller {
             $_SESSION['old'] = [
                 'email' => $email,
                 'amount' => $amountRaw,
-                'description' => $description,
+                'description' => $descriptionRaw,
                 'organisationName' => $organisation,
+                'nomActeur' => $nomActeur,
             ];
 
             header('Location: /donation');
@@ -120,4 +146,3 @@ class DonationController extends Controller {
         exit;
     }
 }
-
