@@ -80,10 +80,31 @@ class DonationController extends Controller {
 
         $query = new DonationQuery();
         try {
-            $query->saveDonation($donation);
-            $_SESSION['success'] = 'Merci pour votre don.';
+            // Normaliser organisation en NULL si vide
+            $nomOrganisme = $organisation !== '' ? $organisation : null;
+            $nomActeur = null; // formulaire actuel ne fournit pas le nom du particulier
+            $query->createDonation((int)$amount, null, $description, $nomActeur, $nomOrganisme);
+             // Message de succès plus explicite
+             $_SESSION['success'] = 'Merci pour votre don — nous l\'avons enregistré avec succès.';
+        } catch (\PDOException $e) {
+            // Si la procédure a signalé une erreur métier (SQLSTATE 45000), remonter le message clair
+            $msg = 'Impossible de traiter votre don. Veuillez réessayer plus tard.';
+            if ($e->getCode() === '45000') {
+                $msg = $e->getMessage();
+            }
+
+            $_SESSION['errors'] = ['db' => $msg];
+            $_SESSION['old'] = [
+                'email' => $email,
+                'amount' => $amountRaw,
+                'description' => $description,
+                'organisationName' => $organisation,
+            ];
+
+            header('Location: /donation');
+            exit;
         } catch (\Exception $e) {
-            $_SESSION['errors'] = ['db' => 'Impossible de traiter votre don. Veuillez réessayer plus tard.'];
+            $_SESSION['errors'] = ['db' => 'Une erreur inattendue est survenue. Veuillez contacter le support.'];
             $_SESSION['old'] = [
                 'email' => $email,
                 'amount' => $amountRaw,
