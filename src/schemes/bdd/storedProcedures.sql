@@ -57,16 +57,6 @@ VALUES (
 END;
 
 /*
- CREATE OR REPLACE FUNCTION GET_ROLES(INT pUerId) RETURN
-
-        BEGIN
-        END;
-
- Je sais pas qui a fait ça mais ça serait cool de finir ses fonctions avant de les push -_-
- Sauf si c'est Théo, toi tu as le droit
-*/
-
-/*
     ====================================================================================================================
 
         Mission
@@ -169,11 +159,15 @@ COMMIT;
 
 END;
 
+DELIMITER ;
+
 /*
 Permet de définir une mission comme étant terminée. Le materiel utilisé par la mission est restitué.
 La mission doit exister et être en cours sinon une erreur sera renvoyée.
 Les statuts 'En cours' et 'Terminé' doivent être présent dans la BDD.
 */
+
+DELIMITER $$
 
 CREATE OR REPLACE PROCEDURE VALIDATE_MISSION(IN pIdMission INT)
 
@@ -211,11 +205,15 @@ END IF;
 
 END;
 
+DELIMITER ;
+
 /*
 Permet de définir une mission comme étant annulée. Le materiel utilisé par la mission est restitué.
 La mission doit exister et être en cours sinon une erreur sera renvoyée.
 Les statuts 'En cours' et 'Annulé' doivent être présent dans la BDD.
 */
+
+DELIMITER $$
 
 CREATE OR REPLACE PROCEDURE CANCEL_MISSION(IN pIdMission INT)
 
@@ -474,11 +472,15 @@ COMMIT;
 
 END;
 
+DELIMITER ;
+
 /*
 Permet de définir un évènement comme étant terminé.
 L'évènement doit exister et être en cours sinon une erreur sera renvoyée.
 Les statuts 'En cours' et 'Terminé' doivent être présent dans la BDD.
 */
+
+DELIMITER $$
 
 CREATE OR REPLACE PROCEDURE VALIDATE_EVENT(IN pIdEvenement INT)
 
@@ -511,11 +513,15 @@ COMMIT;
 
 END;
 
+DELIMITER ;
+
 /*
 Permet de définir un évènement comme étant annulé.
 L'évènement doit exister et être en cours sinon une erreur sera renvoyée.
 Les statuts 'En cours' et 'Annulé' doivent être présent dans la BDD.
 */
+
+DELIMITER $$
 
 CREATE OR REPLACE PROCEDURE CANCEL_EVENT(IN pIdEvenement INT)
 

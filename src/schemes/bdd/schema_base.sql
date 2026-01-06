@@ -307,19 +307,52 @@ CREATE TABLE DONATION(
 
 -- =====================================================================================================================
 
-CREATE TABLE ONGLET (
-                        ID_ONGLET INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                        TITRE_ONGLET VARCHAR(64) NOT NULL
+CREATE TABLE PAGE_CATEGORY (
+                        ID_PAGE_CATEGORY INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                        LABEL VARCHAR(64) NOT NULL
+);
+
+CREATE TABLE TAG (
+    ID_TAG INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    LABEL VARCHAR(64) UNIQUE NOT NULL
 );
 
 CREATE TABLE PAGES (
-                       ID_PAGE VARCHAR(24) NOT NULL PRIMARY KEY,
-                       TITRE VARCHAR(32),
-
+                       ID_PAGE INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+                       TITRE VARCHAR(64),
+                       CREATED_AT DATETIME DEFAULT CURRENT_TIMESTAMP,
+                       UPDATED_AT DATETIME DEFAULT CURRENT_TIMESTAMP,
     -- //
-                       ONGLET INT NOT NULL,
-                       FOREIGN KEY (ONGLET) REFERENCES ONGLET(ID_ONGLET)
+                       ID_PAGE_CATEGORY INT NOT NULL,
+                       FOREIGN KEY (ID_PAGE_CATEGORY) REFERENCES PAGE_CATEGORY(ID_PAGE_CATEGORY)
 );
+
+CREATE TABLE TAG_PAGE(
+    ID_TAG INT NOT NULL,
+    ID_PAGE INT NOT NULL,
+
+    PRIMARY KEY (ID_PAGE, ID_TAG),
+    FOREIGN KEY (ID_PAGE) REFERENCES PAGES(ID_PAGE),
+    FOREIGN KEY (ID_TAG) REFERENCES TAG(ID_TAG)
+);
+
+CREATE TABLE AUTHORS (
+    ID_PAGE INT NOT NULL,
+    ID_BENEVOLE INT NOT NULL,
+
+    PRIMARY KEY (ID_BENEVOLE, ID_PAGE),
+    FOREIGN KEY (ID_BENEVOLE) REFERENCES BENEVOLE(ID_BENEVOLE),
+    FOREIGN KEY (ID_PAGE) REFERENCES PAGES(ID_PAGE)
+);
+
+
+
+
+-- =====================================================================================================================
+
+--      Formulaire de contact
+
+-- =====================================================================================================================
 
 CREATE TABLE OBJET_CONTACT (
                                ID_OBJET_CONTACT INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -347,8 +380,6 @@ CREATE TABLE NEWSLETTER_SUB (
                                 CREATED_AT DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-COMMIT;
-
 CREATE TABLE TRACE (
                        ID_TRACE INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
                        EVENT_NAME VARCHAR(16),
@@ -356,3 +387,5 @@ CREATE TABLE TRACE (
                        DESCRIPTION VARCHAR(255),
                        DATE_TRIGGER DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+COMMIT;
