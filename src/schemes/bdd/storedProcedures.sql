@@ -56,10 +56,15 @@ VALUES (
        );
 END;
 
-CREATE OR REPLACE FUNCTION GET_ROLES(INT pUerId) RETURN
+/*
+ CREATE OR REPLACE FUNCTION GET_ROLES(INT pUerId) RETURN
 
-       BEGIN
-       END;
+        BEGIN
+        END;
+
+ Je sais pas qui a fait ça mais ça serait cool de finir ses fonctions avant de les push -_-
+ Sauf si c'est Théo, toi tu as le droit
+*/
 
 /*
     ====================================================================================================================
@@ -78,9 +83,7 @@ pIdsParticipants a la forme → [{ID_BENEVOLE : INT, ID_ROLE_OPERATION : INT}]
 Lien vers la doc de PHP pour la gestion des JSONs : https://www.php.net/manual/fr/book.json.php
 */
 
-DELIMITER $$
-
-CREATE OR REPLACE PROCEDURE CREATE_MISSION(IN pTitre NVARCHAR(32), IN pNbrBenevoleMax INT, IN pIdCategorie INT, IN pIdsMateriels JSON, IN pIdsMedias JSON, IN pParticipants JSON)
+CREATE OR REPLACE PROCEDURE CREATE_MISSION(IN pTitre VARCHAR(32), IN pNbrBenevoleMax INT, IN pIdCategorie INT, IN pIdsMateriels JSON, IN pIdsMedias JSON, IN pParticipants JSON)
 
 BEGIN
 
@@ -166,15 +169,11 @@ COMMIT;
 
 END;
 
-DELIMITER ;
-
 /*
 Permet de définir une mission comme étant terminée. Le materiel utilisé par la mission est restitué.
 La mission doit exister et être en cours sinon une erreur sera renvoyée.
 Les statuts 'En cours' et 'Terminé' doivent être présent dans la BDD.
 */
-
-DELIMITER $$
 
 CREATE OR REPLACE PROCEDURE VALIDATE_MISSION(IN pIdMission INT)
 
@@ -212,15 +211,11 @@ END IF;
 
 END;
 
-DELIMITER ;
-
 /*
 Permet de définir une mission comme étant annulée. Le materiel utilisé par la mission est restitué.
 La mission doit exister et être en cours sinon une erreur sera renvoyée.
 Les statuts 'En cours' et 'Annulé' doivent être présent dans la BDD.
 */
-
-DELIMITER $$
 
 CREATE OR REPLACE PROCEDURE CANCEL_MISSION(IN pIdMission INT)
 
@@ -258,7 +253,162 @@ COMMIT;
 
 END;
 
-DELIMITER ;
+/*
+Permet de mettre à jour une mission. Tous les paramètres sont obligatoires, mais en mettre un à
+null permet de ne pas changer la colonne concernée.
+Ne permets pas de changer le materiel, les medias ou les bénévoles associés.
+*/
+
+CREATE OR REPLACE PROCEDURE UPDATE_MISSION(IN pIdMission INT, IN pTitre VARCHAR(32), IN pDateCreaMission DATE, IN pNbrBenevole INT, IN pIdStatut INT, IN pIdCategorie INT)
+
+BEGIN
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+        BEGIN
+            ROLLBACK;
+            RESIGNAL;
+        END;
+
+    START TRANSACTION;
+
+    UPDATE mission
+    SET
+        TITRE = COALESCE(pTitre, TITRE),
+        DATE_CREA_MISSION = COALESCE(pDateCreaMission, DATE_CREA_MISSION),
+        NBR_BENEVOLE = COALESCE(pNbrBenevole, NBR_BENEVOLE),
+        ID_STATUT = COALESCE(pIdStatut, ID_STATUT),
+        ID_CATEGORIE = COALESCE(pIdCategorie, ID_CATEGORIE)
+    WHERE ID_MISSION = pIdMission;
+
+    COMMIT;
+
+END;
+
+/*
+Permet d'ajouter, de modifier ou supprimer l'association entre un materiel et une mission.
+La quantité ne peut pas être négative.
+Une quantité null ou de 0 supprime l'association.
+*/
+
+CREATE OR REPLACE PROCEDURE UPDATE_MISSION_MATERIEL(IN pIdMission INT, IN pIdMateriel INT, IN pQuantite INT)
+
+BEGIN
+
+    DECLARE vStock INT;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+        BEGIN
+            ROLLBACK;
+            RESIGNAL;
+        END;
+
+    START TRANSACTION;
+
+    IF pQuantite < 0 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La quantité ne peut pas être négative';
+    end if;
+
+    IF pQuantite = 0 OR pQuantite IS NULL THEN
+        UPDATE materiel
+        SET STOCK = STOCK + COALESCE((SELECT QUANTITE FROM mission_materiel mt WHERE mt.ID_MATERIEL = pIdMateriel AND mt.ID_MISSION = pIdMission), 0)
+        WHERE ID_MATERIEL = pIdMateriel;
+        DELETE FROM mission_materiel WHERE ID_MISSION = pIdMission AND ID_MATERIEL = pIdMateriel;
+    end if;
+
+    IF pQuantite <> 0 THEN
+
+        SET vStock = ((SELECT STOCK FROM materiel WHERE ID_MATERIEL = pIdMateriel) + COALESCE((SELECT QUANTITE FROM mission_materiel mt WHERE mt.ID_MATERIEL = pIdMateriel AND mt.ID_MISSION = pIdMission), 0));
+
+        IF pQuantite > vStock THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Stock insuffisant';
+        end if;
+
+        INSERT INTO mission_materiel (ID_MISSION, ID_MATERIEL, QUANTITE)
+        VALUES (pIdMission, pIdMateriel, pQuantite)
+        ON DUPLICATE KEY UPDATE QUANTITE = pQuantite;
+
+        UPDATE materiel SET STOCK = vStock - pQuantite WHERE ID_MATERIEL = pIdMateriel;
+    end if;
+
+    COMMIT;
+
+END;
+
+/*
+Permet d'associer un média à une mission.
+*/
+
+CREATE OR REPLACE PROCEDURE ADD_MISSION_MEDIA(IN pIdMission INT, IN pIdMedia INT)
+
+BEGIN
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+        BEGIN
+            ROLLBACK;
+            RESIGNAL;
+        END;
+
+    START TRANSACTION;
+
+    INSERT IGNORE INTO mission_media (ID_MISSION, ID_MEDIA) VALUES (pIdMission, pIdMedia);
+
+    COMMIT;
+
+END;
+
+/*
+Permet de dissocier un média d'une mission.
+*/
+
+CREATE OR REPLACE PROCEDURE REMOVE_MISSION_MEDIA(IN pIdMission INT, IN pIdMedia INT)
+
+BEGIN
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+        BEGIN
+            ROLLBACK;
+            RESIGNAL;
+        END;
+
+    START TRANSACTION;
+
+    DELETE FROM mission_media WHERE ID_MISSION = pIdMission AND ID_MEDIA = pIdMedia;
+
+    COMMIT;
+
+END;
+
+/*
+Permet d'ajouter, de modifier ou supprimer l'association entre un bénévole et une mission.
+Mettre la date ou le rôle à null permet de ne pas les modifier
+Un rôle null ou inférieur ou égal à 0 supprime l'association.
+*/
+
+CREATE OR REPLACE PROCEDURE UPDATE_MISSION_PARTICIPANTS(IN pIdMission INT, IN pIdBenevole INT, IN pDateAffectation DATETIME, IN pIdRoleOperation INT)
+
+BEGIN
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+        BEGIN
+            ROLLBACK;
+            RESIGNAL;
+        END;
+
+    START TRANSACTION;
+
+    IF pIdRoleOperation <= 0 OR pIdRoleOperation IS NULL THEN
+        DELETE FROM mission_participant WHERE ID_MISSION = pIdMission AND ID_BENEVOLE = pIdBenevole;
+    end if;
+
+    IF pIdRoleOperation > 0 THEN
+        INSERT INTO mission_participant (ID_MISSION, ID_BENEVOLE, DATE_AFFECTATION, ID_ROLE_OPERATION)
+        VALUES (pIdMission, pIdBenevole, COALESCE(pDateAffectation, NOW()), pIdRoleOperation)
+        ON DUPLICATE KEY UPDATE DATE_AFFECTATION = COALESCE(pDateAffectation, DATE_AFFECTATION), ID_ROLE_OPERATION = pIdRoleOperation;
+    end if;
+
+    COMMIT;
+
+END;
 
 /*
     ====================================================================================================================
@@ -276,9 +426,7 @@ pIdsParticipants a la forme → [{ID_BENEVOLE : INT, ID_ROLE_OPERATION : INT}]
 Lien vers la doc de PHP pour la gestion des JSONs : https://www.php.net/manual/fr/book.json.php
 */
 
-DELIMITER $$
-
-CREATE OR REPLACE PROCEDURE CREATE_EVENT(IN pTitre NVARCHAR(64), IN pDateEvenement DATETIME, IN pIdType INT, IN pIdsMissions JSON, IN pParticipants JSON)
+CREATE OR REPLACE PROCEDURE CREATE_EVENT(IN pTitre VARCHAR(64), IN pDateEvenement DATETIME, IN pIdType INT, IN pIdsMissions JSON, IN pParticipants JSON)
 
 BEGIN
 
@@ -326,15 +474,11 @@ COMMIT;
 
 END;
 
-DELIMITER ;
-
 /*
 Permet de définir un évènement comme étant terminé.
 L'évènement doit exister et être en cours sinon une erreur sera renvoyée.
 Les statuts 'En cours' et 'Terminé' doivent être présent dans la BDD.
 */
-
-DELIMITER $$
 
 CREATE OR REPLACE PROCEDURE VALIDATE_EVENT(IN pIdEvenement INT)
 
@@ -367,15 +511,11 @@ COMMIT;
 
 END;
 
-DELIMITER ;
-
 /*
 Permet de définir un évènement comme étant annulé.
 L'évènement doit exister et être en cours sinon une erreur sera renvoyée.
 Les statuts 'En cours' et 'Annulé' doivent être présent dans la BDD.
 */
-
-DELIMITER $$
 
 CREATE OR REPLACE PROCEDURE CANCEL_EVENT(IN pIdEvenement INT)
 
@@ -408,6 +548,110 @@ COMMIT;
 
 END;
 
-DELIMITER ;
 
 
+/*
+Permet de mettre à jour un évènement. Tous les paramètres sont obligatoires, mais en mettre un à
+null permet de ne pas changer la colonne concernée.
+Ne permets pas de changer les missions ou les bénévoles associés.
+*/
+
+CREATE OR REPLACE PROCEDURE UPDATE_EVENT(IN pIdEvenement INT, IN pTitre VARCHAR(32), IN pDateEvenement DATE, IN pStatut INT, IN pTypeEvenement INT)
+
+BEGIN
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+        BEGIN
+            ROLLBACK;
+            RESIGNAL;
+        END;
+
+    START TRANSACTION;
+
+    UPDATE evenement
+    SET
+        TITRE = COALESCE(pTitre, TITRE),
+        DATE_EVENEMENT = COALESCE(pDateEvenement, DATE_EVENEMENT),
+        STATUT = COALESCE(pStatut, STATUT),
+        TYPE_EVENEMENT = COALESCE(pTypeEvenement, TYPE_EVENEMENT)
+    WHERE ID_EVENEMENT = pIdEvenement;
+
+    COMMIT;
+
+END;
+
+/*
+Permet d'associer une mission à un évènement.
+*/
+
+CREATE OR REPLACE PROCEDURE ADD_EVENT_MISSION(IN pIdEvenement INT, IN pIdMission INT)
+
+BEGIN
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+        BEGIN
+            ROLLBACK;
+            RESIGNAL;
+        END;
+
+    START TRANSACTION;
+
+    INSERT IGNORE INTO evenement_mission (ID_EVENEMENT, ID_MISSION) VALUES (pIdEvenement, pIdMission);
+
+    COMMIT;
+
+END;
+
+/*
+Permet de dissocier une mission d'un évènement.
+*/
+
+CREATE OR REPLACE PROCEDURE REMOVE_EVENT_MISSION(IN pIdEvenement INT, IN pIdMission INT)
+
+BEGIN
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+        BEGIN
+            ROLLBACK;
+            RESIGNAL;
+        END;
+
+    START TRANSACTION;
+
+    DELETE FROM evenement_mission WHERE ID_EVENEMENT = pIdEvenement AND ID_MISSION = pIdMission;
+
+    COMMIT;
+
+END;
+
+/*
+Permet d'ajouter, de modifier ou supprimer l'association entre un bénévole et un évènement.
+Mettre la date ou le rôle à null permet de ne pas les modifier
+Un rôle null ou inférieur ou égal à 0 supprime l'association.
+*/
+
+CREATE OR REPLACE PROCEDURE UPDATE_EVENT_PARTICIPANTS(IN pIdEvenement INT, IN pIdBenevole INT, IN pDateAffectation DATETIME, IN pIdRoleOperation INT)
+
+BEGIN
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+        BEGIN
+            ROLLBACK;
+            RESIGNAL;
+        END;
+
+    START TRANSACTION;
+
+    IF pIdRoleOperation <= 0 OR pIdRoleOperation IS NULL THEN
+        DELETE FROM evenement_participant WHERE ID_EVENEMENT = pIdEvenement AND ID_BENEVOLE = pIdBenevole;
+    end if;
+
+    IF pIdRoleOperation > 0 THEN
+        INSERT INTO evenement_participant (ID_EVENEMENT, ID_BENEVOLE, DATE_AFFECTATION, ID_ROLE_OPERATION)
+        VALUES (pIdEvenement, pIdBenevole, COALESCE(pDateAffectation, NOW()), pIdRoleOperation)
+        ON DUPLICATE KEY UPDATE DATE_AFFECTATION = COALESCE(pDateAffectation, DATE_AFFECTATION), ID_ROLE_OPERATION = pIdRoleOperation;
+    end if;
+
+    COMMIT;
+
+END;
