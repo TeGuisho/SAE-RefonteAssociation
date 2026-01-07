@@ -50,11 +50,9 @@ class DonationController extends Controller {
         $organisation = trim($_POST['organisationName'] ?? '');
         $nomActeur = trim($_POST['nomActeur'] ?? '');
 
-        // récupération de la date envoyée par le navigateur (format attendu YYYY-MM-DD)
         $dateRaw = trim($_POST['dateDonation'] ?? '');
         $dateDonation = null;
         if ($dateRaw !== '') {
-            // validation simple : regex puis checkdate
             if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $dateRaw, $m)) {
                 $y = (int)$m[1];
                 $mo = (int)$m[2];
@@ -68,7 +66,6 @@ class DonationController extends Controller {
                 $error_array['dateDonation'] = 'Format de date invalide (attendu YYYY-MM-DD).';
             }
         } else {
-            // si aucune date fournie par le navigateur, on considère que c'est une erreur métier
             $error_array['dateDonation'] = 'La date de donation du navigateur est requise.';
         }
 
