@@ -6,7 +6,7 @@ class ParagraphBlock extends BaseBlock {
     public static function getType(): string {
         return ParagraphBlock::class;
     }
-    public function render(array $data): string {
+    public function render(): string {
         return "<p>".nl2br(htmlspecialchars_decode($this->data['content']))."</p>";
     }
 }

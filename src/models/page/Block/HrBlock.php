@@ -7,7 +7,7 @@ class HrBlock extends BaseBlock {
     public static function getType(): string {
         return HrBlock::class;
     }
-    public function render(array $data): string {
+    public function render(): string {
         return "<hr>";
     }
 }

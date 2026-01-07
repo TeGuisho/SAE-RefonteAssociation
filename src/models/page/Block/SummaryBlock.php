@@ -1,24 +1,22 @@
 <?php
 namespace Sae\Fage\models\page\Block;
-use Sae\Fage\models\page\IBlockObject;
-use Sae\Fage\models\page\BlockFactory;
-class SummaryBlock implements IBlockObject {
+class SummaryBlock extends BaseBlock {
 
     public static function getType(): string {
         return SummaryBlock::class;
     }
-    public function render(array $data): string {
-        $id = htmlspecialchars($data['id'] ?? '');
-        $html = "<section class='forum-section' id='$id'>";
+    public function render(): string {
 
-        foreach ($data['blocks'] as $blockData) {
-            $block = BlockFactory::make($blockData['type']);
-            if ($block) {
-                $html .= $block->render($blockData);
-            }
+        $html = '<div class="forum-summary"><h1>Sommaire</h1><ol>';
+
+        foreach ($this->data['anchors'] as $anchor) {
+            $id = htmlspecialchars($anchor['id']);
+            $label = htmlspecialchars($anchor['label']);
+            $html .= "<li><a href=\"#$id\">$label</a></li>";
         }
 
-        $html .= "</section>";
+        $html .= '</ol></div>';
+
         return $html;
     }
 }

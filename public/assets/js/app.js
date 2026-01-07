@@ -1,5 +1,6 @@
 import "./dashboard.js";
 import "./menuDeroulant.js";
+import "./pageCreator.js";
 
 // Ouverture/fermeture du menu en mobile
 const navToggle = document.querySelector('.nav-toggle');

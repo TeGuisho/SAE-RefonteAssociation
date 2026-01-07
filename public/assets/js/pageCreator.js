@@ -1,0 +1,10 @@
+class PageCreator {
+
+    #blocks = [];
+
+    constructor() {
+
+    }
+
+
+}

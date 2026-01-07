@@ -8,7 +8,7 @@ class TitleBlock extends BaseBlock {
         return TitleBlock::class;
     }
 
-    public function render(array $data): string
+    public function render(): string
     {
         $level = $this->data['level'] ?? 1;
         $id = $this->data['id'] ?? null;
