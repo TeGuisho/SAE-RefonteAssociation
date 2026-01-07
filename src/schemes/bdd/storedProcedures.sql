@@ -602,6 +602,22 @@ BEGIN
             RESIGNAL;
         END;
 
+    START TRANSACTION;
+
+    IF pRolId <= 0 THEN
+        DELETE FROM event_volunteer WHERE evt_id = pEvtId AND vol_id = pVolId;
+    end if;
+
+    IF pRolId > 0 THEN
+        INSERT INTO event_volunteer (evt_id, vol_id, evt_vol_date, rol_id)
+        VALUES (pEvtId, pVolId, COALESCE(pEvtVolDate, NOW()), pRolId)
+        ON DUPLICATE KEY UPDATE evt_vol_date = COALESCE(pEvtVolDate, evt_vol_date), rol_id = COALESCE(pRolId, rol_id);
+    end if;
+
+    COMMIT;
+
+END;
+
 /*
     ====================================================================================================================
 
@@ -616,84 +632,80 @@ vérifiant/créant l'acteur_externe (particulier ou organisme), en signalant une
 et en insérant la donation dans une transaction atomique.
 */
 
-DELIMITER $$
-
 CREATE OR REPLACE PROCEDURE CREATE_DONATION(
-    IN pMontant INT,
-    IN pDateDonation DATE,
-    IN pDescription VARCHAR(512),
-    IN pNomActeur VARCHAR(64),
-    IN pNomOrganisme VARCHAR(64)
+    IN pDonAmount INT,
+    IN pDonDate DATE,
+    IN pDonDescription TEXT,
+    IN pThpName VARCHAR(100),
+    IN pOrgName VARCHAR(100)
 )
 
 BEGIN
-    DECLARE vNomActeur VARCHAR(64);
-    DECLARE vNomOrg VARCHAR(64);
-    DECLARE vIdOrganisme INT;
-    DECLARE vIdActeur INT;
+    DECLARE vThpName VARCHAR(100);
+    DECLARE vOrgName VARCHAR(100);
+    DECLARE vOrgId INT;
+    DECLARE vThpId INT;
 
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
-    BEGIN
-        ROLLBACK;
-        RESIGNAL;
-    END;
+        BEGIN
+            ROLLBACK;
+            RESIGNAL;
+        END;
 
     START TRANSACTION;
 
     -- Normalisation : TRIM + LOWER ; convertir chaîne vide en NULL
-    SET vNomActeur = NULLIF(LOWER(TRIM(pNomActeur)), '');
-    SET vNomOrg = NULLIF(LOWER(TRIM(pNomOrganisme)), '');
+    SET vThpName = NULLIF(LOWER(TRIM(pThpName)), '');
+    SET vOrgName = NULLIF(LOWER(TRIM(pOrgName)), '');
 
     -- Validation métier
-    IF vNomActeur IS NULL AND vNomOrg IS NULL THEN
+    IF vThpName IS NULL OR vOrgName IS NULL THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Un nom d\'acteur ou d\'organisme doit être fourni';
     END IF;
 
-    IF pMontant IS NULL OR pMontant <= 0 THEN
+    IF pDonAmount IS NULL OR pDonAmount <= 0 THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Le montant doit être supérieur à 0';
     END IF;
 
     -- Si organisme fourni : rechercher ou créer l'organisme, puis rechercher/créer un ACTEUR_EXTERNE lié
-    IF vNomOrg IS NOT NULL THEN
-        SELECT ID_ORGANISME INTO vIdOrganisme
-        FROM ORGANISME
-        WHERE LOWER(TRIM(NOM_ORGANISME)) = vNomOrg
+    IF vOrgName IS NOT NULL THEN
+        SELECT org_id INTO vOrgId
+        FROM organization
+        WHERE LOWER(TRIM(org_name)) = vOrgName
         LIMIT 1;
 
-        IF vIdOrganisme IS NULL THEN
-            INSERT INTO ORGANISME (NOM_ORGANISME) VALUES (pNomOrganisme);
-            SET vIdOrganisme = LAST_INSERT_ID();
+        IF vOrgId IS NULL THEN
+            INSERT INTO organization (org_name) VALUES (pOrgName);
+            SET vOrgId = LAST_INSERT_ID();
         END IF;
 
-        SELECT ID_ACTEUR_EXTERNE INTO vIdActeur
-        FROM ACTEUR_EXTERNE
-        WHERE ORGANISME = vIdOrganisme AND (NOM_ACTEUR IS NULL OR NOM_ACTEUR = '')
+        SELECT thp_id INTO vThpId
+        FROM third_party
+        WHERE org_id = vOrgId AND (thp_name IS NULL OR thp_name = '')
         LIMIT 1;
 
-        IF vIdActeur IS NULL THEN
-            INSERT INTO ACTEUR_EXTERNE (NOM_ACTEUR, ORGANISME) VALUES (NULL, vIdOrganisme);
-            SET vIdActeur = LAST_INSERT_ID();
+        IF vThpId IS NULL THEN
+            INSERT INTO third_party (thp_name, org_id) VALUES (NULL, vOrgId);
+            SET vThpId = LAST_INSERT_ID();
         END IF;
 
     ELSE
         -- Particulier : rechercher ou créer un ACTEUR_EXTERNE sans organisme
-        SELECT ID_ACTEUR_EXTERNE INTO vIdActeur
-        FROM ACTEUR_EXTERNE
-        WHERE LOWER(TRIM(NOM_ACTEUR)) = vNomActeur AND ORGANISME IS NULL
+        SELECT thp_id INTO vThpId
+        FROM third_party
+        WHERE LOWER(TRIM(thp_name)) = vThpName AND org_id IS NULL
         LIMIT 1;
 
-        IF vIdActeur IS NULL THEN
-            INSERT INTO ACTEUR_EXTERNE (NOM_ACTEUR, ORGANISME) VALUES (pNomActeur, NULL);
-            SET vIdActeur = LAST_INSERT_ID();
+        IF vThpName IS NULL THEN
+            INSERT INTO third_party (thp_name, org_id) VALUES (pThpName, NULL);
+            SET vThpId = LAST_INSERT_ID();
         END IF;
     END IF;
 
     -- Insertion de la donation
-    INSERT INTO DONATION (MONTANT, DATE_DONATION, DESCRIPTION, ACTEUR_EXTERNE)
-    VALUES (pMontant, pDateDonation, pDescription, vIdActeur);
+    INSERT INTO DONATION (don_amount, don_date, don_description, thp_id)
+    VALUES (pDonAmount, pDonDate, pDonDescription, vThpId);
 
     COMMIT;
 
 END;
-
-DELIMITER ;
