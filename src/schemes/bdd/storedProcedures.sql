@@ -602,18 +602,98 @@ BEGIN
             RESIGNAL;
         END;
 
+/*
+    ====================================================================================================================
+
+        Donation
+
+    ====================================================================================================================
+*/
+
+/*
+Permet de créer une donation en normalisant les noms (TRIM+LOWER+NULLIF), vérifiant/créant l'organisme si nécessaire,
+vérifiant/créant l'acteur_externe (particulier ou organisme), en signalant une erreur si les deux noms sont vides,
+et en insérant la donation dans une transaction atomique.
+*/
+
+DELIMITER $$
+
+CREATE OR REPLACE PROCEDURE CREATE_DONATION(
+    IN pMontant INT,
+    IN pDateDonation DATE,
+    IN pDescription VARCHAR(512),
+    IN pNomActeur VARCHAR(64),
+    IN pNomOrganisme VARCHAR(64)
+)
+
+BEGIN
+    DECLARE vNomActeur VARCHAR(64);
+    DECLARE vNomOrg VARCHAR(64);
+    DECLARE vIdOrganisme INT;
+    DECLARE vIdActeur INT;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
     START TRANSACTION;
 
-    IF pRolId <= 0 THEN
-        DELETE FROM event_volunteer WHERE evt_id = pEvtId AND vol_id = pVolId;
-    end if;
+    -- Normalisation : TRIM + LOWER ; convertir chaîne vide en NULL
+    SET vNomActeur = NULLIF(LOWER(TRIM(pNomActeur)), '');
+    SET vNomOrg = NULLIF(LOWER(TRIM(pNomOrganisme)), '');
 
-    IF pRolId > 0 THEN
-        INSERT INTO event_volunteer (evt_id, vol_id, evt_vol_date, rol_id)
-        VALUES (pEvtId, pVolId, COALESCE(pEvtVolDate, NOW()), pRolId)
-        ON DUPLICATE KEY UPDATE evt_vol_date = COALESCE(pEvtVolDate, evt_vol_date), rol_id = COALESCE(pRolId, rol_id);
-    end if;
+    -- Validation métier
+    IF vNomActeur IS NULL AND vNomOrg IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Un nom d\'acteur ou d\'organisme doit être fourni';
+    END IF;
+
+    IF pMontant IS NULL OR pMontant <= 0 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Le montant doit être supérieur à 0';
+    END IF;
+
+    -- Si organisme fourni : rechercher ou créer l'organisme, puis rechercher/créer un ACTEUR_EXTERNE lié
+    IF vNomOrg IS NOT NULL THEN
+        SELECT ID_ORGANISME INTO vIdOrganisme
+        FROM ORGANISME
+        WHERE LOWER(TRIM(NOM_ORGANISME)) = vNomOrg
+        LIMIT 1;
+
+        IF vIdOrganisme IS NULL THEN
+            INSERT INTO ORGANISME (NOM_ORGANISME) VALUES (pNomOrganisme);
+            SET vIdOrganisme = LAST_INSERT_ID();
+        END IF;
+
+        SELECT ID_ACTEUR_EXTERNE INTO vIdActeur
+        FROM ACTEUR_EXTERNE
+        WHERE ORGANISME = vIdOrganisme AND (NOM_ACTEUR IS NULL OR NOM_ACTEUR = '')
+        LIMIT 1;
+
+        IF vIdActeur IS NULL THEN
+            INSERT INTO ACTEUR_EXTERNE (NOM_ACTEUR, ORGANISME) VALUES (NULL, vIdOrganisme);
+            SET vIdActeur = LAST_INSERT_ID();
+        END IF;
+
+    ELSE
+        -- Particulier : rechercher ou créer un ACTEUR_EXTERNE sans organisme
+        SELECT ID_ACTEUR_EXTERNE INTO vIdActeur
+        FROM ACTEUR_EXTERNE
+        WHERE LOWER(TRIM(NOM_ACTEUR)) = vNomActeur AND ORGANISME IS NULL
+        LIMIT 1;
+
+        IF vIdActeur IS NULL THEN
+            INSERT INTO ACTEUR_EXTERNE (NOM_ACTEUR, ORGANISME) VALUES (pNomActeur, NULL);
+            SET vIdActeur = LAST_INSERT_ID();
+        END IF;
+    END IF;
+
+    -- Insertion de la donation
+    INSERT INTO DONATION (MONTANT, DATE_DONATION, DESCRIPTION, ACTEUR_EXTERNE)
+    VALUES (pMontant, pDateDonation, pDescription, vIdActeur);
 
     COMMIT;
 
 END;
+
+DELIMITER ;
