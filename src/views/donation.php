@@ -22,6 +22,9 @@
             <!-- CSRF token -->
             <input type="hidden" name="_csrf" value="<?= htmlspecialchars($_csrf ?? '') ?>" />
 
+            <!-- date fournie par le navigateur -->
+            <input type="hidden" id="dateDonation" name="dateDonation" value="" />
+
             <div class="form-row form-switch-row">
                 <label class="switch-label">
                     <input type="checkbox" id="is_organisation" name="is_organisation" />
@@ -79,6 +82,7 @@
     const email = document.getElementById('email');
     const montant = document.getElementById('montant');
     const errorDiv = document.getElementById('donation-errors');
+    const dateInput = document.getElementById('dateDonation');
 
     function showErrors(messages){
         // n'afficher que le premier message pour l'utilisateur
@@ -119,8 +123,23 @@
         [inputActeur, inputOrga, email, montant].forEach(markValid);
     }
 
+    // initialise la date fournie par le navigateur au format YYYY-MM-DD
+    function initDateFromBrowser(){
+        try{
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2,'0');
+            const d = String(now.getDate()).padStart(2,'0');
+            dateInput.value = `${y}-${m}-${d}`;
+        } catch(e){
+            // ne pas bloquer le formulaire si erreur JS, laisser le champ vide (côté serveur c'est requis)
+            dateInput.value = '';
+        }
+    }
+
     // initialize
     update();
+    initDateFromBrowser();
     chk.addEventListener('change', update);
 
     form.addEventListener('submit', function(e){
@@ -154,6 +173,9 @@
         const montantVal = montantValRaw === '' ? NaN : parseFloat(montantValRaw);
         if (isNaN(montantVal) || montantVal < 1){ messages.push('Le montant doit être un nombre supérieur ou égal à 1.'); markInvalid(montant); }
         else { markValid(montant); }
+
+        // check date present
+        if (!dateInput.value){ messages.push('Impossible de récupérer la date locale du navigateur.'); }
 
         if (messages.length){
             showErrors(messages);
