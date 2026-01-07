@@ -1,96 +1,125 @@
-CREATE TABLE PAYS (
-                      ID_PAYS INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                      NOM_PAYS VARCHAR(200) UNIQUE
+
+-- Permet d'utiliser n'importe quel characters dans un varchar, emojis compris.
+ALTER DATABASE nom_de_la_base -- À remplacer par le nom que vous avez donné à votre base
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE COUNTRY (
+                         ctr_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                         ctr_name VARCHAR(100) UNIQUE
 );
 
-CREATE TABLE VILLE (
-                       ID_VILLE INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                       NOM_VILLE VARCHAR(50),
-                       CODE VARCHAR(5) UNIQUE,
-    -- //FOREIGN
-                       ID_PAYS INT,
+CREATE TABLE CITY (
+                      cty_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                      cty_name VARCHAR(100),
+                      cty_postal_code CHAR(5) UNIQUE,
 
-                       FOREIGN KEY (ID_PAYS) REFERENCES PAYS(ID_PAYS) ON DELETE SET NULL
+    -- //FOREIGN
+
+                      ctr_id INT,
+
+                      FOREIGN KEY (ctr_id) REFERENCES country(ctr_id) ON DELETE SET NULL
 );
 
 CREATE TABLE PROFESSION (
-                            ID_PROFESSION INT NOT NULL  AUTO_INCREMENT PRIMARY KEY,
-                            NOM_PROFESSION VARCHAR(200) UNIQUE
+                            prf_id INT NOT NULL  AUTO_INCREMENT PRIMARY KEY,
+                            prf_name VARCHAR(100) UNIQUE
 );
 
-CREATE TABLE REGIME_ALIMENTAIRE (
-                                    ID_REGIME INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                                    NOM_REGIME VARCHAR(25) UNIQUE
+CREATE TABLE DIET (
+                      die_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                      die_name VARCHAR(75) UNIQUE
 );
 
-CREATE TABLE GENRE (
-                       ID_GENRE INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                       LABEL VARCHAR(16) NOT NULL UNIQUE
+CREATE TABLE GENDER (
+                        gen_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                        gen_name VARCHAR(20) NOT NULL UNIQUE
 );
 
-CREATE TABLE BENEVOLE (
-                          ID_BENEVOLE INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
-                          EMAIL VARCHAR(255) NOT NULL UNIQUE,
-                          NOM VARCHAR(20),
-                          PRENOM VARCHAR(20),
-                          DATE_NAISSANCE DATE /*Faire un check sur la date actuel*/,
-                          ACTIF BOOL DEFAULT TRUE,
-                          PASSWORD VARCHAR(255) NOT NULL,
-                          TEL VARCHAR(10) UNIQUE,
-                          DATE_CREATION DATETIME DEFAULT CURRENT_TIMESTAMP,
-                          DATE_MAJ DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+CREATE TABLE VOLUNTEER (
+                           vol_id INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+                           vol_email VARCHAR(255) NOT NULL UNIQUE,
+                           vol_last_name VARCHAR(50),
+                           vol_first_name VARCHAR(50),
+                           vol_date_of_birth DATE,
+                           vol_active BOOL DEFAULT TRUE,
+                           vol_password VARCHAR(255) NOT NULL,
+                           vol_phone VARCHAR(20) UNIQUE,
+                           vol_created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                           vol_updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
     -- // FOREIGN
-                          ID_VILLE INT,
-                          ID_PROFESSION INT,
-                          ID_GENRE INT NOT NULL,
 
-                          FOREIGN KEY (ID_VILLE) REFERENCES VILLE(ID_VILLE) ON DELETE SET NULL,
-                          FOREIGN KEY (ID_PROFESSION) REFERENCES  PROFESSION(ID_PROFESSION) ON DELETE SET NULL,
-                          FOREIGN KEY (ID_GENRE) REFERENCES GENRE(ID_GENRE)
+                           cty_id INT,
+                           prf_id INT,
+                           gen_id INT NOT NULL,
+
+                           FOREIGN KEY (cty_id) REFERENCES city(cty_id) ON DELETE SET NULL,
+                           FOREIGN KEY (prf_id) REFERENCES profession(prf_id) ON DELETE SET NULL,
+                           FOREIGN KEY (gen_id) REFERENCES gender(gen_id)
 );
 
-CREATE TABLE REGIME_BENEVOLE (
-                                 ID_BENEVOLE INT NOT NULL,
-                                 ID_REGIME INT NOT NULL,
+CREATE TRIGGER trg_volunteer_check_date_of_birth_insert
+    BEFORE INSERT ON VOLUNTEER
+    FOR EACH ROW
+BEGIN
+    IF NEW.vol_date_of_birth >= CURRENT_TIMESTAMP THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Date of birth must be in the past';
+    END IF;
+END;
 
-                                 PRIMARY KEY (ID_BENEVOLE, ID_REGIME),
-                                 FOREIGN KEY (ID_REGIME) REFERENCES REGIME_ALIMENTAIRE(ID_REGIME) ON DELETE CASCADE,
-                                 FOREIGN KEY (ID_BENEVOLE) REFERENCES BENEVOLE(ID_BENEVOLE) ON DELETE CASCADE
+CREATE TRIGGER trg_volunteer_check_date_of_birth_update
+    BEFORE UPDATE ON VOLUNTEER
+    FOR EACH ROW
+BEGIN
+    IF NEW.vol_date_of_birth >= CURRENT_TIMESTAMP THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Date of birth must be in the past';
+    END IF;
+END;
+
+CREATE TABLE VOLUNTEER_DIET (
+                                vol_id INT NOT NULL,
+                                die_id INT NOT NULL,
+
+                                PRIMARY KEY (vol_id, die_id),
+                                FOREIGN KEY (die_id) REFERENCES diet(die_id) ON DELETE CASCADE,
+                                FOREIGN KEY (vol_id) REFERENCES volunteer(vol_id) ON DELETE CASCADE
 );
 
 
-/*
-    Rôle : Trésorier, Président, Animateur...
-*/
-CREATE TABLE ROLE_METIER (
-                             ID_ROLE_METIER INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                             NOM_ROLE VARCHAR(25) UNIQUE,
-                             DESCRIPTION VARCHAR(512)
+
+-- position : Trésorier, Président, Animateur...
+CREATE TABLE FAGE_POSITION (
+                               pos_id INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+                               pos_name VARCHAR(50) UNIQUE,
+                               pos_description TEXT
 );
 
 -- ASSOCIATION
-CREATE TABLE BENEVOLE_ROLE (
-                               ID_BENEVOLE INT NOT NULL,
-                               ID_ROLE_METIER INT NOT NULL,
+CREATE TABLE VOLUNTEER_POSITION (
+                                    vol_id INT NOT NULL,
+                                    pos_id INT NOT NULL,
 
-                               PRIMARY KEY (ID_BENEVOLE, ID_ROLE_METIER),
-                               FOREIGN KEY (ID_BENEVOLE) REFERENCES BENEVOLE(ID_BENEVOLE) ON DELETE CASCADE ,
-                               FOREIGN KEY (ID_ROLE_METIER) REFERENCES ROLE_METIER(ID_ROLE_METIER)
+                                    PRIMARY KEY (vol_id, pos_id),
+                                    FOREIGN KEY (vol_id) REFERENCES volunteer(vol_id) ON DELETE CASCADE ,
+                                    FOREIGN KEY (pos_id) REFERENCES fage_position(pos_id)
 );
 
-CREATE TABLE COMPETENCE (
-                            ID_COMPETENCE INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                            NOM_COMPETENCE VARCHAR(40) UNIQUE
+CREATE TABLE SKILL (
+                       skl_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                       skl_name VARCHAR(75) UNIQUE
 );
 
 -- ASSOCIATION
-CREATE TABLE BENEVOLE_COMPETENCE (
-                                     ID_BENEVOLE INT NOT NULL,
-                                     ID_COMPETENCE INT NOT NULL,
+CREATE TABLE VOLUNTEER_SKILL (
+                                 vol_id INT NOT NULL,
+                                 skl_id INT NOT NULL,
 
-                                     PRIMARY KEY (ID_BENEVOLE, ID_COMPETENCE),
-                                     FOREIGN KEY (ID_BENEVOLE) REFERENCES BENEVOLE(ID_BENEVOLE) ON DELETE CASCADE ,
-                                     FOREIGN KEY (ID_COMPETENCE) REFERENCES COMPETENCE(ID_COMPETENCE)
+                                 PRIMARY KEY (vol_id, skl_id),
+                                 FOREIGN KEY (vol_id) REFERENCES volunteer(vol_id) ON DELETE CASCADE,
+                                 FOREIGN KEY (skl_id) REFERENCES skill(skl_id) ON DELETE CASCADE
 );
 
 
@@ -100,238 +129,291 @@ CREATE TABLE BENEVOLE_COMPETENCE (
 
 -- =====================================================================================================================
 
-CREATE TABLE PROJET (
-                        ID_PROJET INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                        NOM_PROJET VARCHAR(32),
-                        DATE_LIVRAISON DATE ,
-                        DATE_CREATION DATE CHECK( DATE_LIVRAISON IS NULL OR DATE_CREATION < DATE_LIVRAISON)
+CREATE TABLE PROJECT (
+                         prj_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                         prj_name VARCHAR(50),
+                         prj_delivery_date DATE ,
+                         prj_created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+                         CONSTRAINT chk_project_creation_date_valid CHECK(prj_delivery_date IS NULL OR prj_created_at <= prj_delivery_date)
 );
 
-CREATE TABLE STATUT (
-                        ID_STATUT INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                        NOM_STATUT VARCHAR(32) UNIQUE
+CREATE TABLE STATUS (
+                        sta_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                        sta_name VARCHAR(30) UNIQUE
 );
 
-CREATE TABLE CATEGORIE (
-                           ID_CATEGORIE INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                           NOM_CATEGORIE VARCHAR(32) UNIQUE,
-                           DESCRIPTION VARCHAR(256)
+CREATE TABLE CATEGORY (
+                          cat_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                          cat_name VARCHAR(30) UNIQUE,
+                          cat_description TEXT
 );
 
 CREATE TABLE MISSION(
-                        ID_MISSION INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                        TITRE VARCHAR(32) NOT NULL,
-                        DATE_CREA_MISSION DATE DEFAULT CURRENT_TIMESTAMP,
-                        NBR_BENEVOLE INT,
-    -- // FOREIGN
-                        ID_STATUT INT NOT NULL,
-                        ID_CATEGORIE INT,
-
-                        FOREIGN KEY (ID_CATEGORIE) REFERENCES CATEGORIE(ID_CATEGORIE),
-                        FOREIGN KEY (ID_STATUT) REFERENCES STATUT(ID_STATUT)
-);
-
-CREATE TABLE PROJET_MISSION (
-                                ID_PROJET INT NOT NULL,
-                                ID_MISSION INT NOT NULL,
-    -- // FOREIGN
-                                FOREIGN KEY (ID_PROJET) REFERENCES PROJET(ID_PROJET),
-                                FOREIGN KEY (ID_MISSION) REFERENCES MISSION(ID_MISSION)
-);
-
-CREATE TABLE TYPE_MATERIEL (
-                               ID_TYPE INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                               NOM_TYPE_MATERIEL VARCHAR(32)
-);
-
-CREATE TABLE MARQUE_MATERIEL(
-                                ID_MARQUE INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                                NOM_MARQUE VARCHAR(64) UNIQUE,
-                                DESCRIPTION_MARQUE VARCHAR(512)
-);
-
-CREATE TABLE MATERIEL (
-                          ID_MATERIEL INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                          NOM_MATERIEL VARCHAR(32),
+                        mis_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                        mis_name VARCHAR(100) NOT NULL,
+                        mis_created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                        mis_max_volunteer INT,
 
     -- // FOREIGN
-                          TYPE_MATERIEL INT,
-                          MARQUE INT,
-                          STOCK INT CHECK ( STOCK >= 0 ),
 
-                          FOREIGN KEY (MARQUE) REFERENCES MARQUE_MATERIEL(ID_MARQUE),
-                          FOREIGN KEY (TYPE_MATERIEL) REFERENCES TYPE_MATERIEL(ID_TYPE)
+                        sta_id INT NOT NULL,
+                        cat_id INT,
+
+                        FOREIGN KEY (cat_id) REFERENCES category(cat_id),
+                        FOREIGN KEY (sta_id) REFERENCES status(sta_id)
 );
 
-CREATE TABLE MISSION_MATERIEL (
-                                  ID_MISSION INT NOT NULL,
-                                  ID_MATERIEL INT NOT NULL,
-                                  QUANTITE INT NOT NULL,
+CREATE TABLE PROJECT_MISSION (
+                                 prj_id INT NOT NULL,
+                                 mis_id INT NOT NULL,
 
-                                  PRIMARY KEY (ID_MISSION, ID_MATERIEL),
-                                  FOREIGN KEY (ID_MISSION) REFERENCES MISSION(ID_MISSION),
-                                  FOREIGN KEY (ID_MATERIEL) REFERENCES MATERIEL(ID_MATERIEL)
+    -- // FOREIGN
+
+                                 FOREIGN KEY (prj_id) REFERENCES project(prj_id),
+                                 FOREIGN KEY (mis_id) REFERENCES mission(mis_id)
 );
 
-CREATE TABLE TYPE_MEDIA (
-                            ID_TYPE_MEDIA INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                            NOM_MEDIA VARCHAR(64) UNIQUE
+CREATE TABLE EQUIPMENT_TYPE (
+                                eqt_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                                eqt_name VARCHAR(75)
 );
 
+CREATE TABLE EQUIPMENT_BRAND(
+                                eqb_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                                eqb_name VARCHAR(75) UNIQUE,
+                                eqb_description TEXT
+);
+
+CREATE TABLE EQUIPMENT (
+                           equ_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                           equ_name VARCHAR(75),
+                           equ_stock INT,
+
+    -- // FOREIGN
+
+                           eqt_id INT,
+                           eqb_id INT,
+
+                           FOREIGN KEY (eqb_id) REFERENCES equipment_brand(eqb_id),
+                           FOREIGN KEY (eqt_id) REFERENCES equipment_type(eqt_id),
+
+                           CONSTRAINT chk_equipment_equ_stock_positive CHECK (equ_stock >= 0)
+);
+
+CREATE TABLE MISSION_EQUIPMENT (
+                                   mis_id INT NOT NULL,
+                                   equ_id INT NOT NULL,
+                                   mis_equ_quantity INT NOT NULL,
+
+                                   PRIMARY KEY (mis_id, equ_id),
+                                   FOREIGN KEY (mis_id) REFERENCES mission(mis_id),
+                                   FOREIGN KEY (equ_id) REFERENCES equipment(equ_id)
+);
+
+CREATE TABLE MEDIA_TYPE (
+                            met_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                            met_name VARCHAR(75) UNIQUE
+);
 
 CREATE TABLE MEDIA (
-                       ID_MEDIA INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                       TITRE VARCHAR(128),
-                       PATH VARCHAR(512),
+                       med_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                       med_name VARCHAR(255),
+                       med_path VARCHAR(2048),
+
     -- // FOREIGN
-                       TYPE_MEDIA INT NOT NULL,
-                       FOREIGN KEY (TYPE_MEDIA) REFERENCES TYPE_MEDIA(ID_TYPE_MEDIA)
+
+                       met_id INT NOT NULL,
+
+                       FOREIGN KEY (met_id) REFERENCES media_type(met_id)
 );
 
 CREATE TABLE MISSION_MEDIA(
-                              ID_MISSION INT NOT NULL,
-                              ID_MEDIA INT NOT NULL,
+                              mis_id INT NOT NULL,
+                              med_id INT NOT NULL,
 
-                              PRIMARY KEY (ID_MISSION, ID_MEDIA),
-                              FOREIGN KEY (ID_MISSION) REFERENCES MISSION(ID_MISSION),
-                              FOREIGN KEY (ID_MEDIA) REFERENCES MEDIA(ID_MEDIA)
+                              PRIMARY KEY (mis_id, med_id),
+                              FOREIGN KEY (mis_id) REFERENCES mission(mis_id),
+                              FOREIGN KEY (med_id) REFERENCES media(med_id)
 );
 
-CREATE TABLE TYPE_EVENEMENT (
-                                ID_TYPE_EVENEMENT INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                                NOM_EVENEMENT VARCHAR(64) UNIQUE
+CREATE TABLE EVENT_TYPE (
+                            evp_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                            evp_name VARCHAR(75) UNIQUE
 );
 
-CREATE TABLE EVENEMENT (
-                           ID_EVENEMENT INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                           TITRE VARCHAR(64) NOT NULL,
-                           DATE_EVENEMENT DATETIME,
+CREATE TABLE EVENT (
+                       evt_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                       evt_name VARCHAR(100) NOT NULL,
+                       evt_date DATE,
 
     -- // FOREIGN
-                           STATUT INT NOT NULL,
-                           TYPE_EVENEMENT INT,
 
-                           FOREIGN KEY (STATUT) REFERENCES STATUT(ID_STATUT),
-                           FOREIGN KEY (TYPE_EVENEMENT) REFERENCES TYPE_EVENEMENT(ID_TYPE_EVENEMENT)
+                       sta_id INT NOT NULL,
+                       evp_id INT,
+
+                       FOREIGN KEY (sta_id) REFERENCES status(sta_id),
+                       FOREIGN KEY (evp_id) REFERENCES event_type(evp_id)
 );
 
 
 CREATE TABLE SUBVENTION(
-                           ID_SUBVENTION INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                           MONTANT INT CHECK ( MONTANT > 0 ),
-                           ANNEE INT NOT NULL,
-                           PERIODE VARCHAR(64),
-                           DESCRIPTION_USAGE VARCHAR(512)
+                           sub_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                           sub_amount INT CHECK ( sub_amount > 0 ),
+                           sub_start_date DATE NOT NULL,
+                           sub_end_date DATE, -- NULL si la subvention est un virement unique
+                           sub_description TEXT
 );
 
-CREATE TABLE SUBVENTION_MISSION(
-                                   ID_SUBVENTION INT NOT NULL,
-                                   ID_MISSION INT NOT NULL,
+CREATE TABLE MISSION_SUBVENTION(
+                                   sub_id INT NOT NULL,
+                                   mis_id INT NOT NULL,
 
-                                   PRIMARY KEY (ID_MISSION, ID_SUBVENTION),
-                                   FOREIGN KEY (ID_MISSION) REFERENCES MISSION(ID_MISSION),
-                                   FOREIGN KEY (ID_SUBVENTION) REFERENCES SUBVENTION(ID_SUBVENTION)
+                                   PRIMARY KEY (mis_id, sub_id),
+                                   FOREIGN KEY (mis_id) REFERENCES mission(mis_id),
+                                   FOREIGN KEY (sub_id) REFERENCES subvention(sub_id)
 );
 
-CREATE TABLE EVENEMENT_MISSION(
-                                  ID_EVENEMENT INT NOT NULL,
-                                  ID_MISSION INT NOT NULL,
+CREATE TABLE EVENT_MISSION(
+                              evt_id INT NOT NULL,
+                              mis_id INT NOT NULL,
 
-                                  PRIMARY KEY (ID_MISSION, ID_EVENEMENT),
-                                  FOREIGN KEY (ID_MISSION) REFERENCES MISSION(ID_MISSION),
-                                  FOREIGN KEY (ID_EVENEMENT) REFERENCES EVENEMENT(ID_EVENEMENT)
+                              PRIMARY KEY (evt_id, mis_id),
+                              FOREIGN KEY (mis_id) REFERENCES mission(mis_id),
+                              FOREIGN KEY (evt_id) REFERENCES event(evt_id)
 );
 
-CREATE TABLE ROLE_OPERATION (
-                                ID_ROLE_OPERATION INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                                LABEL VARCHAR(64) UNIQUE
+CREATE TABLE OPERATION_ROLE (
+                                rol_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                                rol_name VARCHAR(75) UNIQUE
 );
 
-CREATE TABLE MISSION_PARTICIPANT (
-                                     ID_BENEVOLE INT NOT NULL,
-                                     ID_MISSION INT NOT NULL,
-                                     DATE_AFFECTATION DATETIME DEFAULT CURRENT_TIMESTAMP,
+CREATE TABLE MISSION_VOLUNTEER (
+                                   mis_id INT NOT NULL,
+                                   vol_id INT NOT NULL,
+                                   mis_vol_date DATE DEFAULT CURRENT_TIMESTAMP,
 
-                                     ID_ROLE_OPERATION INT NOT NULL,
+                                   rol_id INT NOT NULL,
 
-                                     PRIMARY KEY (ID_BENEVOLE, ID_MISSION),
-                                     FOREIGN KEY (ID_MISSION) REFERENCES MISSION(ID_MISSION),
-                                     FOREIGN KEY (ID_BENEVOLE) REFERENCES BENEVOLE(ID_BENEVOLE) ON DELETE CASCADE,
-                                     FOREIGN KEY (ID_ROLE_OPERATION) REFERENCES ROLE_OPERATION(ID_ROLE_OPERATION)
+                                   PRIMARY KEY (mis_id, vol_id),
+                                   FOREIGN KEY (mis_id) REFERENCES mission(mis_id) ON DELETE CASCADE,
+                                   FOREIGN KEY (vol_id) REFERENCES volunteer(vol_id) ON DELETE CASCADE,
+                                   FOREIGN KEY (rol_id) REFERENCES operation_role(rol_id)
 );
 
-CREATE TABLE EVENEMENT_PARTICIPANT (
-                                       ID_BENEVOLE INT NOT NULL,
-                                       ID_EVENEMENT INT NOT NULL,
-                                       DATE_AFFECTATION DATETIME DEFAULT CURRENT_TIMESTAMP,
+CREATE TABLE EVENT_VOLUNTEER (
+                                 evt_id INT NOT NULL,
+                                 vol_id INT NOT NULL,
+                                 evt_vol_date DATE DEFAULT CURRENT_TIMESTAMP,
 
-                                       ID_ROLE_OPERATION INT NOT NULL,
+                                 rol_id INT NOT NULL,
 
-                                       PRIMARY KEY (ID_BENEVOLE, ID_EVENEMENT),
-                                       FOREIGN KEY (ID_EVENEMENT) REFERENCES EVENEMENT(ID_EVENEMENT),
-                                       FOREIGN KEY (ID_BENEVOLE) REFERENCES BENEVOLE(ID_BENEVOLE) ON DELETE CASCADE,
-                                       FOREIGN KEY (ID_ROLE_OPERATION) REFERENCES ROLE_OPERATION(ID_ROLE_OPERATION)
+                                 PRIMARY KEY (evt_id, vol_id),
+                                 FOREIGN KEY (evt_id) REFERENCES event(evt_id) ON DELETE CASCADE,
+                                 FOREIGN KEY (vol_id) REFERENCES volunteer(vol_id) ON DELETE CASCADE,
+                                 FOREIGN KEY (rol_id) REFERENCES operation_role(rol_id)
 
 );
 
-CREATE TABLE ORGANISME(
-                          ID_ORGANISME INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                          NOM_ORGANISME VARCHAR(64)
+CREATE TABLE ORGANIZATION(
+                             org_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                             org_name VARCHAR(100)
 );
 
-CREATE TABLE ACTEUR_EXTERNE (
-                                ID_ACTEUR_EXTERNE INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                                NOM_ACTEUR VARCHAR(64),
+CREATE TABLE THIRD_PARTY (
+                             thp_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                             thp_name VARCHAR(100),
 
     -- // FOREIGN
-                                ORGANISME INT,
-                                FOREIGN KEY (ORGANISME) REFERENCES ORGANISME(ID_ORGANISME)
+
+                             org_id INT,
+
+                             FOREIGN KEY (org_id) REFERENCES organization(org_id)
 );
 
 CREATE TABLE DONATION(
-                         ID_DONATION INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                         MONTANT INT CHECK ( MONTANT > 0 ),
-                         DATE_DONATION DATE,
-                         DESCRIPTION VARCHAR(512),
+                         don_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                         don_amount INT CHECK ( don_amount > 0 ),
+                         don_date DATE,
+                         don_description TEXT,
 
     -- // FOREIGN
-                         ACTEUR_EXTERNE INT NOT NULL,
-                         FOREIGN KEY (ACTEUR_EXTERNE) REFERENCES ACTEUR_EXTERNE(ID_ACTEUR_EXTERNE)
+
+                         thp_id INT NOT NULL,
+
+                         FOREIGN KEY (thp_id) REFERENCES third_party(thp_id)
 );
 
 
 
 -- =====================================================================================================================
 
---      REDACTEUR
+--      RÉDACTEUR
 
 -- =====================================================================================================================
 
-CREATE TABLE ONGLET (
-                        ID_ONGLET INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                        TITRE_ONGLET VARCHAR(64) NOT NULL
+CREATE TABLE PAGE_CATEGORY (
+                               pgc_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                               pgc_name VARCHAR(75) NOT NULL
 );
 
-CREATE TABLE PAGES (
-                       ID_PAGE VARCHAR(24) NOT NULL PRIMARY KEY,
-                       TITRE VARCHAR(32),
-
-    -- //
-                       ONGLET INT NOT NULL,
-                       FOREIGN KEY (ONGLET) REFERENCES ONGLET(ID_ONGLET)
+CREATE TABLE TAG (
+                     tag_id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+                     tag_name VARCHAR(50) UNIQUE NOT NULL
 );
 
-CREATE TABLE OBJET_CONTACT (
-                               ID_OBJET_CONTACT INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-                               LABEL VARCHAR (128) UNIQUE
+CREATE TABLE PAGE (
+                      pag_id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+                      pag_name VARCHAR(100),
+                      pag_created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                      pag_updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+                      pgc_id INT NOT NULL,
+
+                      FOREIGN KEY (pgc_id) REFERENCES page_category(pgc_id)
+);
+
+CREATE TABLE PAGE_TAG(
+                         pag_id INT NOT NULL,
+                         tag_id INT NOT NULL,
+
+                         PRIMARY KEY (pag_id, tag_id),
+                         FOREIGN KEY (pag_id) REFERENCES page(pag_id),
+                         FOREIGN KEY (tag_id) REFERENCES tag(tag_id)
+);
+
+CREATE TABLE AUTHOR (
+                        vol_id INT NOT NULL,
+                        pag_id INT NOT NULL,
+
+                        PRIMARY KEY (vol_id, pag_id),
+                        FOREIGN KEY (vol_id) REFERENCES volunteer(vol_id),
+                        FOREIGN KEY (pag_id) REFERENCES page(pag_id)
+);
+
+
+
+
+-- =====================================================================================================================
+
+--      Formulaire de contact
+
+-- =====================================================================================================================
+
+CREATE TABLE CONTACT_OBJECT (
+                               con_id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+                               con_name VARCHAR (150) UNIQUE
 );
 
 CREATE TABLE CONTACT_FORM (
-                              ID_CONTACT_FORM INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                              CONTENT VARCHAR(512),
+                              cof_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                              cof_content TEXT,
+
     -- // Foreign
-                              ID_OBJET_CONTACT INT NOT NULL,
-                              FOREIGN KEY (ID_OBJET_CONTACT) REFERENCES OBJET_CONTACT(ID_OBJET_CONTACT)
+
+                              con_id INT NOT NULL,
+
+                              FOREIGN KEY (con_id) REFERENCES contact_object(con_id)
 );
 
 -- =====================================================================================================================
@@ -340,19 +422,19 @@ CREATE TABLE CONTACT_FORM (
 
 -- =====================================================================================================================
 
-CREATE TABLE NEWSLETTER_SUB (
-                                SUB_EMAIL VARCHAR(255) NOT NULL PRIMARY KEY,
-                                SUB_LASTNAME VARCHAR(100),
-                                SUB_FIRSTNAME VARCHAR(100),
-                                CREATED_AT DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE NEWSLETTER_SUBSCRIBER (
+                                       nls_email VARCHAR(255) NOT NULL PRIMARY KEY,
+                                       nls_last_name VARCHAR(50),
+                                       nls_first_name VARCHAR(50),
+                                       nls_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE TRACE (
+                       trc_id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+                       trc_event_name VARCHAR(100),
+                       trc_table_name VARCHAR(64),
+                       trc_description TEXT,
+                       trc_date_trigger DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 COMMIT;
-
-CREATE TABLE TRACE (
-                       ID_TRACE INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-                       EVENT_NAME VARCHAR(16),
-                       TABLE_NAME VARCHAR(64),
-                       DESCRIPTION VARCHAR(255),
-                       DATE_TRIGGER DATETIME DEFAULT CURRENT_TIMESTAMP
-);

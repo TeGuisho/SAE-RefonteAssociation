@@ -12,7 +12,7 @@ use Sae\Fage\Router;
 use Sae\Fage\controllers\StaticController;
 // Dynamic
 use Sae\Fage\controllers\NewsController;
-
+use \Sae\Fage\controllers\PageController;
 // Exception
 use Sae\Fage\models\exception\UserAlreadyExist;
 
@@ -42,7 +42,7 @@ try {
     $router->get('/inscription', LoginController::class, 'register');
     $router->post('/inscription/callback', LoginController::class, 'createUser');
 
-    $router->get('/pages/{slug}/{id}', StaticController::class, 'page');
+    $router->get('/pages/{pageId}', PageController::class, 'show'); // Il y a plusieurs 2 paramètres à cette méthode
     // DON
     // ArticleSSS
 
