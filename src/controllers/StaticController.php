@@ -9,11 +9,10 @@ class StaticController extends Controller {
     private Database $db;
     public function __construct() {
         parent::__construct();
-
         $this->db = new Database();
         $this->db->getConnection();
-
     }
+
     public function index(string $view) : void {
         $this->view($view);
     }
@@ -39,7 +38,7 @@ class StaticController extends Controller {
     }
 
     public function dashboard() : void {
-        //Auth::requireRole("Root");
+        Auth::requireRole("Root");
         $this->viewNoComponent("dashboard");
     }
 

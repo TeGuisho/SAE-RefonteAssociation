@@ -1,6 +1,6 @@
 <?php
 namespace Sae\Fage;
-use RuntimeException;
+use Sae\Fage\models\data\JSONResponse;
 
 class Router {
     private array $routes = [];
@@ -35,7 +35,12 @@ class Router {
                 $controller = $route['controller'];
                 $action = $route['action'];
 
-                call_user_func_array([new $controller, $action], $params);
+                $result = call_user_func_array([new $controller, $action], $params);
+
+                if ($result instanceof JSONResponse) {
+                    $result->send();
+                    exit;
+                }
             }
         }
     }
