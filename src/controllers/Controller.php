@@ -9,7 +9,6 @@ abstract class Controller {
 
     protected function view (string $view, array $data = []) : void {
         extract($data);
-        var_dump($_SESSION["user"]);
 
         require_once __DIR__ . "/../components/head.php";
         require_once __DIR__ . "/../components/menu.php";
