@@ -64,3 +64,7 @@ INSERT INTO tag(tag_name) VALUES
                               ('interview');
 
 INSERT INTO page (pag_name, pgc_id) VALUES ('Exemple', 1);
+
+/*
+    INSERT INTO volunteer_position VALUES (1, 9); // Si on veut ajouter un rôle root
+ */

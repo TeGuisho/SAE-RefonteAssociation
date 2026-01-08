@@ -1,6 +1,7 @@
 <?php
 
 namespace Sae\Fage\controllers;
+use Sae\Fage\models\Auth;
 use Sae\Fage\models\database\Database;
 
 class StaticController extends Controller {
@@ -38,6 +39,7 @@ class StaticController extends Controller {
     }
 
     public function dashboard() : void {
+        //Auth::requireRole("Root");
         $this->viewNoComponent("dashboard");
     }
 

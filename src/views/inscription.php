@@ -42,7 +42,7 @@
                         <select class="form-input" id="gender" name="gender" required>
                             <option disabled selected>Civilité</option>
                                 <?php if (!empty($gender)) : foreach ($gender as $g) : ?>
-                                    <option value="<?= (int)$g["ID_GENRE"]?>"><?= $g["LABEL"]?></option>
+                                    <option value="<?= (int)$g["GEN_ID"]?>"><?= $g["GEN_NAME"]?></option>
                                 <?php endforeach; endif; ?>
                         </select>
                     </div>

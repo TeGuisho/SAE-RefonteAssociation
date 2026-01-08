@@ -14,38 +14,38 @@ class LoginQuery extends QueryObject{
         $email = trim($email);
 
         $stmt = $this->pdo->prepare("
-            SELECT ID_BENEVOLE, EMAIL, NOM, PRENOM, DATE_NAISSANCE, TEL, PASSWORD, ID_GENRE FROM BENEVOLE WHERE EMAIL = :email");
+            SELECT VOL_ID, VOL_EMAIL, VOL_LAST_NAME, VOL_FIRST_NAME, VOL_DATE_OF_BIRTH, VOL_PHONE, VOL_PASSWORD, GEN_ID FROM VOLUNTEER WHERE VOL_EMAIL = :email");
         $stmt->execute([":email" => $email]);
 
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if (!$row) {return null;}
 
-        $roles = $this->getRoles($row["ID_BENEVOLE"]);
+        $roles = $this->getRoles($row["VOL_ID"]);
 
         return new User(
-            $row["EMAIL"],
-            $row["NOM"],
-            $row["PRENOM"],
-            $row["DATE_NAISSANCE"],
-            $row["PASSWORD"],
-            $row["TEL"],
-            $row["ID_GENRE"],
+            $row["VOL_EMAIL"],
+            $row["VOL_LAST_NAME"],
+            $row["VOL_FIRST_NAME"],
+            $row["VOL_DATE_OF_BIRTH"],
+            $row["VOL_PASSWORD"],
+            $row["VOL_PHONE"],
+            $row["GEN_ID"],
             $roles
         );
     }
 
     public function getRoles(int $id) : array {
         $stmt = $this->pdo->prepare(
-            "SELECT RM.NOM_ROLE FROM BENEVOLE_ROLE BR
-                    JOIN ROLE_METIER RM ON RM.ID_ROLE_METIER = BR.ID_ROLE_METIER
-                    WHERE BR.ID_BENEVOLE = :userId;");
+            "SELECT FP.POS_NAME FROM VOLUNTEER_POSITION VP
+                    JOIN FAGE_POSITION FP ON VP.POS_ID = FP.POS_ID
+                    WHERE VP.VOL_ID = :userId;");
         $stmt->execute([":userId" => $id]);
         return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
 
     public function getGenders() : array {
-        $stmt = $this->pdo->prepare("SELECT ID_GENRE, LABEL FROM GENRE");
+        $stmt = $this->pdo->prepare("SELECT GEN_ID, GEN_NAME FROM GENDER");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
