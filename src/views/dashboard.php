@@ -8,7 +8,7 @@
              HEADER - Titre et actions principales
              ======================================== -->
         <header class="admin-header">
-            <h1>Panel Administrateur</h1>
+            <h1>Dashboard</h1>
             <div class="header-actions">
                 <span class="admin-name">Admin</span>
                 <a href="logout.php" class="btn-logout">Déconnexion</a>

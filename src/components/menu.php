@@ -7,12 +7,15 @@
         </a>
       </div>
       <div class="topbar__form">
-        <form class="search" role="search" aria-label="Recherche">
-          <input type="search" class="search__input" placeholder="Rechercher" />
-          <button class="search__btn" type="submit" aria-label="Lancer la recherche">
-            <img src="/assets/img/recherche.png" alt="Icône de recherche" width="20" height="20" />
-          </button>
-        </form>
+          <div class="form-recherchebutton">
+            <form class="search" role="search" aria-label="Recherche">
+              <input type="search" class="search__input" placeholder="Rechercher" />
+              <button class="search__btn" type="submit" aria-label="Lancer la recherche">
+                <img src="/assets/img/recherche.png" alt="Icône de recherche" width="20" height="20" />
+              </button>
+            </form>
+              <button id="btn-login" class="login-btn">Login</button>
+          </div>
 
         <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
           Menu
@@ -23,13 +26,10 @@
         <nav id="main-nav" class="nav">
           <div>
             <ul class="nav__list">
-              <a onmouseover="derouler('laFage')" onmouseleave="enrouler('laFage')" class="nav__link">La Fage</a>
-              <a onmouseover="derouler('evenements')" onmouseleave="enrouler('evenements')"
-                class="nav__link">Evenements</a>
-              <a onmouseover="derouler('formations')" onmouseleave="enrouler('formations')"
-                class="nav__link">Formations</a>
-              <a onmouseover="derouler('actualites')" onmouseleave="enrouler('actualites')" class="nav__link">Actualités
-                et Presses</a>
+              <a id="laFageA" class="nav__link">La Fage</a>
+              <a id="evenementsA" class="nav__link">Evenements</a>
+              <a id="formationsA" class="nav__link">Formations</a>
+              <a id="actualitesA" class="nav__link">Actualités et Presses</a>
               <a class="nav__link_click" href="don.html">Soutenez-nous</a>
               <a class="nav__link_click" href="/newsletter">Newsletter</a>
             </ul>
@@ -39,7 +39,7 @@
     </div>
   </header>
 
-  <div class="scoobyDooMenu" value="" onmouseover="derouler(this.value)" onmouseleave="enrouler(this.value)">
+  <div class="scoobyDooMenu" id="scoobyDooMenu" value="">
     <div class="sousMenu" id="laFage">
       <div>
         <h4>La FAGE</h4>
