@@ -65,6 +65,8 @@ INSERT INTO tag(tag_name) VALUES
 
 INSERT INTO page (pag_name, pgc_id) VALUES ('Exemple', 1);
 
-/*
-    INSERT INTO volunteer_position VALUES (1, 9); // Si on veut ajouter un rôle root
- */
+INSERT INTO address  (adr_name, cty_id) VALUES ('2Bis rue de la Faisanderie', 2);
+UPDATE volunteer SET adr_id = 1 WHERE vol_id = 1;
+# INSERT INTO volunteer_position VALUES (1, 9); // Si on veut ajouter un rôle root
+
+

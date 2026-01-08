@@ -17,15 +17,4 @@ class Response
         echo $this->body;
     }
 
-    public function getBody(): string {
-        return $this->body;
-    }
-
-    public function getStatus(): int {
-        return $this->status;
-    }
-
-    public function getHeaders(): array {
-        return $this->headers;
-    }
 }

@@ -39,10 +39,13 @@ class Router {
 
                 if ($result instanceof JSONResponse) {
                     $result->send();
-                    exit;
+                    return;
                 }
             }
         }
+        http_response_code(404);
+        header('Content-Type: application/json');
+        echo json_encode(['error' => 'No route match']);
     }
 
     public function convertToRegex(string $path) : string {

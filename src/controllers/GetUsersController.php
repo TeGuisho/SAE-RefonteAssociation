@@ -2,28 +2,22 @@
 
 namespace Sae\Fage\controllers;
 
+use Sae\Fage\models\Auth;
 use Sae\Fage\models\data\JSONResponse;
+use Sae\Fage\models\database\DataQuery\UserQuery;
 
 class GetUsersController extends ApiController {
 
-    public function handle() : JSONResponse {
+    private UserQuery $userQuery;
+    public function __construct() {
+        $this->userQuery = new UserQuery();
+    }
 
-        $user = [
-            'id' => 1,
-            'civilite' => 'M.',
-            'prenom' => 'Jean',
-            'nom' => 'Dupont',
-            'email' => 'jean.dupont@example.com',
-            'tel' => '06 12 34 56 78',
-            'dateNaissance' => '1985-03-15',
-            'role' => 'admin',
-            'adresse' => '12 rue de la Paix',
-            'ville' => 'Paris',
-            'pays' => 'France',
-            'profession' => '',
-            'regimeAlimentaire' => ''
-        ];
+    public function handle(): JSONResponse
+    {
+        if(!Auth::requireRole("Root")) return new JSONResponse(["Message :" => "Unauthorized"], 401);
+        $user = $this->userQuery->getAllUsers();
 
-        return new JsonResponse($user);
+        return new JSONResponse(['users' => $user] );
     }
 }

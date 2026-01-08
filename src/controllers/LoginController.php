@@ -3,21 +3,21 @@
 namespace Sae\Fage\controllers;
 
 use Sae\Fage\models\data\User;
-use Sae\Fage\models\database\DataQuery\LoginQuery;
+use Sae\Fage\models\database\DataQuery\UserQuery;
 
 class LoginController extends Controller {
 
-    private LoginQuery $query;
+    private UserQuery $query;
 
     public function __construct() {
         parent::__construct();
-        $this->query = new LoginQuery();
+        $this->query = new UserQuery();
 
     }
     public function login() : void {
         $data = [
             "errors" => $_SESSION["errors"] ?? [],
-            "gender" => $this->query->getGenders(),
+            "gender" => $this->query->getAllGenders(),
             "success" => $_SESSION["success"] ?? '',
             "user"=> $_SESSION["user"] ?? '',
         ];
@@ -37,10 +37,11 @@ class LoginController extends Controller {
         $user = $this->query->getUser($email);
 
         if ($user === null) {
-            $errors['login_error'] = "Email ou mot de passe incorrect.";
+            $errors['login_error'] = "Email ou ";
         } elseif (!password_verify($password, $user->pwd)) {
             // Vérification du mot de passe
-            $errors['login_error'] = "Email ou mot de passe incorrect.";
+
+            $errors['login_error'] = "Email ou mot de passe incorrect. :$user->pwd";
         }
 
         // Si erreurs, redirection vers login
@@ -60,7 +61,7 @@ class LoginController extends Controller {
     public function register() : void {
         $data = [
             "errors" => $_SESSION["errors"] ?? [],
-            "gender" => $this->query->getGenders(),
+            "gender" => $this->query->getAllGenders(),
             "success" => $_SESSION["success"] ?? '',
         ];
 
@@ -117,7 +118,18 @@ class LoginController extends Controller {
         // Récupération des rôles de l'utilisateur
 
         // Création de l'objet User
-        $user = new User($email, $lastname, $firstname, $birthday, $hash, $phone, $gender);
+        $user = new User(
+            "0",
+            $email,
+            $lastname,
+            $firstname,
+            $birthday,
+            $hash,
+            $phone,
+            "",
+            null,
+            $gender
+        );
 
         // Insertion en base
         $this->query->addUser($user);
