@@ -11,23 +11,23 @@ class PageQuery extends QueryObject {
     public function getPage(string $pageId) : ?Page{
 
         $stmt = $this->pdo->prepare("
-                SELECT ID_PAGE, TITRE, CREATED_AT, UPDATED_AT, ID_PAGE_CATEGORY FROM PAGES 
-                WHERE ID_PAGE = :pageId
+                SELECT PAG_ID, PAG_NAME, PAG_CREATED_AT, PAG_UPDATED_AT, PGC_ID FROM PAGE
+                WHERE PAG_ID = :pageId
                 ");
         $stmt->execute(["pageId" => $pageId]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         // Recupération des données d'associations
-        $fetched_category = $this->getCategory($row['ID_PAGE_CATEGORY']);
+        $fetched_category = $this->getCategory($row['PGC_ID']);
 
-        $authors = $this->getAuthors($row['ID_PAGE']);
-        $tags = $this->getTags($row['ID_PAGE']) ?? [];
+        $authors = $this->getAuthors($row['PAG_ID']);
+        $tags = $this->getTags($row['PAG_ID']) ?? [];
 
         return new Page(
-            $row['ID_PAGE'],
-            $row['TITRE'],
-            $row['CREATED_AT'],
-            $row['UPDATED_AT'],
+            $row['PAG_ID'],
+            $row['PAG_NAME'],
+            $row['PAG_CREATED_AT'],
+            $row['PAG_UPDATED_AT'],
             $fetched_category,
             $authors,
             $tags
@@ -35,16 +35,16 @@ class PageQuery extends QueryObject {
     }
 
     public function getCategory(int $idCategory) : string {
-        $stmt = $this->pdo->prepare("SELECT LABEL FROM PAGE_CATEGORY WHERE ID_PAGE_CATEGORY = :idCategory");
+        $stmt = $this->pdo->prepare("SELECT PGC_NAME FROM PAGE_CATEGORY WHERE PGC_ID = :idCategory");
         $stmt->execute(["idCategory" => $idCategory]);
         return $stmt->fetch(PDO::FETCH_COLUMN);
     }
 
     public function getAuthors(int $pageId) : array {
         $stmt = $this->pdo->prepare("
-            SELECT B.NOM, B.PRENOM FROM AUTHORS A
-            JOIN BENEVOLE B ON A.ID_BENEVOLE = B.ID_BENEVOLE
-            WHERE A.ID_PAGE = :pageId
+            SELECT V.VOL_LAST_NAME, V.VOL_FIRST_NAME FROM AUTHOR A
+            JOIN VOLUNTEER V ON A.VOL_ID = V.VOL_ID
+            WHERE A.PAG_ID = :pageId
             ");
         $stmt->execute(["pageId" => $pageId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -52,9 +52,9 @@ class PageQuery extends QueryObject {
 
     public function getTags(int $pageId) : array {
         $stmt = $this->pdo->prepare("
-            SELECT T.LABEL FROM TAG T
-            JOIN TAG_PAGE TP ON TP.ID_TAG = T.ID_TAG
-            WHERE TP.ID_PAGE = :pageId;
+            SELECT T.TAG_NAME FROM TAG T
+            JOIN PAGE_TAG PT ON PT.TAG_ID = T.TAG_ID
+            WHERE PT.PAG_ID = :pageId;
         ");
         $stmt->execute(["pageId" => $pageId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);

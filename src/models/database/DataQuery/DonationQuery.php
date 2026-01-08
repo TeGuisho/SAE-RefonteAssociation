@@ -39,7 +39,7 @@ class DonationQuery extends QueryObject {
             $nomOrganisme = null;
         }
 
-        // Dans ce système, si organisationName est renseigné on considère qu'il s'agit d'un organisme ;
+        // Dans ce système, si organisationName est renseigné, on considère qu'il s'agit d'un organisme ;
         // sinon on considère le don comme venant d'un particulier (nomActeur non fourni ici).
         $nomActeur = null; // le formulaire actuel ne collecte pas le nom du particulier
 

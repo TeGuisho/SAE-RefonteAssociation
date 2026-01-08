@@ -15,7 +15,7 @@ class NewsletterQuery extends QueryObject {
     }
 
     public function emailExists(string $email) : bool {
-        $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM NEWSLETTER_SUB  WHERE SUB_EMAIL = :email");
+        $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM NEWSLETTER_SUBSCRIBER  WHERE NLS_EMAIL = :email");
         $stmt->execute([":email" => $email]);
 
         return $stmt->fetchColumn() > 0;
