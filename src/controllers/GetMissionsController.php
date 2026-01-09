@@ -14,9 +14,10 @@ class GetMissionsController implements ApiController {
 
     public function handle(): JSONResponse
     {
-        if(!Auth::requireRole("Root")) return new JSONResponse(["Message :" => "Unauthorized"], 401);
+//        if(!Auth::requireRole("Root")) return new JSONResponse(["Message :" => "Unauthorized"], 401);
         $missions = $this->query->getAllMissions();
+        $missionsArray = array_map(fn($m) => $m->getJson(), $missions);
 
-        return new JSONResponse(['missions' => $missions] );
+        return new JSONResponse(['missions' => $missionsArray] );
     }
 }

@@ -3,14 +3,14 @@
 namespace Sae\Fage\models\data;
 
 
-class Mission {
+class Mission implements \JsonSerializable{
     public function __construct(
         private int $id,
         private string $title,
         private string $createdAt,
         private int $maxVol,
-        private int $status,
-        private string $category
+        private string $status,
+        private ?string $category = ''
     ) {}
 
     public function getId(): int {
@@ -31,6 +31,21 @@ class Mission {
 
     public function getCategory(): string {
         return $this->category;
+    }
+
+    public function getJson(): array {
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'createdAt' => $this->createdAt,
+            'maxVol' => $this->maxVol,
+            'status' => $this->status,
+            'category' => $this->category,
+        ];
+    }
+
+    public function jsonSerialize(): array {
+        return $this->getJson();
     }
 
 

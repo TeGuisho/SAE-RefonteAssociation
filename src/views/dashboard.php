@@ -207,7 +207,7 @@
                 <h3>Ajouter une mission</h3>
                 <span class="close" data-close="addMissionModal">&times;</span>
             </div>
-            <form action="actions/add_mission.php" method="POST" class="user-form">
+            <form action="/dashboard/add-missions" method="POST" class="user-form">
                 <div class="form-group">
                     <label for="add-mission-name">Nom de la mission *</label>
                     <input type="text" id="add-mission-name" name="name" required>
