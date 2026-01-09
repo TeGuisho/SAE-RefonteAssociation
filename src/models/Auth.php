@@ -1,14 +1,22 @@
 <?php
 namespace Sae\Fage\models;
 use Sae\Fage\models\data\User;
+use Sae\Fage\models\database\DataQuery\UserQuery;
 
 class Auth {
+
 
     public static function isUserLogged() : bool {
         return isset($_SESSION['user']);
     }
 
     public static function getUser() : ?User {
+        $userQuery = new UserQuery();
+        if (!self::isUserLogged()) {
+            return null;
+        }
+
+        $_SESSION['user'] = $userQuery->getUser($_SESSION['user']->getEmail());
         return $_SESSION['user'] ?? null;
     }
 
