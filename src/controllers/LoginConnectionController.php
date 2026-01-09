@@ -44,7 +44,7 @@ class LoginConnectionController extends Controller {
 
         // Connexion réussie
         $_SESSION['user'] = $user;
-        if (Auth::requireRole("Admin")) {
+        if (Auth::requireRole("Root")) {
             header("Location: /dashboard");
             exit;
         }
