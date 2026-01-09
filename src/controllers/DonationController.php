@@ -5,29 +5,9 @@ namespace Sae\Fage\controllers;
 use Sae\Fage\models\data\DonationSubscriber;
 use Sae\Fage\models\database\DataQuery\DonationQuery;
 
-class DonationController extends Controller {
-
-    public function form() : void {
-
-        if (empty($_SESSION['_csrf'])) {
-            $_SESSION['_csrf'] = bin2hex(random_bytes(16));
-        }
-
-        $data = [
-            'errors' => $_SESSION['errors'] ?? [],
-            'email' => $_SESSION['old']['email'] ?? '',
-            'amount' => $_SESSION['old']['amount'] ?? '',
-            'description' => $_SESSION['old']['description'] ?? '',
-            'organisationName' => $_SESSION['old']['organisationName'] ?? '',
-            'success' => $_SESSION['success'] ?? '',
-            '_csrf' => $_SESSION['_csrf'] ?? '',
-        ];
-
-        unset($_SESSION['old'], $_SESSION['success'], $_SESSION['errors']);
-        $this->view('donation', $data);
-    }
-
-    public function submit() : void {
+class DonationController extends Controller
+{
+    public function handle() : void {
         unset($_SESSION['old'], $_SESSION['success'], $_SESSION['errors']);
 
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -151,4 +131,5 @@ class DonationController extends Controller {
             exit;
         }
     }
+
 }

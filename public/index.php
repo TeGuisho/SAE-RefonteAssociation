@@ -16,7 +16,12 @@ use Sae\Fage\controllers\{
     LoginViewController,
     RegisterViewController,
     RegisterControler,
-    LoginConnectionController
+    LoginConnectionController,
+
+    DonationViewController,
+    DonationController,
+
+    GetUsersController
 };
 
 // Exception
@@ -32,16 +37,15 @@ try {
     $router->get('/help', StaticController::class, 'help');
     $router->get('/partners', StaticController::class, 'partners');
     $router->get('/faq', StaticController::class, 'faq');
-
     //TEMP
-    $router->get('/dashboard', StaticController::class, 'dashboard');
+    $router->get('/dashboard', StaticController::class);
 
     // Nécessité d'avoir un contrôleur qui a un accès à la base de données.
     $router->get('/newsletter', NewsletterViewController::class); // Abonnement à la newsletter
     $router->post('/newsletter/subscribe', NewsletterSubscribeController::class);
 
-    $router->get('/donation', \Sae\Fage\controllers\DonationController::class);
-    $router->post('/donation/submit', \Sae\Fage\controllers\DonationController::class);
+    $router->get('/donation', DonationViewController::class);
+    $router->post('/donation/submit', DonationController::class);
 
     $router->get('/login', LoginViewController::class);
     $router->post('/login/callback', LoginConnectionController::class);
@@ -51,7 +55,7 @@ try {
 
 
 
-    $router->get('/api/users', \Sae\Fage\controllers\GetUsersController::class, 'handle');
+    $router->get('/api/users', GetUsersController::class);
 
     $router->get('/pages/{pageId}', PageController::class, 'show'); // Il y a plusieurs 2 paramètres à cette méthode
 
