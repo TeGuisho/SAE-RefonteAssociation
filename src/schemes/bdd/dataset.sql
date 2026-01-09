@@ -75,4 +75,6 @@ INSERT INTO address  (adr_name, cty_id) VALUES ('2Bis rue de la Faisanderie', 2)
 UPDATE volunteer SET adr_id = 1 WHERE vol_id = 1;
 INSERT INTO volunteer_position VALUES (1, 9); // Si on veut ajouter un rôle root
 
+INSERT INTO volunteer (gen_id, vol_email, vol_last_name, vol_first_name, vol_date_of_birth, vol_phone, prf_id, adr_id)
+                                                VALUES (2,'romain.gros@gmail.com', 'Gros', 'Romain', 2000-06-23, 0673459217, null, 1);
 
