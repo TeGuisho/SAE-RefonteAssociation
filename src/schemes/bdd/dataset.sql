@@ -63,6 +63,8 @@ INSERT INTO tag(tag_name) VALUES
                               ('campagne'),
                               ('interview');
 
+INSERT INTO STATUS(sta_name) VALUES ('En cours'), ('Terminé'), ('Annulé');
+
 INSERT INTO page (pag_name, pgc_id) VALUES ('Exemple', 1);
 
 INSERT INTO address  (adr_name, cty_id) VALUES ('2Bis rue de la Faisanderie', 2);

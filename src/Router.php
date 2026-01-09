@@ -17,7 +17,8 @@ use Sae\Fage\controllers\{
 
     DashboardViewController,
 
-    GetUsersController
+    GetUsersController,
+    GetMissionsController
 };
 
 // Exception
@@ -90,6 +91,7 @@ class Router {
             $this->post('/inscription/callback', RegisterControler::class);
 
             $this->get('/api/users', GetUsersController::class);
+            $this->get('/api/missions', GetMissionsController::class);
 
             $this->get('/pages/{pageId}', PageController::class); // Il y a plusieurs 2 paramètres à cette méthode
             $this->get('/', StaticController::class);
