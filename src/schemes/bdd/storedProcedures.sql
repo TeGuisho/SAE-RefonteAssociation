@@ -1,711 +1,711 @@
 /*
-    NOTE DU DEV
-    Ce n'est pas la même syntaxe qu'en PL/SQL Oracle
-    Pas de Package donc bien s'organiser
+    note du dev
+    ce n'est pas la même syntaxe qu'en pl/sql oracle
+    pas de package donc bien s'organiser
 */
 
 /*
     ====================================================================================================================
 
-        Newsletter
+        newsletter
 
     ====================================================================================================================
 */
 
-CREATE OR REPLACE PROCEDURE CREATE_NEWSLETTER_SUB(IN pNlsEmail VARCHAR(255), IN pNlsFirstName VARCHAR(50), IN pNlsLastName VARCHAR(50) )
+create or replace procedure create_newsletter_sub(in pnlsemail varchar(255), in pnlsfirstname varchar(50), in pnlslastname varchar(50) )
 
-BEGIN
-    INSERT INTO newsletter_subscriber (nls_email, nls_first_name, nls_last_name)
-    VALUES (pNlsEmail, pNlsFirstName, pNlsLastName );
-END;
+begin
+    insert into newsletter_subscriber (nls_email, nls_first_name, nls_last_name)
+    values (pnlsemail, pnlsfirstname, pnlslastname );
+end;
 
-CREATE OR REPLACE PROCEDURE DELETE_NEWSLETTER_SUB(IN pNlsEmail VARCHAR(255))
+create or replace procedure delete_newsletter_sub(in pnlsemail varchar(255))
 
-BEGIN
-    DELETE FROM newsletter_subscriber WHERE nls_email = pNlsEmail;
-END;
+begin
+    delete from newsletter_subscriber where nls_email = pnlsemail;
+end;
 
-COMMIT;
+commit;
 
 /*
     ====================================================================================================================
 
-        Basic
+        basic
 
     ====================================================================================================================
 */
-CREATE OR REPLACE PROCEDURE CREATE_NEW_USER(
-    pVolEmail VARCHAR(255),
-    pVolLastName VARCHAR(50),
-    pVolFirstName VARCHAR(50),
-    pVolDateOfBirth DATE,
-    pVolPassword VARCHAR(255),
-    pVolPhone VARCHAR(20),
-    pVolGender INT
+create or replace procedure create_new_user(
+    pvolemail varchar(255),
+    pvollastname varchar(50),
+    pvolfirstname varchar(50),
+    pvoldateofbirth date,
+    pvolpassword varchar(255),
+    pvolphone varchar(20),
+    pvolgender int
 )
-BEGIN
-    INSERT INTO volunteer (vol_email, vol_last_name, vol_first_name, vol_date_of_birth, vol_password, vol_phone, gen_id)
-    VALUES (
-               pVolEmail,
-               pVolLastName,
-               pVolFirstName,
-               pVolDateOfBirth,
-               pVolPassword,
-               pVolPhone,
-               pVolGender
+begin
+    insert into volunteer (vol_email, vol_last_name, vol_first_name, vol_date_of_birth, vol_password, vol_phone, gen_id)
+    values (
+               pvolemail,
+               pvollastname,
+               pvolfirstname,
+               pvoldateofbirth,
+               pvolpassword,
+               pvolphone,
+               pvolgender
            );
-END;
+end;
 
 /*
     ====================================================================================================================
 
-        Mission
+        mission
 
     ====================================================================================================================
 */
 
 /*
-Permet de créer une mission ainsi que d'y associer du materiel, des médias et des bénévoles.
-La mission est créée dans l'état 'En cours' (il faut que cet état soit présent dans la table 'status' pour que la procédure fonctionne, quel que soit son ID).
-pMesIds a la forme → [{med_id : INT}]
-pEquId a la forme → [{equ_id : INT, mis_equ_quantity : INT}]
-pVolunteer a la forme → [{vol_id : INT, rol_id : INT}]
-Lien vers la doc de PHP pour la gestion des JSONs : https://www.php.net/manual/fr/book.json.php
+permet de créer une mission ainsi que d'y associer du materiel, des médias et des bénévoles.
+la mission est créée dans l'état 'en cours' (il faut que cet état soit présent dans la table 'status' pour que la procédure fonctionne, quel que soit son id).
+pmesids a la forme → [{med_id : int}]
+pequid a la forme → [{equ_id : int, mis_equ_quantity : int}]
+pvolunteer a la forme → [{vol_id : int, rol_id : int}]
+lien vers la doc de php pour la gestion des jsons : https://www.php.net/manual/fr/book.json.php
 */
 
-CREATE OR REPLACE PROCEDURE CREATE_MISSION(IN pMisName VARCHAR(100), IN pMisMaxVolunteer INT, IN pCatId INT, IN pEqu JSON, IN pMedIds JSON, IN pVolunteer JSON)
+create or replace procedure create_mission(in pmisname varchar(100), in pmismaxvolunteer int, in pcatid int, in pequ json, in pmedids json, in pvolunteer json)
 
-BEGIN
+begin
 
-    DECLARE vMisId INT;
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare vmisid int;
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    INSERT INTO mission (mis_name, mis_max_volunteer, sta_id, cat_id)
-    VALUES (pMisName, pMisMaxVolunteer, (SELECT s.sta_id FROM status s WHERE s.sta_name = 'En cours'), pCatId );
+    insert into mission (mis_name, mis_max_volunteer, sta_id, cat_id)
+    values (pmisname, pmismaxvolunteer, (select s.sta_id from status s where s.sta_name = 'en cours'), pcatid );
 
-    SET vMisId = LAST_INSERT_ID();
+    set vmisid = last_insert_id();
 
-    INSERT INTO mission_equipment (mis_id, equ_id, mis_equ_quantity)
-    SELECT vMisId, pe.equ_id, pe.mis_equ_quantity
-    FROM
-        JSON_TABLE(pEqu,
-                   '$[*]' COLUMNS(
-                       equ_id INT PATH '$.equ_id',
-                       mis_equ_quantity INT PATH '$.equ_quantity'
+    insert into mission_equipment (mis_id, equ_id, mis_equ_quantity)
+    select vmisid, pe.equ_id, pe.mis_equ_quantity
+    from
+        json_table(pequ,
+                   '$[*]' columns(
+                       equ_id int path '$.equ_id',
+                       mis_equ_quantity int path '$.equ_quantity'
                        )
-        ) AS pe;
+        ) as pe;
 
-    UPDATE equipment e
-        JOIN JSON_TABLE(pEqu,
-                        '$[*]' COLUMNS(
-                            equ_id INT PATH '$.equ_id',
-                            mis_equ_quantity INT PATH '$.equ_quantity'
+    update equipment e
+        join json_table(pequ,
+                        '$[*]' columns(
+                            equ_id int path '$.equ_id',
+                            mis_equ_quantity int path '$.equ_quantity'
                             )
-             ) AS pe
-        ON e.equ_id = pe.equ_id
-    SET e.equ_stock = e.equ_stock - pe.mis_equ_quantity
-    WHERE e.equ_id = pe.mis_equ_quantity;  -- Permet d'éviter un warning de PHPStorm, redondant avec la clause ON
+             ) as pe
+        on e.equ_id = pe.equ_id
+    set e.equ_stock = e.equ_stock - pe.mis_equ_quantity
+    where e.equ_id = pe.mis_equ_quantity;  -- permet d'éviter un warning de phpstorm, redondant avec la clause on
 
-    INSERT INTO mission_media (mis_id, med_id)
-    SELECT vMisId, pm.med_id
-    FROM
-        JSON_TABLE(
-                pMedIds,
-                '$[*]' COLUMNS(
-                    med_id INT PATH '$.med_id'
+    insert into mission_media (mis_id, med_id)
+    select vmisid, pm.med_id
+    from
+        json_table(
+                pmedids,
+                '$[*]' columns(
+                    med_id int path '$.med_id'
                     )
         ) pm;
 
-    INSERT INTO mission_volunteer (mis_id, vol_id, rol_id)
-    SELECT vMisId, pv.vol_id, pv.rol_id
-    FROM
-        JSON_TABLE(
-                pVolunteer,
-                '$[*]' COLUMNS(
-                    vol_id INT PATH '$.vol_id',
-                    rol_id INT PATH '$.rol_id'
+    insert into mission_volunteer (mis_id, vol_id, rol_id)
+    select vmisid, pv.vol_id, pv.rol_id
+    from
+        json_table(
+                pvolunteer,
+                '$[*]' columns(
+                    vol_id int path '$.vol_id',
+                    rol_id int path '$.rol_id'
                     )
         ) pv;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
-Permet de définir une mission comme étant terminée. Le materiel utilisé par la mission est restitué.
-La mission doit exister et être en cours sinon une erreur sera renvoyée.
-Les statuts 'En cours' et 'Terminé' doivent être présent dans la table 'status'.
+permet de définir une mission comme étant terminée. le materiel utilisé par la mission est restitué.
+la mission doit exister et être en cours sinon une erreur sera renvoyée.
+les statuts 'en cours' et 'terminé' doivent être présent dans la table 'status'.
 */
 
-CREATE OR REPLACE PROCEDURE VALIDATE_MISSION(IN pMisId INT)
+create or replace procedure validate_mission(in pmisid int)
 
-BEGIN
+begin
 
-    DECLARE vMisStatus VARCHAR(30);
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare vmisstatus varchar(30);
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    SET vMisStatus = (SELECT s.sta_name FROM mission m INNER JOIN status s ON m.sta_id = s.sta_id WHERE m.mis_id = pMisId);
+    set vmisstatus = (select s.sta_name from mission m inner join status s on m.sta_id = s.sta_id where m.mis_id = pmisid);
 
-    IF vMisStatus IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La mission n''existe pas';
-    END IF;
+    if vmisstatus is null then
+        signal sqlstate '45000' set message_text = 'la mission n''existe pas';
+    end if;
 
-    IF vMisStatus != 'En cours' THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La mission n''est pas en cours';
-    END IF;
+    if vmisstatus != 'en cours' then
+        signal sqlstate '45000' set message_text = 'la mission n''est pas en cours';
+    end if;
 
-    UPDATE mission
-    SET sta_id = (SELECT s.sta_id FROM status s WHERE s.sta_name = 'Terminé')
-    WHERE mis_id = pMisId;
+    update mission
+    set sta_id = (select s.sta_id from status s where s.sta_name = 'terminé')
+    where mis_id = pmisid;
 
-    UPDATE equipment e
-        JOIN mission_equipment me ON e.equ_id = me.equ_id
-    SET e.equ_stock = e.equ_stock + me.mis_equ_quantity
-    WHERE me.mis_id = pMisId;
+    update equipment e
+        join mission_equipment me on e.equ_id = me.equ_id
+    set e.equ_stock = e.equ_stock + me.mis_equ_quantity
+    where me.mis_id = pmisid;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
-Permet de définir une mission comme étant annulée. Le materiel utilisé par la mission est restitué.
-La mission doit exister et être en cours sinon une erreur sera renvoyée.
-Les statuts 'En cours' et 'Annulé' doivent être présent dans la table 'status'.
+permet de définir une mission comme étant annulée. le materiel utilisé par la mission est restitué.
+la mission doit exister et être en cours sinon une erreur sera renvoyée.
+les statuts 'en cours' et 'annulé' doivent être présent dans la table 'status'.
 */
 
-CREATE OR REPLACE PROCEDURE CANCEL_MISSION(IN pMisId INT)
+create or replace procedure cancel_mission(in pmisid int)
 
-BEGIN
+begin
 
-    DECLARE vMisStatus VARCHAR(30);
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare vmisstatus varchar(30);
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    SET vMisStatus = (SELECT s.sta_name FROM mission m INNER JOIN status s ON m.sta_id = s.sta_id WHERE m.mis_id = pMisId);
+    set vmisstatus = (select s.sta_name from mission m inner join status s on m.sta_id = s.sta_id where m.mis_id = pmisid);
 
-    IF vMisStatus IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La mission n''existe pas';
-    END IF;
+    if vmisstatus is null then
+        signal sqlstate '45000' set message_text = 'la mission n''existe pas';
+    end if;
 
-    IF vMisStatus != 'En cours' THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La mission n''est pas en cours';
-    END IF;
+    if vmisstatus != 'en cours' then
+        signal sqlstate '45000' set message_text = 'la mission n''est pas en cours';
+    end if;
 
-    UPDATE mission
-    SET sta_id = (SELECT s.sta_id FROM status s WHERE s.sta_name = 'Annulé')
-    WHERE mis_id = pMisId;
+    update mission
+    set sta_id = (select s.sta_id from status s where s.sta_name = 'annulé')
+    where mis_id = pmisid;
 
-    UPDATE equipment e
-        JOIN mission_equipment me ON e.equ_id = me.equ_id
-    SET e.equ_stock = e.equ_stock + me.mis_equ_quantity
-    WHERE me.mis_id = pMisId;
+    update equipment e
+        join mission_equipment me on e.equ_id = me.equ_id
+    set e.equ_stock = e.equ_stock + me.mis_equ_quantity
+    where me.mis_id = pmisid;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
-Permet de mettre à jour une mission. Tous les paramètres sont obligatoires, mais en mettre un à
+permet de mettre à jour une mission. tous les paramètres sont obligatoires, mais en mettre un à
 null permet de ne pas changer la colonne concernée.
-Ne permets pas de changer le materiel, les medias ou les bénévoles associés.
+ne permets pas de changer le materiel, les medias ou les bénévoles associés.
 */
 
-CREATE OR REPLACE PROCEDURE UPDATE_MISSION(IN pMisId INT, IN pMisName VARCHAR(100), IN pMisCreatedAt DATETIME, IN pMisMaxVolunteer INT, IN pStaId INT, IN pCatId INT)
+create or replace procedure update_mission(in pmisid int, in pmisname varchar(100), in pmiscreatedat datetime, in pmismaxvolunteer int, in pstaid int, in pcatid int)
 
-BEGIN
+begin
 
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    UPDATE mission
-    SET
-        mis_name = COALESCE(pMisName, mis_name),
-        mis_created_at = COALESCE(pMisCreatedAt, mis_created_at),
-        mis_max_volunteer = COALESCE(pMisMaxVolunteer, mis_max_volunteer),
-        sta_id = COALESCE(pStaId, sta_id),
-        cat_id = COALESCE(pCatId, cat_id)
-    WHERE mis_id = pMisId;
+    update mission
+    set
+        mis_name = coalesce(pmisname, mis_name),
+        mis_created_at = coalesce(pmiscreatedat, mis_created_at),
+        mis_max_volunteer = coalesce(pmismaxvolunteer, mis_max_volunteer),
+        sta_id = coalesce(pstaid, sta_id),
+        cat_id = coalesce(pcatid, cat_id)
+    where mis_id = pmisid;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
-Permet d'ajouter, de modifier ou supprimer l'association entre un materiel et une mission.
-La quantité ne peut pas être négative.
-Une quantité null ou de 0 supprime l'association.
+permet d'ajouter, de modifier ou supprimer l'association entre un materiel et une mission.
+la quantité ne peut pas être négative.
+une quantité null ou de 0 supprime l'association.
 */
 
-CREATE OR REPLACE PROCEDURE UPDATE_MISSION_MATERIEL(IN pMisId INT, IN pEquId INT, IN pMisEquQuantity INT)
+create or replace procedure update_mission_materiel(in pmisid int, in pequid int, in pmiseququantity int)
 
-BEGIN
+begin
 
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    IF pMisEquQuantity < 0 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La quantité ne peut pas être négative';
+    if pmiseququantity < 0 then
+        signal sqlstate '45000' set message_text = 'la quantité ne peut pas être négative';
     end if;
 
-    IF pMisEquQuantity = 0 OR pMisEquQuantity IS NULL THEN
-        UPDATE equipment
-        SET equ_stock = equ_stock + COALESCE((SELECT mis_equ_quantity FROM mission_equipment WHERE equ_id = pEquId AND mis_id = pMisId), 0)
-        WHERE equ_id = pEquId;
-        DELETE FROM mission_equipment WHERE mis_id = pMisId AND equ_id = pEquId;
+    if pmiseququantity = 0 or pmiseququantity is null then
+        update equipment
+        set equ_stock = equ_stock + coalesce((select mis_equ_quantity from mission_equipment where equ_id = pequid and mis_id = pmisid), 0)
+        where equ_id = pequid;
+        delete from mission_equipment where mis_id = pmisid and equ_id = pequid;
     end if;
 
-    IF pEquId <> 0 THEN
+    if pequid <> 0 then
 
-        UPDATE equipment SET equ_stock = equ_stock + (SELECT mis_equ_quantity FROM mission_equipment WHERE equ_id = pEquId AND mis_id = pMisId) - pMisEquQuantity WHERE equ_id = pEquId;
+        update equipment set equ_stock = equ_stock + (select mis_equ_quantity from mission_equipment where equ_id = pequid and mis_id = pmisid) - pmiseququantity where equ_id = pequid;
 
-        INSERT INTO mission_equipment (mis_id, equ_id, mis_equ_quantity)
-        VALUES (pMisId, pEquId, pMisEquQuantity)
-        ON DUPLICATE KEY UPDATE mis_equ_quantity = COALESCE(pMisEquQuantity, mis_equ_quantity);
+        insert into mission_equipment (mis_id, equ_id, mis_equ_quantity)
+        values (pmisid, pequid, pmiseququantity)
+        on duplicate key update mis_equ_quantity = coalesce(pmiseququantity, mis_equ_quantity);
 
 
     end if;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
-Permet d'associer un média à une mission.
+permet d'associer un média à une mission.
 */
 
-CREATE OR REPLACE PROCEDURE ADD_MISSION_MEDIA(IN pMisId INT, IN pMedId INT)
+create or replace procedure add_mission_media(in pmisid int, in pmedid int)
 
-BEGIN
+begin
 
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    INSERT IGNORE INTO mission_media (mis_id, med_id) VALUES (pMisId, pMedId);
+    insert ignore into mission_media (mis_id, med_id) values (pmisid, pmedid);
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
-Permet de dissocier un média d'une mission.
+permet de dissocier un média d'une mission.
 */
 
-CREATE OR REPLACE PROCEDURE REMOVE_MISSION_MEDIA(IN pMisId INT, IN pMedId INT)
+create or replace procedure remove_mission_media(in pmisid int, in pmedid int)
 
-BEGIN
+begin
 
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    DELETE FROM mission_media WHERE mis_id = pMisId AND med_id = pMedId;
+    delete from mission_media where mis_id = pmisid and med_id = pmedid;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
-Permet d'ajouter, de modifier ou supprimer l'association entre un bénévole et une mission.
-Mettre la date ou le rôle à null permet de ne pas les modifier
-Un rôle inférieur ou égal à 0 supprime l'association.
+permet d'ajouter, de modifier ou supprimer l'association entre un bénévole et une mission.
+mettre la date ou le rôle à null permet de ne pas les modifier
+un rôle inférieur ou égal à 0 supprime l'association.
 */
 
-CREATE OR REPLACE PROCEDURE UPDATE_MISSION_PARTICIPANTS(IN pMisId INT, IN pVolId INT, IN pMisVolDate DATE, IN pRolId INT)
+create or replace procedure update_mission_participants(in pmisid int, in pvolid int, in pmisvoldate date, in prolid int)
 
-BEGIN
+begin
 
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    IF pRolId <= 0 THEN
-        DELETE FROM mission_volunteer WHERE mis_id = pMisId AND vol_id = pVolId;
+    if prolid <= 0 then
+        delete from mission_volunteer where mis_id = pmisid and vol_id = pvolid;
     end if;
 
-    IF pRolId > 0 THEN
-        INSERT INTO mission_volunteer (mis_id, vol_id, mis_vol_date, rol_id)
-        VALUES (pMisId, pVolId, COALESCE(pMisVolDate, NOW()), pRolId)
-        ON DUPLICATE KEY UPDATE mis_vol_date = COALESCE(pMisVolDate, mis_vol_date), rol_id = COALESCE(pRolId, rol_id);
+    if prolid > 0 then
+        insert into mission_volunteer (mis_id, vol_id, mis_vol_date, rol_id)
+        values (pmisid, pvolid, coalesce(pmisvoldate, now()), prolid)
+        on duplicate key update mis_vol_date = coalesce(pmisvoldate, mis_vol_date), rol_id = coalesce(prolid, rol_id);
     end if;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
     ====================================================================================================================
 
-        Événement
+        événement
 
     ====================================================================================================================
 */
 
 /*
-Permet de créer un évènement ainsi que d'y associer des missions, et des bénévoles.
-L'évènement est créé dans l'état 'En cours' (il faut que cet état soit présent dans la table 'status' pour que la procédure fonctionne, quel que soit son ID).
-pMisIds a la forme → [{mis_id : INT}]
-pVolunteer a la forme → [{vol_id : INT, rol_id : INT}]
-Lien vers la doc de PHP pour la gestion des JSONs : https://www.php.net/manual/fr/book.json.php
+permet de créer un évènement ainsi que d'y associer des missions, et des bénévoles.
+l'évènement est créé dans l'état 'en cours' (il faut que cet état soit présent dans la table 'status' pour que la procédure fonctionne, quel que soit son id).
+pmisids a la forme → [{mis_id : int}]
+pvolunteer a la forme → [{vol_id : int, rol_id : int}]
+lien vers la doc de php pour la gestion des jsons : https://www.php.net/manual/fr/book.json.php
 */
 
-CREATE OR REPLACE PROCEDURE CREATE_EVENT(IN pEvtName VARCHAR(100), IN pEvtDate DATE, IN pEvpId INT, IN pMisIds JSON, IN pVolunteer JSON)
+create or replace procedure create_event(in pevtname varchar(100), in pevtdate date, in pevpid int, in pmisids json, in pvolunteer json)
 
-BEGIN
+begin
 
-    DECLARE vEvtId INT;
+    declare vevtid int;
 
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    IF pEvtDate < NOW() THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La date d''un évènement ne peut pas être dans le passé';
-    END IF;
+    if pevtdate < now() then
+        signal sqlstate '45000' set message_text = 'la date d''un évènement ne peut pas être dans le passé';
+    end if;
 
-    INSERT INTO event (evt_name, evt_date, sta_id, evp_id)
-    VALUES (pEvtName, pEvtDate, (SELECT s.sta_id FROM status s WHERE s.sta_name = 'En cours'), pEvpId );
+    insert into event (evt_name, evt_date, sta_id, evp_id)
+    values (pevtname, pevtdate, (select s.sta_id from status s where s.sta_name = 'en cours'), pevpid );
 
-    SET vEvtId = LAST_INSERT_ID();
+    set vevtid = last_insert_id();
 
-    INSERT INTO event_mission (evt_id, mis_id)
-    SELECT vEvtId, pm.mis_id
-    FROM
-        JSON_TABLE(
-                pMisIds,
-                '$[*]' COLUMNS(
-                    mis_id INT PATH '$.mis_id'
+    insert into event_mission (evt_id, mis_id)
+    select vevtid, pm.mis_id
+    from
+        json_table(
+                pmisids,
+                '$[*]' columns(
+                    mis_id int path '$.mis_id'
                     )
         ) pm;
 
-    INSERT INTO event_volunteer (evt_id, vol_id, rol_id)
-    SELECT vEvtId, pv.vol_id, pv.rol_id
-    FROM
-        JSON_TABLE(
-                pVolunteer,
-                '$[*]' COLUMNS(
-                    vol_id INT PATH '$.vol_id',
-                    rol_id INT PATH '$.rol_id'
+    insert into event_volunteer (evt_id, vol_id, rol_id)
+    select vevtid, pv.vol_id, pv.rol_id
+    from
+        json_table(
+                pvolunteer,
+                '$[*]' columns(
+                    vol_id int path '$.vol_id',
+                    rol_id int path '$.rol_id'
                     )
         ) pv;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
-Permet de définir un évènement comme étant terminé.
-L'évènement doit exister et être en cours sinon une erreur sera renvoyée.
-Les statuts 'En cours' et 'Terminé' doivent être présent dans la table 'status'.
+permet de définir un évènement comme étant terminé.
+l'évènement doit exister et être en cours sinon une erreur sera renvoyée.
+les statuts 'en cours' et 'terminé' doivent être présent dans la table 'status'.
 */
 
-CREATE OR REPLACE PROCEDURE VALIDATE_EVENT(IN pEvtId INT)
+create or replace procedure validate_event(in pevtid int)
 
-BEGIN
+begin
 
-    DECLARE vEvtStatus VARCHAR(30);
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare vevtstatus varchar(30);
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    SET vEvtStatus = (SELECT s.sta_name FROM event e INNER JOIN status s ON e.sta_id = s.sta_id WHERE e.evt_id = pEvtId);
+    set vevtstatus = (select s.sta_name from event e inner join status s on e.sta_id = s.sta_id where e.evt_id = pevtid);
 
-    IF vEvtStatus IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'L''évènement n''existe pas';
-    END IF;
+    if vevtstatus is null then
+        signal sqlstate '45000' set message_text = 'l''évènement n''existe pas';
+    end if;
 
-    IF vEvtStatus != 'En cours' THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'L''évènement n''est pas en cours';
-    END IF;
+    if vevtstatus != 'en cours' then
+        signal sqlstate '45000' set message_text = 'l''évènement n''est pas en cours';
+    end if;
 
-    UPDATE event
-    SET sta_id = (SELECT s.sta_id FROM status s WHERE s.sta_name = 'Terminé')
-    WHERE evt_id = pEvtId;
+    update event
+    set sta_id = (select s.sta_id from status s where s.sta_name = 'terminé')
+    where evt_id = pevtid;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
-Permet de définir un évènement comme étant annulé.
-L'évènement doit exister et être en cours sinon une erreur sera renvoyée.
-Les statuts 'En cours' et 'Annulé' doivent être présent dans la table 'status'.
+permet de définir un évènement comme étant annulé.
+l'évènement doit exister et être en cours sinon une erreur sera renvoyée.
+les statuts 'en cours' et 'annulé' doivent être présent dans la table 'status'.
 */
 
-CREATE OR REPLACE PROCEDURE CANCEL_EVENT(IN pEvtId INT)
+create or replace procedure cancel_event(in pevtid int)
 
-BEGIN
+begin
 
-    DECLARE vEvtStatus VARCHAR(30);
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare vevtstatus varchar(30);
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    SET vEvtStatus = (SELECT s.sta_name FROM event e INNER JOIN status s ON e.sta_id = s.sta_id WHERE e.evt_id = pEvtId);
+    set vevtstatus = (select s.sta_name from event e inner join status s on e.sta_id = s.sta_id where e.evt_id = pevtid);
 
-    IF vEvtStatus IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'L''évènement n''existe pas';
-    END IF;
+    if vevtstatus is null then
+        signal sqlstate '45000' set message_text = 'l''évènement n''existe pas';
+    end if;
 
-    IF vEvtStatus != 'En cours' THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'L''évènement n''est pas en cours';
-    END IF;
+    if vevtstatus != 'en cours' then
+        signal sqlstate '45000' set message_text = 'l''évènement n''est pas en cours';
+    end if;
 
-    UPDATE event
-    SET sta_id = (SELECT s.sta_id FROM status s WHERE s.sta_name = 'Annulé')
-    WHERE evt_id = pEvtId;
+    update event
+    set sta_id = (select s.sta_id from status s where s.sta_name = 'annulé')
+    where evt_id = pevtid;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 
 
 /*
-Permet de mettre à jour un évènement. Tous les paramètres sont obligatoires, mais en mettre un à
+permet de mettre à jour un évènement. tous les paramètres sont obligatoires, mais en mettre un à
 null permet de ne pas changer la colonne concernée.
-Ne permets pas de changer les missions ou les bénévoles associés.
+ne permets pas de changer les missions ou les bénévoles associés.
 */
 
-CREATE OR REPLACE PROCEDURE UPDATE_EVENT(IN pEvtId INT, IN pEvtName VARCHAR(100), IN pEvtDate DATE, IN pStaId INT, IN pEvpId INT)
+create or replace procedure update_event(in pevtid int, in pevtname varchar(100), in pevtdate date, in pstaid int, in pevpid int)
 
-BEGIN
+begin
 
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    UPDATE event
-    SET
-        evt_name = COALESCE(pEvtName, evt_name),
-        evt_date = COALESCE(pEvtDate, evt_date),
-        sta_id = COALESCE(pStaId, sta_id),
-        evp_id = COALESCE(pEvpId, evp_id)
-    WHERE evt_id = pEvtId;
+    update event
+    set
+        evt_name = coalesce(pevtname, evt_name),
+        evt_date = coalesce(pevtdate, evt_date),
+        sta_id = coalesce(pstaid, sta_id),
+        evp_id = coalesce(pevpid, evp_id)
+    where evt_id = pevtid;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
-Permet d'associer une mission à un évènement.
+permet d'associer une mission à un évènement.
 */
 
-CREATE OR REPLACE PROCEDURE ADD_EVENT_MISSION(IN pEvtId INT, IN pMisId INT)
+create or replace procedure add_event_mission(in pevtid int, in pmisid int)
 
-BEGIN
+begin
 
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    INSERT IGNORE INTO event_mission (evt_id, mis_id) VALUES (pEvtId, pMisId);
+    insert ignore into event_mission (evt_id, mis_id) values (pevtid, pmisid);
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
-Permet de dissocier une mission d'un évènement.
+permet de dissocier une mission d'un évènement.
 */
 
-CREATE OR REPLACE PROCEDURE REMOVE_EVENT_MISSION(IN pEvtId INT, IN pMisId INT)
+create or replace procedure remove_event_mission(in pevtid int, in pmisid int)
 
-BEGIN
+begin
 
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    DELETE FROM event_mission WHERE evt_id = pEvtId AND mis_id = pMisId;
+    delete from event_mission where evt_id = pevtid and mis_id = pmisid;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
-Permet d'ajouter, de modifier ou supprimer l'association entre un bénévole et un évènement.
-Mettre la date ou le rôle à null permet de ne pas les modifier
-Un rôle inférieur ou égal à 0 supprime l'association.
+permet d'ajouter, de modifier ou supprimer l'association entre un bénévole et un évènement.
+mettre la date ou le rôle à null permet de ne pas les modifier
+un rôle inférieur ou égal à 0 supprime l'association.
 */
 
-CREATE OR REPLACE PROCEDURE UPDATE_EVENT_PARTICIPANTS(IN pEvtId INT, IN pVolId INT, IN pEvtVolDate DATE, IN pRolId INT)
+create or replace procedure update_event_participants(in pevtid int, in pvolid int, in pevtvoldate date, in prolid int)
 
-BEGIN
+begin
 
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    IF pRolId <= 0 THEN
-        DELETE FROM event_volunteer WHERE evt_id = pEvtId AND vol_id = pVolId;
+    if prolid <= 0 then
+        delete from event_volunteer where evt_id = pevtid and vol_id = pvolid;
     end if;
 
-    IF pRolId > 0 THEN
-        INSERT INTO event_volunteer (evt_id, vol_id, evt_vol_date, rol_id)
-        VALUES (pEvtId, pVolId, COALESCE(pEvtVolDate, NOW()), pRolId)
-        ON DUPLICATE KEY UPDATE evt_vol_date = COALESCE(pEvtVolDate, evt_vol_date), rol_id = COALESCE(pRolId, rol_id);
+    if prolid > 0 then
+        insert into event_volunteer (evt_id, vol_id, evt_vol_date, rol_id)
+        values (pevtid, pvolid, coalesce(pevtvoldate, now()), prolid)
+        on duplicate key update evt_vol_date = coalesce(pevtvoldate, evt_vol_date), rol_id = coalesce(prolid, rol_id);
     end if;
 
-    COMMIT;
+    commit;
 
-END;
+end;
 
 /*
     ====================================================================================================================
 
-        Donation
+        donation
 
     ====================================================================================================================
 */
 
 /*
-Permet de créer une donation en normalisant les noms (TRIM+LOWER+NULLIF), vérifiant/créant l'organisme si nécessaire,
+permet de créer une donation en normalisant les noms (trim+lower+nullif), vérifiant/créant l'organisme si nécessaire,
 vérifiant/créant l'acteur_externe (particulier ou organisme), en signalant une erreur si les deux noms sont vides,
 et en insérant la donation dans une transaction atomique.
 */
 
-CREATE OR REPLACE PROCEDURE CREATE_DONATION(
-    IN pDonAmount INT,
-    IN pDonDate DATE,
-    IN pDonDescription TEXT,
-    IN pThpName VARCHAR(100),
-    IN pOrgName VARCHAR(100)
+create or replace procedure create_donation(
+    in pdonamount int,
+    in pdondate date,
+    in pdondescription text,
+    in pthpname varchar(100),
+    in porgname varchar(100)
 )
 
-BEGIN
-    DECLARE vThpName VARCHAR(100);
-    DECLARE vOrgName VARCHAR(100);
-    DECLARE vOrgId INT;
-    DECLARE vThpId INT;
+begin
+    declare vthpname varchar(100);
+    declare vorgname varchar(100);
+    declare vorgid int;
+    declare vthpid int;
 
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-        BEGIN
-            ROLLBACK;
-            RESIGNAL;
-        END;
+    declare exit handler for sqlexception
+        begin
+            rollback;
+            resignal;
+        end;
 
-    START TRANSACTION;
+    start transaction;
 
-    -- Normalisation : TRIM + LOWER ; convertir chaîne vide en NULL
-    SET vThpName = NULLIF(LOWER(TRIM(pThpName)), '');
-    SET vOrgName = NULLIF(LOWER(TRIM(pOrgName)), '');
+    -- normalisation : trim + lower ; convertir chaîne vide en null
+    set vthpname = nullif(lower(trim(pthpname)), '');
+    set vorgname = nullif(lower(trim(porgname)), '');
 
-    -- Validation métier
-    IF vThpName IS NULL OR vOrgName IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Un nom d\'acteur ou d\'organisme doit être fourni';
-    END IF;
+    -- validation métier
+    if vthpname is null or vorgname is null then
+        signal sqlstate '45000' set message_text = 'un nom d\'acteur ou d\'organisme doit être fourni';
+    end if;
 
-    IF pDonAmount IS NULL OR pDonAmount <= 0 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Le montant doit être supérieur à 0';
-    END IF;
+    if pdonamount is null or pdonamount <= 0 then
+        signal sqlstate '45000' set message_text = 'le montant doit être supérieur à 0';
+    end if;
 
-    -- Si organisme fourni : rechercher ou créer l'organisme, puis rechercher/créer un ACTEUR_EXTERNE lié
-    IF vOrgName IS NOT NULL THEN
-        SELECT org_id INTO vOrgId
-        FROM organization
-        WHERE LOWER(TRIM(org_name)) = vOrgName
-        LIMIT 1;
+    -- si organisme fourni : rechercher ou créer l'organisme, puis rechercher/créer un acteur_externe lié
+    if vorgname is not null then
+        select org_id into vorgid
+        from organization
+        where lower(trim(org_name)) = vorgname
+        limit 1;
 
-        IF vOrgId IS NULL THEN
-            INSERT INTO organization (org_name) VALUES (pOrgName);
-            SET vOrgId = LAST_INSERT_ID();
-        END IF;
+        if vorgid is null then
+            insert into organization (org_name) values (porgname);
+            set vorgid = last_insert_id();
+        end if;
 
-        SELECT thp_id INTO vThpId
-        FROM third_party
-        WHERE org_id = vOrgId AND (thp_name IS NULL OR thp_name = '')
-        LIMIT 1;
+        select thp_id into vthpid
+        from third_party
+        where org_id = vorgid and (thp_name is null or thp_name = '')
+        limit 1;
 
-        IF vThpId IS NULL THEN
-            INSERT INTO third_party (thp_name, org_id) VALUES (NULL, vOrgId);
-            SET vThpId = LAST_INSERT_ID();
-        END IF;
+        if vthpid is null then
+            insert into third_party (thp_name, org_id) values (null, vorgid);
+            set vthpid = last_insert_id();
+        end if;
 
-    ELSE
-        -- Particulier : rechercher ou créer un ACTEUR_EXTERNE sans organisme
-        SELECT thp_id INTO vThpId
-        FROM third_party
-        WHERE LOWER(TRIM(thp_name)) = vThpName AND org_id IS NULL
-        LIMIT 1;
+    else
+        -- particulier : rechercher ou créer un acteur_externe sans organisme
+        select thp_id into vthpid
+        from third_party
+        where lower(trim(thp_name)) = vthpname and org_id is null
+        limit 1;
 
-        IF vThpName IS NULL THEN
-            INSERT INTO third_party (thp_name, org_id) VALUES (pThpName, NULL);
-            SET vThpId = LAST_INSERT_ID();
-        END IF;
-    END IF;
+        if vthpname is null then
+            insert into third_party (thp_name, org_id) values (pthpname, null);
+            set vthpid = last_insert_id();
+        end if;
+    end if;
 
-    -- Insertion de la donation
-    INSERT INTO DONATION (don_amount, don_date, don_description, thp_id)
-    VALUES (pDonAmount, pDonDate, pDonDescription, vThpId);
+    -- insertion de la donation
+    insert into donation (don_amount, don_date, don_description, thp_id)
+    values (pdonamount, pdondate, pdondescription, vthpid);
 
-    COMMIT;
+    commit;
 
-END;
+end;
