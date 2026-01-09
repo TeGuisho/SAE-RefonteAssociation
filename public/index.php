@@ -21,6 +21,8 @@ use Sae\Fage\controllers\{
     DonationViewController,
     DonationController,
 
+    DashboardViewController,
+
     GetUsersController
 };
 
@@ -32,14 +34,7 @@ session_start();
 
 try {
 
-    $router->get('/', StaticController::class, 'home');
-    $router->get('/search', StaticController::class, 'search');
-    $router->get('/help', StaticController::class, 'help');
-    $router->get('/partners', StaticController::class, 'partners');
-    $router->get('/faq', StaticController::class, 'faq');
-    //TEMP
-    $router->get('/dashboard', StaticController::class);
-
+    $router->get('/dashboard', DashboardViewController::class);
     // Nécessité d'avoir un contrôleur qui a un accès à la base de données.
     $router->get('/newsletter', NewsletterViewController::class); // Abonnement à la newsletter
     $router->post('/newsletter/subscribe', NewsletterSubscribeController::class);
@@ -57,11 +52,10 @@ try {
 
     $router->get('/api/users', GetUsersController::class);
 
-    $router->get('/pages/{pageId}', PageController::class, 'show'); // Il y a plusieurs 2 paramètres à cette méthode
+    $router->get('/pages/{pageId}', PageController::class); // Il y a plusieurs 2 paramètres à cette méthode
 
-    // DON
-    // ArticleSSS
-    // Envoie de JSON
+    $router->get('/', StaticController::class);
+    $router->get('/{view}', StaticController::class);
 
 
 } catch (UserAlreadyExist $e ) {

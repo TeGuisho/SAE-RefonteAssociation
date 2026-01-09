@@ -1,45 +1,29 @@
 <?php
 
 namespace Sae\Fage\controllers;
-use Sae\Fage\models\Auth;
 use Sae\Fage\models\database\Database;
 
 class StaticController extends Controller {
 
     private Database $db;
+    private array $whitelist =[ 'home', 'articles', 'help', 'partners', 'faq'];
     public function __construct() {
         parent::__construct();
         $this->db = new Database();
         $this->db->getConnection();
     }
 
-    public function index(string $view) : void {
-        $this->view($view);
-    }
+    public function handle(...$params) : void {
+        // whitelist
 
-    public function home() : void {
-        $this->view("home");
-    }
+        $view = $params['view'] ?? 'home';
+        if (!in_array($view, $this->whitelist)) {
+            // TODO message d'erreur
+            header("HTTP/1.0 403 Forbidden");
+            exit;
+        }
 
-    public function search() : void {
-        $this->view("articles");
-    }
+        $this->view($view) ;
 
-    public function help() : void {
-        $this->view("help");
     }
-
-    public function partners() : void {
-        $this->view("partners");
-    }
-
-    public function faq() : void {
-        $this->view("faq");
-    }
-
-    public function dashboard() : void {
-        Auth::requireRole("Root");
-        $this->viewNoComponent("dashboard");
-    }
-
 }

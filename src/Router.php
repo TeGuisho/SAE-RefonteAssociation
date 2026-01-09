@@ -29,7 +29,6 @@ class Router {
 
             if(preg_match($pattern, $uri, $matches)) {
                 $params = array_filter($matches, fn($key) => is_string($key), ARRAY_FILTER_USE_KEY);
-
                 $controller = $route['controller'];
 
                 $result = call_user_func_array([new $controller, 'handle'], $params);
@@ -40,9 +39,6 @@ class Router {
                 }
             }
         }
-        http_response_code(404);
-        header('Content-Type: application/json');
-        echo json_encode(['error' => 'No route match']);
     }
 
     public function convertToRegex(string $path) : string {
