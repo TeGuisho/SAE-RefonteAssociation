@@ -8,7 +8,8 @@ use Sae\Fage\models\database\DataQuery\NewsletterQuery;
 class NewsletterSubscribeController extends Controller
 {
 
-    public function handle() : void {
+    public function handle(...$params) : void {
+
         unset($_SESSION["old"], $_SESSION["success"], $_SESSION["error"]);
 
 

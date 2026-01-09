@@ -7,7 +7,7 @@ use Sae\Fage\models\database\DataQuery\DonationQuery;
 
 class DonationController extends Controller
 {
-    public function handle() : void {
+    public function handle(...$params) : void {
         unset($_SESSION['old'], $_SESSION['success'], $_SESSION['errors']);
 
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {

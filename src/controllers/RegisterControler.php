@@ -13,7 +13,8 @@ class RegisterControler extends Controller
         $this->query = new UserQuery();
     }
 
-    public function handle(): void
+
+    public function handle(...$params) : void
     {
         $email = filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
         $firstname = trim($_POST['firstname'] ?? '');

@@ -7,7 +7,7 @@ use Sae\Fage\models\database\DataQuery\DonationQuery;
 
 class DonationViewController extends Controller {
 
-    public function handle() : void {
+    public function handle(...$params) : void {
 
         if (empty($_SESSION['_csrf'])) {
             $_SESSION['_csrf'] = bin2hex(random_bytes(16));

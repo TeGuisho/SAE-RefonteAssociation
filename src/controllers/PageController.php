@@ -11,7 +11,11 @@ class PageController extends Controller {
         $this->query = new PageQuery();
     }
 
-    public function show(string $pageId) {
+    public function handle(...$params) : void {
+
+        $pageId = $params['pageId'] ?? null;
+        if (empty($pageId)) throw new RuntimeException("PAGE NOT FOUND");
+
         $page = $this->query->getPage($pageId);
 
         // Mettre une exception à cet endroit

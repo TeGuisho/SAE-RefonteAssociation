@@ -16,7 +16,7 @@ class LoginConnectionController extends Controller {
         $this->query = new UserQuery();
     }
 
-    public function handle(): void
+    public function handle(...$params): void
     {
         unset($_SESSION['errors'], $_SESSION['success'], $_SESSION['old']);
 

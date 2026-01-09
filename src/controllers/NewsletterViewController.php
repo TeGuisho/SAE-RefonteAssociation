@@ -4,7 +4,8 @@ namespace Sae\Fage\controllers;
 
 class NewsletterViewController extends Controller {
 
-    public function handle() : void {
+    public function handle(...$params) : void {
+
         $data = [
             'errors' => $_SESSION['errors'] ?? [],
             'firstname' => $_SESSION["old"]["firstname"] ?? '',

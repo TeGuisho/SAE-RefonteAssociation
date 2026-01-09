@@ -2,5 +2,5 @@
 namespace Sae\Fage\controllers;
 
 interface IController {
-    public function handle() : void;
+    public function handle(...$params) : void;
 }

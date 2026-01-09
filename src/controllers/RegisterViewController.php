@@ -11,7 +11,8 @@ class RegisterViewController extends Controller
         parent::__construct();
         $this->query = new UserQuery();
     }
-    public function handle() : void {
+
+    public function handle(...$params) : void {
         $data = [
             "errors" => $_SESSION["errors"] ?? [],
             "gender" => $this->query->getAllGenders(),

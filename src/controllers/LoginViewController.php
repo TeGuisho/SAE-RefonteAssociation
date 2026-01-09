@@ -13,8 +13,8 @@ class LoginViewController extends Controller {
         $this->query = new UserQuery();
     }
 
-    public function handle(): void
-    {
+    public function handle(...$params) : void
+        {
         $data = [
             "errors" => $_SESSION["errors"] ?? [],
             "gender" => $this->query->getAllGenders(),
