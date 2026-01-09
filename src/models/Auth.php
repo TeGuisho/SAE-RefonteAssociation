@@ -21,7 +21,7 @@ class Auth {
         if (!self::isUserLogged()) {
             return false;
         }
-        return array_any(self::getUser()->roles, fn($userRole) => in_array($userRole, $roles, true));
+        return array_any(self::getUser()->getRoles(), fn($userRole) => in_array($userRole, $roles, true));
     }
 
     public static function requireRole(string $role) : bool {

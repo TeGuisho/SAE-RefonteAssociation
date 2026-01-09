@@ -12,6 +12,6 @@ class DashboardViewController extends Controller {
     public function handle(...$params): void
     {
         Auth::hasAnyRole(["Administrateur", "Root" ]);
-        $this->view('dashboard');
+        $this->viewNoComponent('dashboard');
     }
 }

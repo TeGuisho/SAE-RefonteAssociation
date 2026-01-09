@@ -1,18 +1,39 @@
 <?php
 namespace Sae\Fage;
 use Sae\Fage\models\data\JSONResponse;
+use Sae\Fage\controllers\{
+    NewsletterViewController,
+    NewsletterSubscribeController,
+    PageController,
+    StaticController,
+
+    LoginViewController,
+    RegisterViewController,
+    RegisterControler,
+    LoginConnectionController,
+
+    DonationViewController,
+    DonationController,
+
+    DashboardViewController,
+
+    GetUsersController
+};
+
+// Exception
+use Sae\Fage\models\exception\UserAlreadyExist;
 
 class Router {
     private array $routes = [];
 
-    public function get(string $path, string $controller) : void {
+    private function get(string $path, string $controller) : void {
         $this->routes['GET'][] = [
             'path' => $path,
             'controller' => $controller,
         ];
     }
 
-    public function post(string $path, string $controller): void {
+    private function post(string $path, string $controller): void {
         $this->routes['POST'][] = [
             'path' => $path,
             'controller' => $controller,
@@ -41,7 +62,7 @@ class Router {
         }
     }
 
-    public function convertToRegex(string $path) : string {
+    private function convertToRegex(string $path) : string {
         $regex = preg_replace(
             '#\{(\w+)}#',
             '(?P<$1>[^/]+)',
@@ -49,5 +70,37 @@ class Router {
         );
 
         return '#^' . $regex . '$#';
+    }
+
+    public function init() : void {
+        try {
+
+            $this->get('/dashboard', DashboardViewController::class);
+            // Nécessité d'avoir un contrôleur qui a un accès à la base de données.
+            $this->get('/newsletter', NewsletterViewController::class); // Abonnement à la newsletter
+            $this->post('/newsletter/subscribe', NewsletterSubscribeController::class);
+
+            $this->get('/donation', DonationViewController::class);
+            $this->post('/donation/submit', DonationController::class);
+
+            $this->get('/login', LoginViewController::class);
+            $this->post('/login/callback', LoginConnectionController::class);
+
+            $this->get('/inscription', RegisterViewController::class);
+            $this->post('/inscription/callback', RegisterControler::class);
+
+            $this->get('/api/users', GetUsersController::class);
+
+            $this->get('/pages/{pageId}', PageController::class); // Il y a plusieurs 2 paramètres à cette méthode
+            $this->get('/', StaticController::class);
+            $this->get('/{view}', StaticController::class);
+
+
+        } catch (UserAlreadyExist $e ) {
+            // Page d'erreur pour le duplicat d'un utilisateur
+        } catch (Exception $e) {
+            echo "Page Not Found".$e->getMessage();
+            var_dump($_SESSION["user"] ?? null);
+        }
     }
 }
