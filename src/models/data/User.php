@@ -62,7 +62,7 @@ class User implements \JsonSerializable{
     }
 
     public function hasRole(string $role): bool {
-        return in_array($role, $this->roles, true);
+        return in_array(strtolower($role), array_map('strtolower', $this->roles), true);
     }
 
     public function getJson(): array {

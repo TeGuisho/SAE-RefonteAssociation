@@ -15,7 +15,7 @@ class GetUsersController implements ApiController {
 
     public function handle(): JSONResponse
     {
-        if(!Auth::requireRole("Root")) return new JSONResponse(["Message :" => "Unauthorized"], 401);
+        if(!Auth::requireRole("ROOT")) return new JSONResponse(["Message :" => "Unauthorized"], 401);
         $user = $this->userQuery->getAllUsers();
 
         return new JSONResponse(['users' => $user] );

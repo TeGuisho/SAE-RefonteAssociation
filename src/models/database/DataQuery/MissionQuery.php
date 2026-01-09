@@ -51,7 +51,7 @@ class MissionQuery extends QueryObject
         $missions = [];
 
         foreach ($ids as $id) {
-            $missions[] = $this->getMission($id);
+            $missions[] = $this->getMission($id['MIS_ID']);
         }
         return $missions;
     }

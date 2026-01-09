@@ -21,7 +21,11 @@ class Auth {
         if (!self::isUserLogged()) {
             return false;
         }
-        return array_any(self::getUser()->getRoles(), fn($userRole) => in_array($userRole, $roles, true));
+
+        $userRoles = self::getUser()->getRoles(); // déjà en minuscules
+        $roles = array_map('strtolower', $roles);  // normalisation aussi
+
+        return count(array_intersect($userRoles, $roles)) > 0;
     }
 
     public static function requireRole(string $role) : bool {
