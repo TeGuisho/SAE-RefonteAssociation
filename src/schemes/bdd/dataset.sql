@@ -67,14 +67,49 @@ INSERT INTO tag(tag_name) VALUES
 INSERT INTO STATUS(sta_name) VALUES ('En cours'), ('Terminé'), ('Annulé');
 
 INSERT INTO page (pag_name, pgc_id) VALUES ('Exemple', 1);
-INSERT INTO MISSION (MIS_NAME, mis_max_volunteer,mis_des, sta_id) VALUES ('Collecte des fonds 2024', 20, 'Organisation d''évènements pour collecter des fonds pour l''association.', 1),
-                                                                         ('Formation des bénévoles', 5, 'Programme de formation pour intégrer et former les nouveaux bénévoles.', 1 ),
-                                                                         ('Audit financier annuel', 4, 'Révision complète des comptes de l''association pour l''exerice en cours.', 1);
-
+INSERT INTO MISSION (MIS_NAME, mis_max_volunteer, mis_des, sta_id) VALUES
+                                                                       ('Distribution alimentaire', 15, 'Distribution de colis alimentaires aux personnes en situation de précarité.', 1),
+                                                                       ('Maraude sociale', 10, 'Rencontres et soutien aux personnes sans domicile lors de maraudes nocturnes.', 1),
+                                                                       ('Soutien scolaire', 8, 'Aide aux devoirs et accompagnement scolaire pour les enfants.', 1),
+                                                                       ('Nettoyage de quartier', 12, 'Action citoyenne de nettoyage et de sensibilisation à la propreté urbaine.', 1),
+                                                                       ('Collecte de vêtements', 18, 'Collecte, tri et redistribution de vêtements aux personnes dans le besoin.', 1),
+                                                                       ('Accompagnement des personnes âgées', 6, 'Visites régulières et aide aux tâches quotidiennes pour les seniors isolés.', 1),
+                                                                       ('Gestion des dons', 4, 'Suivi administratif et gestion des dons matériels et financiers.', 1),
+                                                                       ('Organisation d''évènement caritatif', 10, 'Préparation et coordination d''un évènement caritatif annuel.', 1),
+                                                                       ('Communication et réseaux sociaux', 3, 'Animation des réseaux sociaux et promotion des actions de l''association.', 1),
+                                                                       ('Logistique et transport', 7, 'Gestion du matériel, du stockage et du transport lors des actions terrain.', 1);
 INSERT INTO address  (adr_name, cty_id) VALUES ('2Bis rue de la Faisanderie', 2);
+
+INSERT INTO volunteer (
+    gen_id,
+    vol_email,
+    vol_last_name,
+    vol_first_name,
+    vol_date_of_birth,
+    vol_phone,
+    vol_password,
+    prf_id,
+    adr_id
+)
+VALUES
+    (1, 'julie.martin@gmail.com', 'Martin', 'Julie', '1998-03-14', 612345678, 'passwordJulie', NULL, 1),
+
+    (2, 'paul.durand@gmail.com', 'Durand', 'Paul', '1995-11-02', 623456789, 'passwordPaul', NULL, 1),
+
+    (3, 'claire.bernard@gmail.com', 'Bernard', 'Claire', '2001-07-29', 634567890, 'passwordClaire', NULL, 1),
+
+    (1, 'luc.moreau@gmail.com', 'Moreau', 'Luc', '1989-01-17', 645678901, 'passwordLuc', NULL, 1),
+
+    (2, 'emma.petit@gmail.com', 'Petit', 'Emma', '2003-05-08', 656789012, 'passwordEmma', NULL, 1),
+
+    (3, 'nicolas.robert@gmail.com', 'Robert', 'Nicolas', '1992-09-21', 667890123, 'passwordNicolas', NULL, 1),
+
+    (1, 'sarah.richard@gmail.com', 'Richard', 'Sarah', '1999-12-30', 678901234, 'passwordSarah', NULL, 1),
+
+    (2, 'thomas.leroy@gmail.com', 'Leroy', 'Thomas', '1987-04-11', 689012345, 'passwordThomas', NULL, 1),
+
+    (3, 'manon.fournier@gmail.com', 'Fournier', 'Manon', '2000-06-19', 690123456, 'passwordManon', NULL, 1),
+
+    (1, 'alexandre.girard@gmail.com', 'Girard', 'Alexandre', '1994-08-25', 601234567, 'passwordAlexandre', NULL, 1);
 UPDATE volunteer SET adr_id = 1 WHERE vol_id = 1;
-INSERT INTO volunteer_position VALUES (1, 9); // Si on veut ajouter un rôle root
-
-INSERT INTO volunteer (gen_id, vol_email, vol_last_name, vol_first_name, vol_date_of_birth, vol_phone, prf_id, adr_id)
-                                                VALUES (2,'romain.gros@gmail.com', 'Gros', 'Romain', 2000-06-23, 0673459217, null, 1);
-
+# INSERT INTO volunteer_position VALUES (11, 9); ## Si on veut ajouter un rôle root

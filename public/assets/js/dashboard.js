@@ -14,7 +14,7 @@ async function recupInfos() {
         email: u.email,
         tel: u.phone.replace(/(\d{2})(?=\d)/g, '$1 '),
         dateNaissance: u.birthDate,
-        role: u.roles[0].toLowerCase(),
+        role: u.roles[0],
         adresse: u.address.street,
         ville: u.address.city,
         pays: u.address.country,
@@ -103,7 +103,10 @@ const roleLabels = {
  * @returns {string} Template HTML de la carte utilisateur
  */
 function createUserCardTemplate(user) {
-    const roleLabel = roleLabels[user.role] || user.role;
+    var roleLabel = roleLabels[user.role] || user.role;
+    if (roleLabel == undefined) {
+        roleLabel = 'Bénévole';
+    }
     const fullName = `${user.prenom} ${user.nom}`;
 
     return `
