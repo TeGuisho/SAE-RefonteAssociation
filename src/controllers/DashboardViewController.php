@@ -11,7 +11,10 @@ class DashboardViewController extends Controller {
 
     public function handle(...$params): void
     {
-        Auth::hasAnyRole(["Administrateur", "Root" ]);
-        $this->viewNoComponent('dashboard');
+        if (!Auth::isUserLogged()) {
+            // TODO Message d'erreur
+            exit;
+        }
+        $this->viewNoComponent('dashboard', ['user' => $_SESSION['user']] );
     }
 }
