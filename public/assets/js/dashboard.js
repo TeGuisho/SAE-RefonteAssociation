@@ -1,130 +1,63 @@
 // ========================================
 // DONNÉES - UTILISATEURS ET MISSIONS
 // ========================================
+async function recupInfos() {
+    const res = await fetch('/api/users');
+    const data = await res.json();
+    console.log(data);
 
-// Données des utilisateurs
-const usersData = [
-    {
-        id: 1,
-        civilite: 'M.',
-        prenom: 'Jean',
-        nom: 'Dupont',
-        email: 'jean.dupont@example.com',
-        tel: '06 12 34 56 78',
-        dateNaissance: '1985-03-15',
-        role: 'admin',
-        adresse: '12 rue de la Paix',
-        ville: 'Paris',
-        pays: 'France',
-        profession: '',
-        regimeAlimentaire: ''
-    },
-    {
-        id: 2,
-        civilite: 'Mme',
-        prenom: 'Marie',
-        nom: 'Martin',
-        email: 'marie.martin@example.com',
-        tel: '06 23 45 67 89',
-        dateNaissance: '1978-07-22',
-        role: 'president',
-        adresse: '45 avenue des Champs',
-        ville: 'Lyon',
-        pays: 'France',
-        profession: 'Directrice',
-        regimeAlimentaire: 'Végétarienne'
-    },
-    {
-        id: 3,
-        civilite: 'M.',
-        prenom: 'Pierre',
-        nom: 'Bernard',
-        email: 'pierre.bernard@example.com',
-        tel: '06 34 56 78 90',
-        dateNaissance: '1990-11-08',
-        role: 'evenements',
-        adresse: '',
-        ville: 'Marseille',
-        pays: 'France',
-        profession: 'Organisateur événementiel',
-        regimeAlimentaire: ''
-    },
-    {
-        id: 4,
-        civilite: 'Mme',
-        prenom: 'Sophie',
-        nom: 'Dubois',
-        email: 'sophie.dubois@example.com',
-        tel: '06 45 67 89 01',
-        dateNaissance: '1982-05-18',
-        role: 'secretaire',
-        adresse: '78 boulevard Victor Hugo',
-        ville: 'Toulouse',
-        pays: 'France',
-        profession: 'Secrétaire administrative',
-        regimeAlimentaire: 'Sans gluten'
-    },
-    {
-        id: 5,
-        civilite: 'M.',
-        prenom: 'Lucas',
-        nom: 'Petit',
-        email: 'lucas.petit@example.com',
-        tel: '06 56 78 90 12',
-        dateNaissance: '1995-01-25',
-        role: 'referent',
-        adresse: '',
-        ville: 'Nice',
-        pays: 'France',
-        profession: 'Étudiant',
-        regimeAlimentaire: ''
-    },
-    {
-        id: 6,
-        civilite: 'Autre',
-        prenom: 'Camille',
-        nom: 'Moreau',
-        email: 'camille.moreau@example.com',
-        tel: '06 67 89 01 23',
-        dateNaissance: '1988-09-12',
-        role: 'financements',
-        adresse: '34 rue Lafayette',
-        ville: 'Bordeaux',
-        pays: 'France',
-        profession: 'Comptable',
-        regimeAlimentaire: 'Vegan'
-    },
-    {
-        id: 7,
-        civilite: 'M.',
-        prenom: 'Thomas',
-        nom: 'Roux',
-        email: 'thomas.roux@example.com',
-        tel: '06 78 90 12 34',
-        dateNaissance: '1992-12-03',
-        role: 'statistiques',
-        adresse: '56 place de la République',
-        ville: 'Nantes',
-        pays: 'France',
-        profession: 'Data Analyst',
-        regimeAlimentaire: ''
-    },
-    {
-        id: 8,
-        civilite: 'Mme',
-        prenom: 'Emma',
-        nom: 'Leroy',
-        email: 'emma.leroy@example.com',
-        tel: '06 89 01 23 45',
-        dateNaissance: '1997-04-30',
-        role: 'benevole',
-        adresse: '',
-        ville: 'Strasbourg',
-        pays: 'France',
-        profession: 'Infirmière',
-        regimeAlimentaire: 'Pescétarienne'
-    }
-];
+    const users = data.users.map(u => ({
+        id: Number(u.id),
+        civilite: u.gender === 'HOMME' ? 'M.' : 'Mme',
+        prenom: u.firstName,
+        nom: u.lastname,
+        email: u.email,
+        tel: u.phone.replace(/(\d{2})(?=\d)/g, '$1 '),
+        dateNaissance: u.birthDate,
+        role: u.roles[0].toLowerCase(),
+        adresse: u.address.street,
+        ville: u.address.city,
+        pays: u.address.country,
+        profession: u.profession || '',
+        regimeAlimentaire: u.diets.join(', ') || ''
+    }));
+
+    return users;
+}
+
+async function recupInfosMissions() {
+    const res = await fetch('/api/missions');
+    const data = await res.json();
+    console.log(data);
+
+    const missions = data.missions.map(u => ({
+        id: Number(u.id),
+        category: u.category,
+        name: u.title,
+        description: u.description,
+        max: u.maxVol || '-'
+    }));
+
+    return missions;
+}
+
+async function init() {
+    const users = await recupInfos();
+    console.log('Users : ');
+    console.log(users);
+    renderUsers(users);
+    loadProfile(users);
+    createMissionCardTemplate(users);
+    renderRoleSelects(users);
+    renderParticipantsSelects(users);
+
+    const missions = await recupInfosMissions();
+    console.log('Missions : ');
+    console.log(missions);
+    renderMissions(missions, users);
+}
+
+init();
 
 // Données des missions
 const missionsData = [
@@ -132,19 +65,19 @@ const missionsData = [
         id: 1,
         name: 'Collecte de fonds 2024',
         description: 'Organisation d\'événements pour collecter des fonds pour l\'association.',
-        participants: [2, 3, 6]
+        max: 20
     },
     {
         id: 2,
         name: 'Formation des bénévoles',
         description: 'Programme de formation pour intégrer et former les nouveaux bénévoles.',
-        participants: [5, 8]
+        max: 5
     },
     {
         id: 3,
         name: 'Audit financier annuel',
         description: 'Révision complète des comptes de l\'association pour l\'exercice en cours.',
-        participants: [4, 7, 6]
+        max: 4
     }
 ];
 
@@ -244,10 +177,6 @@ function createUserCardTemplate(user) {
  * @returns {string} Template HTML de la carte mission
  */
 function createMissionCardTemplate(mission) {
-    const participantsHTML = mission.participants.map(userId => {
-        const user = usersData.find(u => u.id === userId);
-        return user ? `<span class="participant-badge">${user.prenom} ${user.nom}</span>` : '';
-    }).join('');
 
     return `
         <div class="mission-card" data-mission-id="${mission.id}">
@@ -271,9 +200,9 @@ function createMissionCardTemplate(mission) {
                 <p>${mission.description}</p>
             </div>
             <div class="mission-participants">
-                <h4>Participants :</h4>
+                <h4>Max équipes :</h4>
                 <div class="participants-list">
-                    ${participantsHTML}
+                    ${mission.max}
                 </div>
             </div>
         </div>
@@ -289,7 +218,7 @@ function createMissionCardTemplate(mission) {
  * @param {Array<Object>} [users=usersData] - Tableau des utilisateurs à afficher (par défaut tous)
  * @returns {void}
  */
-function renderUsers(users = usersData) {
+function renderUsers(users) {
     const container = document.getElementById('usersCardsContainer');
     if (!container) return;
 
@@ -301,11 +230,11 @@ function renderUsers(users = usersData) {
  * @param {Array<Object>} [missions=missionsData] - Tableau des missions à afficher (par défaut toutes)
  * @returns {void}
  */
-function renderMissions(missions = missionsData) {
+function renderMissions(missions = missionsData, users) {
     const container = document.getElementById('missionsGrid');
     if (!container) return;
 
-    container.innerHTML = missions.map(mission => createMissionCardTemplate(mission)).join('');
+    container.innerHTML = missions.map(mission => createMissionCardTemplate(mission, users)).join('');
 }
 
 /**
@@ -336,11 +265,11 @@ function renderRoleSelects() {
  * Affiche la liste de tous les utilisateurs disponibles
  * @returns {void}
  */
-function renderParticipantsSelects() {
+function renderParticipantsSelects(users) {
     const addSelect = document.getElementById('add-mission-participants');
     const editSelect = document.getElementById('edit-mission-participants');
 
-    const optionsHTML = usersData.map(user =>
+    const optionsHTML = users.map(user =>
         `<option value="${user.id}">${user.prenom} ${user.nom}</option>`
     ).join('');
 
@@ -353,10 +282,13 @@ function renderParticipantsSelects() {
  * Note: Dans cette version de démonstration, charge le premier utilisateur avec le rôle admin
  * @returns {void}
  */
-function loadProfile() {
+function loadProfile(users) {
     // Dans une vraie application, vous chargeriez l'utilisateur connecté
     // Pour la démo, on prend le premier utilisateur avec le rôle admin
-    const currentUser = usersData.find(u => u.role === 'admin') || usersData[0];
+    console.log(users);
+    const userId = parseInt(document.getElementById("currentUserDiv").value, 10); // convertir en nombre
+    const currentUser = users.find(user => user.id === userId) || users[0];
+    console.log(currentUser);
 
     if (!currentUser) return;
 
@@ -397,8 +329,8 @@ function formatDate(dateString) {
  * @param {number} userId - L'identifiant de l'utilisateur recherché
  * @returns {Object|undefined} L'objet utilisateur trouvé ou undefined
  */
-function getUserById(userId) {
-    return usersData.find(user => user.id === userId);
+function getUserById(userId, users) {
+    return users.find(user => user.id === userId);
 }
 
 /**
@@ -570,23 +502,19 @@ function closeDeleteMissionModal() {
  * @returns {void}
  */
 function showSection(sectionName) {
-    // Masquer toutes les sections
     document.querySelectorAll('.admin-section').forEach(section => {
         section.classList.remove('active');
     });
 
-    // Désactiver tous les onglets
     document.querySelectorAll('.tab-btn').forEach(tab => {
         tab.classList.remove('active');
     });
 
-    // Afficher la section demandée
     const section = document.getElementById(`${sectionName}-section`);
     if (section) {
         section.classList.add('active');
     }
 
-    // Activer l'onglet correspondant
     const tabs = document.querySelectorAll('.tab-btn');
     const tabIndex = sectionName === 'users' ? 0 : sectionName === 'profile' ? 1 : 2;
     if (tabs[tabIndex]) {
@@ -594,14 +522,12 @@ function showSection(sectionName) {
     }
 }
 
-// Fermer les modales en cliquant en dehors
 window.onclick = function(event) {
     if (event.target.classList.contains('modal')) {
         event.target.classList.remove('active');
     }
 }
 
-// Fermer avec la touche Échap
 document.addEventListener('keydown', function(event) {
     if (event.key === 'Escape') {
         document.querySelectorAll('.modal').forEach(modal => {
@@ -619,13 +545,12 @@ document.addEventListener('keydown', function(event) {
  * Recherche dans: civilité, prénom, nom, email, téléphone, rôle, profession, ville
  * @returns {void}
  */
-function searchUsers() {
+function searchUsers(users) {
     const input = document.getElementById('searchInput');
     const filter = input.value.toLowerCase();
     const container = document.getElementById('usersCardsContainer');
     const cards = container.getElementsByClassName('user-card');
 
-    // Si le filtre est vide, afficher tous les utilisateurs
     if (filter === '') {
         for (let card of cards) {
             card.style.display = '';
@@ -633,13 +558,11 @@ function searchUsers() {
         return;
     }
 
-    // Filtrer les utilisateurs qui correspondent
-    const filteredUsers = usersData.filter(user => {
+    const filteredUsers = users.filter(user => {
         const searchText = `${user.civilite} ${user.prenom} ${user.nom} ${user.email} ${user.tel} ${roleLabels[user.role]} ${user.profession} ${user.ville}`.toLowerCase();
         return searchText.includes(filter);
     });
 
-    // Masquer toutes les cartes d'abord
     for (let card of cards) {
         card.style.display = 'none';
     }
@@ -662,7 +585,6 @@ function searchUsers() {
  * @returns {void}
  */
 function initEventListeners() {
-    // Navigation entre les sections (onglets)
     document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', function() {
             const section = this.getAttribute('data-section');
@@ -670,25 +592,21 @@ function initEventListeners() {
         });
     });
 
-    // Bouton ajouter un membre
     const btnAddUser = document.getElementById('btn-add-user');
     if (btnAddUser) {
         btnAddUser.addEventListener('click', openAddModal);
     }
 
-    // Bouton ajouter une mission
     const btnAddMission = document.getElementById('btn-add-mission');
     if (btnAddMission) {
         btnAddMission.addEventListener('click', openAddMissionModal);
     }
 
-    // Recherche d'utilisateurs (input)
     const searchInput = document.getElementById('searchInput');
     if (searchInput) {
         searchInput.addEventListener('input', searchUsers);
     }
 
-    // Fermeture des modales via les boutons close (×) et annuler
     document.querySelectorAll('[data-close]').forEach(btn => {
         btn.addEventListener('click', function() {
             const modalId = this.getAttribute('data-close');
@@ -707,7 +625,6 @@ function initEventListeners() {
         });
     });
 
-    // Délégation d'événements pour les boutons dans les cartes utilisateurs
     const usersContainer = document.getElementById('usersCardsContainer');
     if (usersContainer) {
         usersContainer.addEventListener('click', function(event) {
@@ -726,7 +643,6 @@ function initEventListeners() {
         });
     }
 
-    // Délégation d'événements pour les boutons dans les cartes missions
     const missionsContainer = document.getElementById('missionsGrid');
     if (missionsContainer) {
         missionsContainer.addEventListener('click', function(event) {
@@ -755,28 +671,21 @@ function initEventListeners() {
  * @returns {void}
  */
 function initFormHandlers() {
-    // Formulaire d'ajout utilisateur
     const addForm = document.querySelector('#addModal form');
     if (addForm) {
         addForm.addEventListener('submit', function(e) {
-            // Vous pouvez ajouter ici des validations supplémentaires
-            // e.preventDefault(); // Empêche la soumission pour tester
         });
     }
 
-    // Formulaire de modification utilisateur
     const editForm = document.querySelector('#editModal form');
     if (editForm) {
         editForm.addEventListener('submit', function(e) {
-            // Vous pouvez ajouter ici des validations supplémentaires
         });
     }
 
-    // Formulaire de suppression utilisateur
     const deleteForm = document.querySelector('#deleteModal form');
     if (deleteForm) {
         deleteForm.addEventListener('submit', function(e) {
-            // Vous pouvez ajouter ici une confirmation supplémentaire si nécessaire
         });
     }
 }
@@ -790,14 +699,6 @@ function initFormHandlers() {
  * @returns {void}
  */
 document.addEventListener('DOMContentLoaded', function() {
-    // Rendre le contenu dynamique
-    renderUsers();
-    renderMissions();
-    renderRoleSelects();
-    renderParticipantsSelects();
-    loadProfile();
-
-    // Initialiser les event listeners
     initEventListeners();
     initFormHandlers();
 });

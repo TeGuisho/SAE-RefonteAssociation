@@ -25,7 +25,7 @@ class UserQuery extends QueryObject{
             V.gen_id,
             V.adr_id,
             P.prf_name
-        FROM volunteer V
+        FROM VOLUNTEER V
         LEFT JOIN profession P ON P.prf_id = V.prf_id
         WHERE V.vol_email = :email
     ");

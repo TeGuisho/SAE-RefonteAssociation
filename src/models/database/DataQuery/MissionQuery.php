@@ -18,6 +18,7 @@ class MissionQuery extends QueryObject
             MISSION.MIS_NAME,
             MISSION.MIS_CREATED_AT,
             MISSION.MIS_MAX_VOLUNTEER,
+            MISSiON.MIS_DES,
             S.STA_NAME,
             C.CAT_NAME
         FROM MISSION
@@ -38,6 +39,7 @@ class MissionQuery extends QueryObject
             title: $rows["MIS_NAME"],
             createdAt: $rows["MIS_CREATED_AT"],
             maxVol: $rows["MIS_MAX_VOLUNTEER"],
+            description: $rows["MIS_DES"],
             status: $rows["STA_NAME"],
             category: $rows["CAT_NAME"],
         );

@@ -8,10 +8,9 @@
                  HEADER - Titre et actions principales
                  ======================================== -->
             <header class="admin-header">
-                <h1>Dashboard</h1>
+                <img onclick="location.href='/'" style="cursor: pointer" src="/assets/img/fage.png">
                 <div class="header-actions">
-                    <span class="admin-name">Admin</span>
-                    <a href="logout.php" class="btn-logout">Déconnexion</a>
+                    <a href="/" class="btn-logout">Logout</a>
                 </div>
             </header>
 
@@ -20,13 +19,13 @@
                  Permet de basculer entre: Utilisateurs, Profil, Missions
                  ======================================== -->
             <nav class="admin-tabs">
-                <?php if (!empty($user) && $user->hasRole('Root')): ?>
+                <?php if (!empty($user) && $user->hasRole('ROOT')): ?>
                     <button class="tab-btn active" data-section="users">Gestion des Utilisateurs</button>
                 <?php endif; ?>
 
                 <button class="tab-btn" data-section="profile">Mon Profil</button>
 
-                <?php if (!empty($user) && $user->hasRole('Root')): ?>
+                <?php if (!empty($user) && $user->hasRole('ROOT')): ?>
                     <button class="tab-btn" data-section="missions">Gestion des Missions</button>
                 <?php endif; ?>
 
@@ -42,7 +41,7 @@
                      SECTION: GESTION DES UTILISATEURS
                      Affichage en cartes avec recherche et actions CRUD
                      ======================================== -->
-                <?php if (!empty($user) && $user->hasRole('Root')): ?> :?>
+                <?php if (!empty($user) && $user->hasRole('ROOT')): ?>
 
                 <section id="users-section" class="admin-section active">
                     <div class="content-header">
@@ -79,7 +78,7 @@
                 <div class="profile-container">
                     <div class="profile-card">
                         <form action="actions/update_profile.php" method="POST" class="user-form">
-                            <h3 style="margin-bottom: 20px; color: #667eea;">Informations personnelles</h3>
+                            <h3 style="margin-bottom: 20px; color: rgb(0 158 197);">Informations personnelles</h3>
 
                             <div class="form-group">
                                 <label for="profile-civilite">Civilité *</label>
@@ -122,7 +121,7 @@
                                 </select>
                             </div>
 
-                            <h3 style="margin: 30px 0 20px; color: #667eea;">Adresse</h3>
+                            <h3 style="margin: 30px 0 20px; color: rgb(0 158 197);">Adresse</h3>
 
                             <div class="form-group">
                                 <label for="profile-adresse">Adresse</label>
@@ -139,7 +138,7 @@
                                 <input type="text" id="profile-pays" name="pays">
                             </div>
 
-                            <h3 style="margin: 30px 0 20px; color: #667eea;">Autres informations</h3>
+                            <h3 style="margin: 30px 0 20px; color: rgb(0 158 197);">Autres informations</h3>
 
                             <div class="form-group">
                                 <label for="profile-profession">Profession</label>
@@ -152,7 +151,7 @@
                             </div>
 
                             <!-- Section sécurité: changement de mot de passe -->
-                            <h3 style="margin: 30px 0 20px; color: #667eea;">Sécurité</h3>
+                            <h3 style="margin: 30px 0 20px; color: rgb(0 158 197);">Sécurité</h3>
 
                             <div class="form-group">
                                 <label for="profile-current-password">Mot de passe actuel</label>
@@ -219,11 +218,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="add-mission-participants">Participants</label>
-                    <select id="add-mission-participants" name="participants[]" multiple>
-                        <!-- Options générées dynamiquement par JavaScript -->
-                    </select>
-                    <small>Maintenez Ctrl (Cmd sur Mac) pour sélectionner plusieurs participants</small>
+                    <label for="add-mission-name">Max équipes *</label>
+                    <input type="text" id="add-mission-max" name="max" required>
                 </div>
 
                 <div class="form-actions">
@@ -255,14 +251,6 @@
                 <div class="form-group">
                     <label for="edit-mission-description">Description *</label>
                     <textarea id="edit-mission-description" name="description" rows="4" required></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="edit-mission-participants">Participants</label>
-                    <select id="edit-mission-participants" name="participants[]" multiple>
-                        <!-- Options générées dynamiquement par JavaScript -->
-                    </select>
-                    <small>Maintenez Ctrl (Cmd sur Mac) pour sélectionner plusieurs participants</small>
                 </div>
 
                 <div class="form-actions">
@@ -512,6 +500,15 @@
         </div>
     </div>
 
+    <div id="currentUserDiv" value=""></div>
+    <script>
+        // Injecter la valeur PHP dans une variable JS
+        const userCurrentPHP = <?php echo json_encode($_SESSION['user']); ?>;
+        document.getElementById("currentUserDiv").setAttribute('value', userCurrentPHP["id"]);
+
+    </script>
+
     <!-- Chargement du script JavaScript principal -->
     <script src="/assets/js/dashboard.js"></script>
+
 </section>

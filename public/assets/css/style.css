@@ -2186,7 +2186,6 @@ footer a:hover {
 .dash-user {
   margin: 40px 20px 30px;
   height: 60px;
-  font-family: "Montserrat", sans-serif;
 }
 
 .dashboard-content {
@@ -2194,7 +2193,6 @@ footer a:hover {
   flex-flow: column wrap;
   align-items: center;
   width: 100%;
-  font-family: "Poppins", sans-serif;
 }
 
 .divided-dash {
@@ -2260,7 +2258,6 @@ footer a:hover {
    ======================================== */
 
 .body-dashboard {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   background: #f5f5f5;
   min-height: 100vh;
   color: #333;
@@ -2289,7 +2286,7 @@ footer a:hover {
 }
 
 .admin-header h1 {
-  color: #667eea;
+  color: #rgb(0 158 197);
   font-size: 28px;
   font-weight: 700;
 }
@@ -2306,8 +2303,8 @@ footer a:hover {
 }
 
 .btn-logout {
-  background: #ef4444;
-  color: white;
+  background: rgb(0 158 197);
+  color: white !important;
   padding: 8px 20px;
   border-radius: 6px;
   text-decoration: none;
@@ -2316,7 +2313,7 @@ footer a:hover {
 }
 
 .btn-logout:hover {
-  background: #dc2626;
+  background: #7186d5;
 }
 
 /* ========================================
@@ -2361,7 +2358,7 @@ footer a:hover {
 }
 
 .btn-primary {
-  background: #667eea;
+  background: rgb(0 158 197);
   color: white;
 }
 
@@ -2413,7 +2410,7 @@ footer a:hover {
 
 #searchInput:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: rgb(0 158 197);
 }
 
 /* ========================================
@@ -2684,7 +2681,7 @@ footer a:hover {
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: rgb(0 158 197);
 }
 
 .form-group select {
@@ -2741,13 +2738,13 @@ footer a:hover {
 }
 
 .tab-btn:hover {
-  color: #667eea;
+  color: rgb(0 158 197);
   background: #f3f4f6;
 }
 
 .tab-btn.active {
-  color: #667eea;
-  border-bottom-color: #667eea;
+  color: rgb(0 158 197);
+  border-bottom-color: rgb(0 158 197);
 }
 
 /* ========================================
@@ -2858,7 +2855,7 @@ footer a:hover {
 .participant-badge {
   display: inline-block;
   padding: 6px 12px;
-  background: #667eea;
+  background: rgb(0 158 197);
   color: white;
   border-radius: 20px;
   font-size: 12px;
@@ -2978,7 +2975,7 @@ footer a:hover {
 }
 
 .user-card-header {
-  background: #667eea;
+  background: rgb(0 158 197);
   padding: 20px;
   display: flex;
   justify-content: space-between;
@@ -3010,6 +3007,7 @@ footer a:hover {
 
 .user-card-header .badge {
   background: rgba(255, 255, 255, 0.95);
+  color: black;
   padding: 6px 14px;
 }
 

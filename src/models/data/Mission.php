@@ -9,6 +9,7 @@ class Mission implements \JsonSerializable{
         private string $title,
         private string $createdAt,
         private int $maxVol,
+        private string $description,
         private string $status,
         private ?string $category = ''
     ) {}
@@ -29,6 +30,10 @@ class Mission implements \JsonSerializable{
         return $this->status;
     }
 
+    public function getDescription(): string {
+        return $this->description;
+    }
+
     public function getCategory(): string {
         return $this->category;
     }
@@ -39,6 +44,7 @@ class Mission implements \JsonSerializable{
             'title' => $this->title,
             'createdAt' => $this->createdAt,
             'maxVol' => $this->maxVol,
+            'description' => $this->description,
             'status' => $this->status,
             'category' => $this->category,
         ];
