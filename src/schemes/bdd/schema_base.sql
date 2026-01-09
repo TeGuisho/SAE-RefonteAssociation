@@ -163,6 +163,7 @@ CREATE TABLE MISSION(
                         mis_name VARCHAR(100) NOT NULL,
                         mis_created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
                         mis_max_volunteer INT,
+                        mis_des TEXT,
 
     -- // FOREIGN
 

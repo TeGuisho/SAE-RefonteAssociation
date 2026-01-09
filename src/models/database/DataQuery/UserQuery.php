@@ -142,15 +142,15 @@ class UserQuery extends QueryObject{
     public function addUser(User $user) : ?User {
         $stmt = $this->pdo->prepare("CALL CREATE_NEW_USER(:email, :lastname, :firstname, :birthdate, :mdp, :phone, :gender)");
         $stmt->execute([
-            ":email" =>$user->email,
-            ":lastname" => $user->lastName,
-            ":firstname" => $user->firstName,
-            ":birthdate" => $user->birthDate,
-            ":mdp" => $user->pwd,
-            ":phone" => $user->phone,
-            ":gender" => $user->gender
+            ":email" =>$user->getEmail(),
+            ":lastname" => $user->getLastName(),
+            ":firstname" => $user->getFirstName(),
+            ":birthdate" => $user->getBirthDate(),
+            ":mdp" => $user->getHash(),
+            ":phone" => $user->getPhone(),
+            ":gender" => $user->getGender()
         ]);
-        return $this->getUser($user->email);
+        return $this->getUser($user->getEmail());
     }
 
 

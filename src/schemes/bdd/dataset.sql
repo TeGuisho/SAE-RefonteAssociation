@@ -67,6 +67,9 @@ INSERT INTO tag(tag_name) VALUES
 INSERT INTO STATUS(sta_name) VALUES ('En cours'), ('Terminé'), ('Annulé');
 
 INSERT INTO page (pag_name, pgc_id) VALUES ('Exemple', 1);
+INSERT INTO MISSION (MIS_NAME, mis_max_volunteer,mis_des, sta_id) VALUES ('Collecte des fonds 2024', 20, 'Organisation d''évènements pour collecter des fonds pour l''association.', 1),
+                                                                         ('Formation des bénévoles', 5, 'Programme de formation pour intégrer et former les nouveaux bénévoles.', 1 ),
+                                                                         ('Audit financier annuel', 4, 'Révision complète des comptes de l''association pour l''exerice en cours.', 1);
 
 INSERT INTO address  (adr_name, cty_id) VALUES ('2Bis rue de la Faisanderie', 2);
 UPDATE volunteer SET adr_id = 1 WHERE vol_id = 1;
