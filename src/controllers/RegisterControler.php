@@ -1,76 +1,20 @@
 <?php
 
 namespace Sae\Fage\controllers;
-
 use Sae\Fage\models\data\User;
 use Sae\Fage\models\database\DataQuery\UserQuery;
 
-class LoginController extends Controller {
-
+class RegisterControler extends Controller
+{
     private UserQuery $query;
-
-    public function __construct() {
+    public function __construct()
+    {
         parent::__construct();
         $this->query = new UserQuery();
-
-    }
-    public function login() : void {
-        $data = [
-            "errors" => $_SESSION["errors"] ?? [],
-            "gender" => $this->query->getAllGenders(),
-            "success" => $_SESSION["success"] ?? '',
-            "user"=> $_SESSION["user"] ?? '',
-        ];
-
-        $this->viewNoComponent("login", $data);
     }
 
-    public function connect(): void {
-        unset($_SESSION['errors'], $_SESSION['success'], $_SESSION['old']);
-
-        $email = trim($_POST['email'] ?? '');
-        $password = trim($_POST['password'] ?? '');
-
-        $errors = [];
-
-        // Récupération de l'utilisateur
-        $user = $this->query->getUser($email);
-
-        if ($user === null) {
-            $errors['login_error'] = "Email ou ";
-        } elseif (!password_verify($password, $user->pwd)) {
-            // Vérification du mot de passe
-
-            $errors['login_error'] = "Email ou mot de passe incorrect. :$user->pwd";
-        }
-
-        // Si erreurs, redirection vers login
-        if (!empty($errors)) {
-            $_SESSION['errors'] = $errors;
-            $_SESSION['old'] = ['email' => $email];
-            header("Location: /login");
-            exit;
-        }
-
-        // Connexion réussie
-        $_SESSION['user'] = $user;
-        header("Location: /dashboard");
-        exit;
-    }
-
-    public function register() : void {
-        $data = [
-            "errors" => $_SESSION["errors"] ?? [],
-            "gender" => $this->query->getAllGenders(),
-            "success" => $_SESSION["success"] ?? '',
-        ];
-
-        unset($_SESSION["errors"], $_SESSION["success"], $_SESSION["old"]);
-
-        $this->viewNoComponent("inscription", $data);
-    }
-
-    public function createUser(): void {
+    public function handle(): void
+    {
         $email = filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
         $firstname = trim($_POST['firstname'] ?? '');
         $lastname = trim($_POST['lastname'] ?? '');
@@ -139,6 +83,4 @@ class LoginController extends Controller {
         header("Location: /inscription");
         exit;
     }
-
-
 }

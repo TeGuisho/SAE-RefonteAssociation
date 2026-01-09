@@ -8,15 +8,17 @@ require __DIR__.'/../vendor/autoload.php';
 
 use Sae\Fage\Router;
 use Sae\Fage\controllers\{
-    LoginController,
     NewsletterViewController,
-    NewsletterSubscribeController
+    NewsletterSubscribeController,
+    PageController,
+    StaticController,
+
+    LoginViewController,
+    RegisterViewController,
+    RegisterControler,
+    LoginConnectionController
 };
-// Static
-use Sae\Fage\controllers\StaticController;
-// Dynamic
-use Sae\Fage\controllers\NewsController;
-use \Sae\Fage\controllers\PageController;
+
 // Exception
 use Sae\Fage\models\exception\UserAlreadyExist;
 
@@ -35,17 +37,20 @@ try {
     $router->get('/dashboard', StaticController::class, 'dashboard');
 
     // Nécessité d'avoir un contrôleur qui a un accès à la base de données.
-    $router->get('/newsletter', NewsletterViewController::class, 'form'); // Abonnement à la newsletter
-    $router->post('/newsletter/subscribe', NewsletterSubscribeController::class, 'subscribe');
+    $router->get('/newsletter', NewsletterViewController::class); // Abonnement à la newsletter
+    $router->post('/newsletter/subscribe', NewsletterSubscribeController::class);
 
-    $router->get('/donation', \Sae\Fage\controllers\DonationController::class, 'form');
-    $router->post('/donation/submit', \Sae\Fage\controllers\DonationController::class, 'submit');
+    $router->get('/donation', \Sae\Fage\controllers\DonationController::class);
+    $router->post('/donation/submit', \Sae\Fage\controllers\DonationController::class);
 
-    $router->get('/login', LoginController::class, 'login');
-    $router->post('/login/callback', LoginController::class, 'connect');
+    $router->get('/login', LoginViewController::class);
+    $router->post('/login/callback', LoginConnectionController::class);
 
-    $router->get('/inscription', LoginController::class, 'register');
-    $router->post('/inscription/callback', LoginController::class, 'createUser');
+    $router->get('/inscription', RegisterViewController::class);
+    $router->post('/inscription/callback', RegisterControler::class);
+
+
+
     $router->get('/api/users', \Sae\Fage\controllers\GetUsersController::class, 'handle');
 
     $router->get('/pages/{pageId}', PageController::class, 'show'); // Il y a plusieurs 2 paramètres à cette méthode
