@@ -6,7 +6,7 @@ use Sae\Fage\models\Auth;
 use Sae\Fage\models\data\JSONResponse;
 use Sae\Fage\models\database\DataQuery\UserQuery;
 
-class GetUsersController extends ApiController {
+class GetUsersController implements ApiController {
 
     private UserQuery $userQuery;
     public function __construct() {

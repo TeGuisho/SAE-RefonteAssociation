@@ -2,7 +2,7 @@
 
 namespace Sae\Fage\controllers;
 
-abstract class Controller {
+abstract class Controller implements IController{
     public function __construct() {}
 
     protected function view (string $view, array $data = []) : void {

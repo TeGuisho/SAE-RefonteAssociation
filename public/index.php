@@ -6,8 +6,12 @@ error_reporting(E_ALL);
 
 require __DIR__.'/../vendor/autoload.php';
 
-use Sae\Fage\controllers\LoginController;
 use Sae\Fage\Router;
+use Sae\Fage\controllers\{
+    LoginController,
+    NewsletterViewController,
+    NewsletterSubscribeController
+};
 // Static
 use Sae\Fage\controllers\StaticController;
 // Dynamic
@@ -31,8 +35,8 @@ try {
     $router->get('/dashboard', StaticController::class, 'dashboard');
 
     // Nécessité d'avoir un contrôleur qui a un accès à la base de données.
-    $router->get('/newsletter', NewsController::class, 'form'); // Abonnement à la newsletter
-    $router->post('/newsletter/subscribe', NewsController::class, 'subscribe');
+    $router->get('/newsletter', NewsletterViewController::class, 'form'); // Abonnement à la newsletter
+    $router->post('/newsletter/subscribe', NewsletterSubscribeController::class, 'subscribe');
 
     $router->get('/donation', \Sae\Fage\controllers\DonationController::class, 'form');
     $router->post('/donation/submit', \Sae\Fage\controllers\DonationController::class, 'submit');

@@ -2,9 +2,7 @@
 namespace Sae\Fage\controllers;
 use Sae\Fage\models\data\JSONResponse;
 
-abstract class ApiController implements IApiController {
+interface ApiController  {
 
-    public function handle() : JSONResponse {
-        return new JSONResponse([]);
-    }
+    public function handle() : JSONResponse;
 }

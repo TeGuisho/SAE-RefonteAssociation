@@ -5,19 +5,17 @@ use Sae\Fage\models\data\JSONResponse;
 class Router {
     private array $routes = [];
 
-    public function get(string $path, string $controller, string $action) : void {
+    public function get(string $path, string $controller) : void {
         $this->routes['GET'][] = [
             'path' => $path,
             'controller' => $controller,
-            'action' => $action
         ];
     }
 
-    public function post(string $path, string $controller, string $action): void {
+    public function post(string $path, string $controller): void {
         $this->routes['POST'][] = [
             'path' => $path,
             'controller' => $controller,
-            'action' => $action
         ];
     }
 
@@ -33,9 +31,8 @@ class Router {
                 $params = array_filter($matches, fn($key) => is_string($key), ARRAY_FILTER_USE_KEY);
 
                 $controller = $route['controller'];
-                $action = $route['action'];
 
-                $result = call_user_func_array([new $controller, $action], $params);
+                $result = call_user_func_array([new $controller, 'handle'], $params);
 
                 if ($result instanceof JSONResponse) {
                     $result->send();
