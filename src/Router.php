@@ -1,6 +1,6 @@
 <?php
 namespace Sae\Fage;
-use RuntimeException;
+use Sae\Fage\models\data\JSONResponse;
 
 class Router {
     private array $routes = [];
@@ -35,9 +35,17 @@ class Router {
                 $controller = $route['controller'];
                 $action = $route['action'];
 
-                call_user_func_array([new $controller, $action], $params);
+                $result = call_user_func_array([new $controller, $action], $params);
+
+                if ($result instanceof JSONResponse) {
+                    $result->send();
+                    return;
+                }
             }
         }
+        http_response_code(404);
+        header('Content-Type: application/json');
+        echo json_encode(['error' => 'No route match']);
     }
 
     public function convertToRegex(string $path) : string {

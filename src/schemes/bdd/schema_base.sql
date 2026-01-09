@@ -21,6 +21,14 @@ CREATE TABLE CITY (
                       FOREIGN KEY (ctr_id) REFERENCES country(ctr_id) ON DELETE SET NULL
 );
 
+CREATE TABLE ADDRESS (
+                    adr_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                    adr_name VARCHAR(512),
+    -- // FOREIGN
+                    cty_id INT NOT NULL,
+                    FOREIGN KEY (cty_id) REFERENCES CITY(cty_id)
+);
+
 CREATE TABLE PROFESSION (
                             prf_id INT NOT NULL  AUTO_INCREMENT PRIMARY KEY,
                             prf_name VARCHAR(100) UNIQUE
@@ -50,11 +58,11 @@ CREATE TABLE VOLUNTEER (
 
     -- // FOREIGN
 
-                           cty_id INT,
+                           adr_id INT,
                            prf_id INT,
                            gen_id INT NOT NULL,
 
-                           FOREIGN KEY (cty_id) REFERENCES city(cty_id) ON DELETE SET NULL,
+                           FOREIGN KEY (adr_id) REFERENCES ADDRESS(adr_id) ON DELETE SET NULL,
                            FOREIGN KEY (prf_id) REFERENCES profession(prf_id) ON DELETE SET NULL,
                            FOREIGN KEY (gen_id) REFERENCES gender(gen_id)
 );

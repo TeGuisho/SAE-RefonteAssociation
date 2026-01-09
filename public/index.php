@@ -20,6 +20,7 @@ $router = new Router();
 session_start();
 
 try {
+
     $router->get('/', StaticController::class, 'home');
     $router->get('/search', StaticController::class, 'search');
     $router->get('/help', StaticController::class, 'help');
@@ -41,10 +42,14 @@ try {
 
     $router->get('/inscription', LoginController::class, 'register');
     $router->post('/inscription/callback', LoginController::class, 'createUser');
+    $router->get('/api/users', \Sae\Fage\controllers\GetUsersController::class, 'handle');
 
     $router->get('/pages/{pageId}', PageController::class, 'show'); // Il y a plusieurs 2 paramètres à cette méthode
+
     // DON
     // ArticleSSS
+    // Envoie de JSON
+
 
 } catch (UserAlreadyExist $e ) {
     // Page d'erreur pour le duplicat d'un utilisateur
