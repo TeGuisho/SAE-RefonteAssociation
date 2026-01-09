@@ -30,7 +30,7 @@ class LoginConnectionController extends Controller {
 
         if ($user === null) {
             $errors['login_error'] = "Email ou mot de passe incorrect.";
-        } elseif (!password_verify($password, $user->pwd)) {
+        } elseif (!password_verify($password, $user->getPwd())) {
             $errors['login_error'] = "Email ou mot de passe incorrect.";
         }
 
