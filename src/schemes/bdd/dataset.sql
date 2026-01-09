@@ -49,7 +49,8 @@ INSERT INTO operation_role (rol_name) VALUES
                                           ('Accueil'),
                                           ('Photographe / Vidéo'),
                                           ('Manutentionnaire'),
-                                          ('Animateur');
+                                          ('Animateur'),
+                                          ('Benevole');
 
 INSERT INTO page_category(pgc_name) VALUES
                                         ('Association'),

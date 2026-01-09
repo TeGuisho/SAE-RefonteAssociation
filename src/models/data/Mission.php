@@ -9,8 +9,8 @@ class Mission {
         private string $title,
         private string $createdAt,
         private int $maxVol,
-        private int $status,
-        private string $category
+        private string $status,
+        private ?string $category = ''
     ) {}
 
     public function getId(): int {
