@@ -30,7 +30,7 @@
               <a id="evenementsA" class="nav__link">Evenements</a>
               <a id="formationsA" class="nav__link">Formations</a>
               <a id="actualitesA" class="nav__link">Actualités et Presses</a>
-              <a class="nav__link_click" href="don.html">Soutenez-nous</a>
+              <a class="nav__link_click" href="/donation">Soutenez-nous</a>
               <a class="nav__link_click" href="/newsletter">Newsletter</a>
             </ul>
           </div>
@@ -43,11 +43,12 @@
     <div class="sousMenu" id="laFage">
       <div>
         <h4>La FAGE</h4>
-        <a href="/index.html">Qui sommes-nous ?</a>
-        <a href="/don.html">Nous faire un don</a>
-        <a href="/forum.html">Notre forum</a>
-        <a href="/besoin-de-discuter.html">Besoin de discuter</a>
-        <a href="/faq.html">La FAQ</a>
+        <a href="/">Qui sommes-nous ?</a>
+        <a href="/donation">Nous faire un don</a>
+        <a href="/pages/1">Notre forum</a>
+        <a href="/help">Besoin de discuter</a>
+        <a href="/faq">La FAQ</a>
+          <a href="/partners">Nos partenaires</a>
       </div>
       <div>
         <h4>Nos Idées</h4>
@@ -71,7 +72,7 @@
     <div class="sousMenu" id="evenements">
       <div>
         <h4>Évenements</h4>
-        <a href="/index.html">Qui sommes-nous ?</a>
+        <a href="/">Qui sommes-nous ?</a>
         <a href="#">La gouernance</a>
         <a href="#">L'équipe nationale</a>
         <a href="#">Nos membres</a>
@@ -99,7 +100,7 @@
     <div class="sousMenu" id="formations">
       <div>
         <h4>Formations</h4>
-        <a href="/index.html">Qui sommes-nous ?</a>
+        <a href="/">Qui sommes-nous ?</a>
         <a href="#">La gouernance</a>
         <a href="#">L'équipe nationale</a>
         <a href="#">Nos membres</a>

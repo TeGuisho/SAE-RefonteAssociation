@@ -111,5 +111,8 @@ VALUES
     (3, 'manon.fournier@gmail.com', 'Fournier', 'Manon', '2000-06-19', 690123456, 'passwordManon', NULL, 1),
 
     (1, 'alexandre.girard@gmail.com', 'Girard', 'Alexandre', '1994-08-25', 601234567, 'passwordAlexandre', NULL, 1);
+
+
+
 UPDATE volunteer SET adr_id = 1 WHERE vol_id = 1;
-# INSERT INTO volunteer_position VALUES (11, 9); ## Si on veut ajouter un rôle root
+INSERT INTO volunteer_position VALUES (1, 9); ## Si on veu ajouter un rôle roott
