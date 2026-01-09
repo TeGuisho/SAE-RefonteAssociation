@@ -1,0 +1,37 @@
+<?php
+
+namespace Sae\Fage\models\data;
+
+
+class Mission {
+    public function __construct(
+        private int $id,
+        private string $title,
+        private string $createdAt,
+        private int $maxVol,
+        private int $status,
+        private string $category
+    ) {}
+
+    public function getId(): int {
+        return $this->id;
+    }
+    public function getTitle(): string {
+        return $this->title;
+    }
+    public function getCreatedAt(): string {
+        return $this->createdAt;
+    }
+    public function getMaxVol(): int {
+        return $this->maxVol;
+    }
+    public function getStatus(): int {
+        return $this->status;
+    }
+
+    public function getCategory(): string {
+        return $this->category;
+    }
+
+
+}

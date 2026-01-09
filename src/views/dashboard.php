@@ -3,59 +3,68 @@
          CONTENEUR PRINCIPAL DU PANEL ADMIN
          Contient: Header, Navigation, Sections (Utilisateurs, Profil, Missions)
          ======================================== -->
-
-    <div class="admin-container">
-        <!-- ========================================
-             HEADER - Titre et actions principales
-             ======================================== -->
-        <header class="admin-header">
-            <h1>Dashboard</h1>
-            <div class="header-actions">
-                <span class="admin-name">Admin</span>
-                <a href="logout.php" class="btn-logout">Déconnexion</a>
-            </div>
-        </header>
-
-        <!-- ========================================
-             NAVIGATION PAR ONGLETS
-             Permet de basculer entre: Utilisateurs, Profil, Missions
-             ======================================== -->
-        <nav class="admin-tabs">
-            <button class="tab-btn active" data-section="users">Gestion des Utilisateurs</button>
-            <button class="tab-btn" data-section="profile">Mon Profil</button>
-            <button class="tab-btn" data-section="missions">Gestion des Missions</button>
-        </nav>
-
-        <!-- ========================================
-             CONTENU PRINCIPAL
-             Contient toutes les sections: Utilisateurs, Profil, Missions
-             Une seule section active à la fois (class="active")
-             ======================================== -->
-        <main class="admin-main">
+        <div class="admin-container">
             <!-- ========================================
-                 SECTION: GESTION DES UTILISATEURS
-                 Affichage en cartes avec recherche et actions CRUD
+                 HEADER - Titre et actions principales
                  ======================================== -->
-            <section id="users-section" class="admin-section active">
-                <div class="content-header">
-                    <h2>Gestion des membres</h2>
-                    <button class="btn btn-primary" id="btn-add-user">
-                        <span class="icon">+</span> Ajouter un membre
-                    </button>
+            <header class="admin-header">
+                <h1>Dashboard</h1>
+                <div class="header-actions">
+                    <span class="admin-name">Admin</span>
+                    <a href="logout.php" class="btn-logout">Déconnexion</a>
                 </div>
+            </header>
 
-                <!-- Barre de recherche multi-critères (nom, email, tel, rôle, etc.) -->
-                <div class="search-container">
-                    <input type="text" id="searchInput" placeholder="Rechercher un membre...">
-                </div>
+            <!-- ========================================
+                 NAVIGATION PAR ONGLETS
+                 Permet de basculer entre: Utilisateurs, Profil, Missions
+                 ======================================== -->
+            <nav class="admin-tabs">
+                <?php if (!empty($user) && $user->hasRole('Root')): ?>
+                    <button class="tab-btn active" data-section="users">Gestion des Utilisateurs</button>
+                <?php endif; ?>
 
-                <!-- Conteneur des cartes utilisateurs (générées dynamiquement) -->
-                <div class="table-container">
-                    <div class="users-cards-container" id="usersCardsContainer">
-                        <!-- Les utilisateurs seront générés dynamiquement par JavaScript via renderUsers() -->
+                <button class="tab-btn" data-section="profile">Mon Profil</button>
+
+                <?php if (!empty($user) && $user->hasRole('Root')): ?>
+                    <button class="tab-btn" data-section="missions">Gestion des Missions</button>
+                <?php endif; ?>
+
+            </nav>
+
+            <!-- ========================================
+                 CONTENU PRINCIPAL
+                 Contient toutes les sections: Utilisateurs, Profil, Missions
+                 Une seule section active à la fois (class="active")
+                 ======================================== -->
+            <main class="admin-main">
+                <!-- ========================================
+                     SECTION: GESTION DES UTILISATEURS
+                     Affichage en cartes avec recherche et actions CRUD
+                     ======================================== -->
+                <?php if (!empty($user) && $user->hasRole('Root')): ?> :?>
+
+                <section id="users-section" class="admin-section active">
+                    <div class="content-header">
+                        <h2>Gestion des membres</h2>
+                        <button class="btn btn-primary" id="btn-add-user">
+                            <span class="icon">+</span> Ajouter un membre
+                        </button>
                     </div>
-                </div>
-            </section>
+
+                    <!-- Barre de recherche multi-critères (nom, email, tel, rôle, etc.) -->
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Rechercher un membre...">
+                    </div>
+
+                    <!-- Conteneur des cartes utilisateurs (générées dynamiquement) -->
+                    <div class="table-container">
+                        <div class="users-cards-container" id="usersCardsContainer">
+                            <!-- Les utilisateurs seront générés dynamiquement par JavaScript via renderUsers() -->
+                        </div>
+                    </div>
+                </section>
+            <?php endif; ?>
 
             <!-- ========================================
                  SECTION: MON PROFIL

@@ -19,7 +19,6 @@ class StaticController extends Controller {
         $view = $params['view'] ?? 'home';
         if (!in_array($view, $this->whitelist)) {
             // TODO message d'erreur
-            header("HTTP/1.0 403 Forbidden");
             exit;
         }
 

@@ -1,72 +1,74 @@
-insert into country (ctr_name) values
-                                   ('france'),
-                                   ('royaume-uni'),
-                                   ('états-unis'),
-                                   ('allemagne'),
-                                   ('espagne'),
-                                   ('italie'),
-                                   ('japon'),
-                                   ('chine'),
-                                   ('vietnam');
+INSERT INTO country (ctr_name) VALUES
+                                   ('France'),
+                                   ('Royaume-Uni'),
+                                   ('États-Unis'),
+                                   ('Allemagne'),
+                                   ('Espagne'),
+                                   ('Italie'),
+                                   ('Japon'),
+                                   ('Chine'),
+                                   ('Vietnam');
 
-insert into city (cty_name, cty_postal_code, ctr_id) values
-                                                         ('paris', 75000, 1),
-                                                         ('sartrouville', 78500, 1),
-                                                         ('maison-lafitte', 78600, 1),
-                                                         ('lyon', 69123, 1),
-                                                         ('bordeaux', 33063, 1),
-                                                         ('rennes', 35238, 1);
+INSERT INTO city (cty_name, cty_postal_code, ctr_id) VALUES
+                                                         ('Paris', 75000, 1),
+                                                         ('Sartrouville', 78500, 1),
+                                                         ('Maison-Lafitte', 78600, 1),
+                                                         ('Lyon', 69123, 1),
+                                                         ('Bordeaux', 33063, 1),
+                                                         ('Rennes', 35238, 1);
 
-insert into gender (gen_name) values
-                                  ('homme'),
-                                  ('femme'),
-                                  ('non défini');
+INSERT INTO gender (gen_name) VALUES
+                                  ('Homme'),
+                                  ('Femme'),
+                                  ('Non Défini');
 
-insert into contact_object (con_name) values
-                                          ('question sur l''adhésion : renseignements sur les tarifs et modalités d''inscription'),
-                                          ('presse : demande d''interview ou informations pour un article'),
-                                          ('don : "question concernant un don ou un reçu fiscal"'),
-                                          ('partenariat : proposition de collaboration ou mécénat'),
-                                          ('autre : demande d''information générale');
+INSERT INTO contact_object (con_name) VALUES
+                                          ('Question sur l''adhésion : Renseignements sur les tarifs et modalités d''inscription'),
+                                          ('Presse : Demande d''interview ou informations pour un article'),
+                                          ('Don : "Question concernant un don ou un reçu fiscal"'),
+                                          ('Partenariat : Proposition de collaboration ou mécénat'),
+                                          ('Autre : Demande d''information générale');
 
-insert into fage_position (pos_name, pos_description) values
-                                                          ('président', 'supervision générale, définition des priorités et validation des décisions.'),
-                                                          ('secrétaire', 'coordination des groupes, suivi des partenaires et gestion des communications.'),
-                                                          ('responsable référent', 'organisation et logistique des événements et suivi des médias.'),
-                                                          ('responsable événements', 'suivi des partenariats, conventions, subventions et donateurs.'),
-                                                          ('responsable financements', 'suivi des partenariats, conventions, subventions et donateurs.'),
-                                                          ('chargé de statistiques', 'organisation et logistique des événements et suivi des médias.'),
-                                                          ('bénévole référent', 'organisation et logistique des événements et suivi des médias.'),
-                                                          ('administrateur', 'administration du système'),
-                                                          ('root', 'le super utilisateur avec tous les droits');
+INSERT INTO fage_position (pos_name, pos_description) VALUES
+                                                          ('Président', 'Supervision générale, définition des priorités et validation des décisions.'),
+                                                          ('Secrétaire', 'Coordination des groupes, suivi des partenaires et gestion des communications.'),
+                                                          ('Responsable Référent', 'Organisation et logistique des événements et suivi des médias.'),
+                                                          ('Responsable Événements', 'Suivi des partenariats, conventions, subventions et donateurs.'),
+                                                          ('Responsable Financements', 'Suivi des partenariats, conventions, subventions et donateurs.'),
+                                                          ('Chargé de Statistiques', 'Organisation et logistique des événements et suivi des médias.'),
+                                                          ('Bénévole Référent', 'Organisation et logistique des événements et suivi des médias.'),
+                                                          ('Administrateur', 'Administration du système'),
+                                                          ('Root', 'Le super utilisateur avec tous les droits');
 
-insert into operation_role (rol_name) values
-                                          ('responsable référent'),
-                                          ('trieur'),
-                                          ('transporteur'),
-                                          ('chargé de stockage'),
-                                          ('logistique repas'),
-                                          ('accueil'),
-                                          ('photographe / vidéo'),
-                                          ('manutentionnaire'),
-                                          ('animateur');
+INSERT INTO operation_role (rol_name) VALUES
+                                          ('Responsable référent'),
+                                          ('Trieur'),
+                                          ('Transporteur'),
+                                          ('Chargé de stockage'),
+                                          ('Logistique repas'),
+                                          ('Accueil'),
+                                          ('Photographe / Vidéo'),
+                                          ('Manutentionnaire'),
+                                          ('Animateur');
 
-insert into page_category(pgc_name) values
-                                        ('association'),
-                                        ('événements'),
-                                        ('missions'),
-                                        ('actualités');
+INSERT INTO page_category(pgc_name) VALUES
+                                        ('Association'),
+                                        ('Événements'),
+                                        ('Missions'),
+                                        ('Actualités');
 
-insert into tag(tag_name) values
+INSERT INTO tag(tag_name) VALUES
                               ('scolaire'),
                               ('soutien'),
                               ('campagne'),
                               ('interview');
 
-insert into page (pag_name, pgc_id) values ('exemple', 1);
+INSERT INTO STATUS(sta_name) VALUES ('En cours'), ('Terminé'), ('Annulé');
 
-insert into address  (adr_name, cty_id) values ('2bis rue de la faisanderie', 2);
-update volunteer set adr_id = 1 where vol_id = 1;
-# insert into volunteer_position values (1, 9); // si on veut ajouter un rôle root
+INSERT INTO page (pag_name, pgc_id) VALUES ('Exemple', 1);
+
+INSERT INTO address  (adr_name, cty_id) VALUES ('2Bis rue de la Faisanderie', 2);
+UPDATE volunteer SET adr_id = 1 WHERE vol_id = 1;
+# INSERT INTO volunteer_position VALUES (1, 9); // Si on veut ajouter un rôle root
 
 
