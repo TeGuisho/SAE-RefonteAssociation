@@ -297,25 +297,25 @@
                 <h3>Ajouter un membre</h3>
                 <span class="close" data-close="addModal">&times;</span>
             </div>
-            <form action="actions/add_user.php" method="POST" class="user-form">
+            <form action="/dashboard/add-user" method="POST" class="user-form">
                 <div class="form-group">
                     <label for="add-civilite">Civilité *</label>
                     <select id="add-civilite" name="civilite" required>
-                        <option value="">Sélectionner</option>
-                        <option value="M.">M.</option>
-                        <option value="Mme">Mme</option>
-                        <option value="Autre">Autre</option>
+                        <option disabled selected>Civilité</option>
+                        <?php if (!empty($gender)) : foreach ($gender as $g) : ?>
+                            <option value="<?= (int)$g["GEN_ID"]?>"><?= $g["GEN_NAME"]?></option>
+                        <?php endforeach; endif; ?>
                     </select>
                 </div>
 
                 <div class="form-group">
                     <label for="add-prenom">Prénom *</label>
-                    <input type="text" id="add-prenom" name="prenom" required>
+                    <input type="text" id="add-prenom" name="firstname" required>
                 </div>
 
                 <div class="form-group">
                     <label for="add-name">Nom *</label>
-                    <input type="text" id="add-name" name="name" required>
+                    <input type="text" id="add-name" name="lastname" required>
                 </div>
 
                 <div class="form-group">
@@ -340,7 +340,7 @@
 
                 <div class="form-group">
                     <label for="add-role">Rôle *</label>
-                    <select id="add-role" name="role" required>
+                    <select id="add-role" name="role">
                         <!-- Options générées dynamiquement par JavaScript -->
                     </select>
                 </div>

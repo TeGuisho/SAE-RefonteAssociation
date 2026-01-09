@@ -2,6 +2,7 @@
 namespace Sae\Fage\controllers;
 
 use Sae\Fage\models\Auth;
+use Sae\Fage\models\database\DataQuery\UserQuery;
 
 class DashboardViewController extends Controller {
     public function __construct()
@@ -15,6 +16,14 @@ class DashboardViewController extends Controller {
             // TODO Message d'erreur
             exit;
         }
-        $this->viewNoComponent('dashboard', ['user' => $_SESSION['user']] );
+
+        $query = new UserQuery();
+        $gender = $query->getAllGenders();
+
+        $data = [
+            'user' => $_SESSION['user'],
+            'gender'=> $gender
+        ];
+        $this->viewNoComponent('dashboard', $data );
     }
 }

@@ -19,7 +19,8 @@ use Sae\Fage\controllers\{
 
     GetUsersController,
     GetMissionsController,
-    DashAddMission
+    DashAddMission,
+    DashAddUser
 };
 
 // Exception
@@ -79,6 +80,8 @@ class Router {
 
             $this->get('/dashboard', DashboardViewController::class);
             $this->post('/dashboard/add-missions',DashAddMission::class);
+            $this->post('/dashboard/add-user', DashAddUser::class);
+
             // Nécessité d'avoir un contrôleur qui a un accès à la base de données.
             $this->get('/newsletter', NewsletterViewController::class); // Abonnement à la newsletter
             $this->post('/newsletter/subscribe', NewsletterSubscribeController::class);
